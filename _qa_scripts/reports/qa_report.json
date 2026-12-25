@@ -1,0 +1,3783 @@
+{
+  "timestamp": "2026-12-25T11:45:56Z",
+  "suite": "code",
+  "code_tracks": {
+    "languages": {
+      "python": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 108,
+          "solPass": 108,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ast_verified_offline",
+            "checked": 108,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 18,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "⏳ מריץ פייתון 3 במקום... | print('=== כרטיס מתכנת ===')\nprint('שם: יאיר')\nprint('עיר: לוד', 'יעד: פייתון מאפס ל-100', se"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 46,
+          "visited": 46,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 16,
+          "simsMutated": 8,
+          "simNaNHits": [],
+          "ch6HashMutated": true
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 5,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "javascript": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 32,
+          "solPass": 32,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום עולם!\nHello, JavaScript!\n15\nהסכום הוא: 15 | console.log('נועה', 2026);\nconsole.log({ lang: 'JS', year: 2026 }); | ל"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 32,
+          "visited": 32,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 2,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "typescript": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 40,
+          "solPass": 40,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 7,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 16,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "ts_ide_check": {
+          "count": 7,
+          "hasStripFn": true,
+          "ok": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום TypeScript!\nברוך הבא לעולם התכנות\n5 + 7 = 12 | const student: string = \"נועה\";\nconsole.log(`שלום ${student}, ברוכה "
+        },
+        "subchapter_sweep": {
+          "totalSubs": 40,
+          "visited": 40,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 16,
+          "simsMutated": 12,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "sql": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 38,
+          "solPass": 38,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "⏳ מריץ SQL במקום... | SELECT 'יואב' AS learner, 2026 AS year; | לחץ על \"▶ הרץ תוכנית וטסטים\" כדי להריץ את התוכנית והבדיק"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 38,
+          "visited": 38,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 13,
+          "simsMutated": 4,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "c": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 32,
+          "solPass": 32,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "Hello, World!\nWelcome to C17!\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: gcc -Wall -Wextr"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 32,
+          "visited": 32,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 8,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "cpp": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 30,
+          "solPass": 30,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "Hello, C++!\nשלום עולם מ-C++20!\n7 * 6 = 42\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: g++ "
+        },
+        "subchapter_sweep": {
+          "totalSubs": 30,
+          "visited": 30,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 6,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "java": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 31,
+          "solPass": 31,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום עולם!\nכיף להתחיל ללמוד Java!\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: javac Main.j"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 31,
+          "visited": 31,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 6,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "csharp": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 35,
+          "solPass": 35,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 16,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום עולם!\nברוכים הבאים ל-C#\n15\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: dotnet run | C"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 35,
+          "visited": 35,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 16,
+          "simsMutated": 5,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "go": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 31,
+          "solPass": 31,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 3,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום עולם!\nכיף להתחיל ללמוד Go\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: go run main.go "
+        },
+        "subchapter_sweep": {
+          "totalSubs": 31,
+          "visited": 31,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 0,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "go_explain": {
+          "exists": true,
+          "len": 155,
+          "sample": "מגדירים מתודה או פונקציה בשם <code dir=\"ltr\">worker</code>&r"
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 6,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      },
+      "rust": {
+        "ok": true,
+        "errors": [],
+        "tabs": {
+          "curriculum": {
+            "overflow": 0,
+            "toggleVis": true,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "programs": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "directory": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "exercises": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          },
+          "ide": {
+            "overflow": 0,
+            "toggleVis": false,
+            "hasRawTag": false,
+            "hasUndef": false
+          }
+        },
+        "exercises": {
+          "supported": true,
+          "total": 31,
+          "solPass": 31,
+          "starterFalsePass": 0,
+          "failedSols": [],
+          "falseStarters": [],
+          "ui_live_check": {
+            "mode": "ui_live",
+            "checked": 1,
+            "failed": [],
+            "falsePass": []
+          }
+        },
+        "svgs": {
+          "total": 14,
+          "bad": []
+        },
+        "sims": {},
+        "scroll_flush": {
+          "top": 0,
+          "cssVar": "0px",
+          "hasSb": true,
+          "hasToggle": true
+        },
+        "safeRichHtml": {
+          "exists": true,
+          "spanOk": true,
+          "bdiOk": true,
+          "wOk": true
+        },
+        "live_runner": {
+          "found": true,
+          "outputCount": 4,
+          "hasHebrewErrorsCrash": false,
+          "sample": "שלום עולם!\nכיף להתחיל ללמוד Rust\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: cargo run | f"
+        },
+        "subchapter_sweep": {
+          "totalSubs": 31,
+          "visited": 31,
+          "rawTagHits": [],
+          "overflowHits": [],
+          "simsClicked": 14,
+          "simsMutated": 1,
+          "simNaNHits": [],
+          "ch6HashMutated": null
+        },
+        "quiz_cycle": {
+          "open1": {
+            "hasModal": true,
+            "vis1": true
+          },
+          "reopen2": true
+        },
+        "annotated_panes": 2,
+        "mobile": {
+          "overflow": 0,
+          "collapsed": true,
+          "gce_hidden_when_open": true
+        }
+      }
+    },
+    "summary": {
+      "total_subchapters": 346,
+      "total_subchapters_visited": 346,
+      "total_svgs": 148,
+      "total_sims_clicked": 145,
+      "total_sims_mutated": 52,
+      "total_exercises_pass": 408,
+      "total_exercises": 408,
+      "total_starter_false_pass": 0
+    },
+    "index_code_tracks": {
+      "ok": true,
+      "errors": [],
+      "desktop_overflow": 0,
+      "mobile_overflow": 0
+    }
+  },
+  "interview_studios": {
+    "leetcode_v21": {
+      "ok": true,
+      "errors": [],
+      "desktop": {
+        "overflow": 0,
+        "hasV18": true,
+        "hasV19": true,
+        "hasBidiHtml": false,
+        "arenas": [
+          "arenaLeetcode",
+          "arenaLogic",
+          "arenaTraining",
+          "arenaCompanies"
+        ],
+        "hasShortcutsModal": true
+      },
+      "mobile": {
+        "overflow": 0,
+        "hasV18": true,
+        "hasV19": true,
+        "hasBidiHtml": false,
+        "arenas": [
+          "arenaLeetcode",
+          "arenaLogic",
+          "arenaTraining",
+          "arenaCompanies"
+        ],
+        "hasShortcutsModal": true
+      }
+    },
+    "swe_v9": {
+      "ok": true,
+      "errors": [],
+      "desktop": {
+        "overflow": 0,
+        "ready": true,
+        "arenas": [
+          "arenaTracks",
+          "arenaExplanations",
+          "arenaQuestions",
+          "arenaCompanies"
+        ],
+        "hasDiagramFn": false,
+        "hasMapFn": false
+      },
+      "mobile": {
+        "overflow": 0,
+        "ready": true,
+        "arenas": [
+          "arenaTracks",
+          "arenaExplanations",
+          "arenaQuestions",
+          "arenaCompanies"
+        ],
+        "hasDiagramFn": false,
+        "hasMapFn": false
+      }
+    }
+  },
+  "gk_v17": {
+    "home_screens": {
+      "index_v7.html": {
+        "ok": true,
+        "errors": [],
+        "light": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": 245,
+          "searchPlaceholder": "חיפוש ב-8 מסלולים (392 פרקים)",
+          "qbLen": null
+        },
+        "dark": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": 245,
+          "searchPlaceholder": "חיפוש ב-8 מסלולים (392 פרקים)",
+          "qbLen": null
+        },
+        "mobile": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": 42,
+          "searchPlaceholder": "חיפוש ב-8 מסלולים (392 פרקים)",
+          "qbLen": null
+        }
+      },
+      "practice-hub.html": {
+        "ok": true,
+        "errors": [],
+        "light": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": 3018
+        },
+        "dark": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": 3018
+        },
+        "mobile": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": 3018
+        }
+      },
+      "error-ledger.html": {
+        "ok": true,
+        "errors": [],
+        "light": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": null
+        },
+        "dark": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": null
+        },
+        "mobile": {
+          "overflow": 0,
+          "hasV16Label": false,
+          "searchWidth": null,
+          "searchPlaceholder": null,
+          "qbLen": null
+        }
+      }
+    },
+    "stages": {
+      "01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2326,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "01_Infra_Networking_SysAdmin/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "01_Infra_Networking_SysAdmin/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "01_Infra_Networking_SysAdmin/05_Stage_05_Observability_SRE/observability_monitoring_sre_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "01_Infra_Networking_SysAdmin/05_Stage_05_Observability_SRE/observability_monitoring_sre_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/01_Stage_01_Linux_OS/linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/01_Stage_01_Linux_OS/linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "02_Cloud_AWS_Security/06_Stage_06_Observability_SRE/observability_monitoring_sre_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "02_Cloud_AWS_Security/06_Stage_06_Observability_SRE/observability_monitoring_sre_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2454,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/01_Stage_01_Linux_OS/linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/01_Stage_01_Linux_OS/linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/02_Stage_02_Git_Internals/git_internals_mastery_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/02_Stage_02_Git_Internals/git_internals_mastery_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/06_Stage_06_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/06_Stage_06_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "03_DevOps_Containers_Platform/07_Stage_07_Observability_SRE/observability_monitoring_sre_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "03_DevOps_Containers_Platform/07_Stage_07_Observability_SRE/observability_monitoring_sre_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/01_Stage_01_Linux_OS/linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/01_Stage_01_Linux_OS/linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/03_Stage_03_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/03_Stage_03_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2567,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/04_Stage_04_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/04_Stage_04_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/06_Stage_06_Blue_Team_DFIR/blue_team_dfir_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/06_Stage_06_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/01_Stage_01_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/01_Stage_01_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/02_Stage_02_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/02_Stage_02_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/03_Stage_03_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/03_Stage_03_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2377,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": true,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "t06_s2_lazy_tag": {
+          "inData": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 664,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "07_LowLevel_ASM_Malware_RE/01_Stage_01_Linux_OS/linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "07_LowLevel_ASM_Malware_RE/01_Stage_01_Linux_OS/linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2326,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "07_LowLevel_ASM_Malware_RE/04_Stage_04_Blue_Team_DFIR/blue_team_dfir_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "07_LowLevel_ASM_Malware_RE/04_Stage_04_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "08_QA_Data_AI_Career/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "08_QA_Data_AI_Career/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "08_QA_Data_AI_Career/03_Stage_03_Observability_SRE/observability_monitoring_sre_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "08_QA_Data_AI_Career/03_Stage_03_Observability_SRE/observability_monitoring_sre_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2701,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      }
+    }
+  },
+  "standalone_32": {
+    "v17_standalone": {
+      "active_directory_sysadmin_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "active_directory_sysadmin_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 3877,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "apis_integrations_protocols_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "apis_integrations_protocols_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "appsec_burp_owasp_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "appsec_burp_owasp_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "aws_cloud_architecture_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "aws_cloud_architecture_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "blue_team_dfir_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "blue_team_dfir_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "cicd_devops_automation_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "cicd_devops_automation_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "cloud_iam_security_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "cloud_iam_security_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "computer_arch_asm_x64_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "computer_arch_asm_x64_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "concurrency_multithreading_eventloop_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "concurrency_multithreading_eventloop_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2144,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "crypto_pki_tls_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "crypto_pki_tls_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "cyber_fundamentals_cia_nist_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "cyber_fundamentals_cia_nist_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "data_analytics_engineering_ai_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "data_analytics_engineering_ai_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "database_migrations_ops_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "database_migrations_ops_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "databases_internals_indexing_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "databases_internals_indexing_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "distributed_systems_architecture_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "distributed_systems_architecture_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "docker_containers_internals_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "docker_containers_internals_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "git_internals_mastery_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "git_internals_mastery_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2411,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "grc_risk_compliance_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "grc_risk_compliance_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "iac_terraform_ansible_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "iac_terraform_ansible_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "kubernetes_orchestration_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "kubernetes_orchestration_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "linux_os_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "linux_os_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "networking_osi_tcpip_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "networking_osi_tcpip_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "noc_network_admin_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "noc_network_admin_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "observability_monitoring_sre_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "observability_monitoring_sre_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "pentest_red_team_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "pentest_red_team_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "practice_modal": {
+          "supported": true,
+          "open": true,
+          "textLen": 2377,
+          "hasRawLt": false
+        },
+        "mobile_overflow": 0
+      },
+      "reverse_engineering_malware_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "reverse_engineering_malware_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "soc_analyst_siem_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "soc_analyst_siem_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "software_architecture_design_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "software_architecture_design_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "software_testing_qa_automation_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "software_testing_qa_automation_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "tech_cyber_career_interviews_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "tech_cyber_career_interviews_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "threat_intel_detection_eng_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "threat_intel_detection_eng_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": false,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      },
+      "web_engineering_frontend_backend_course_v17.html": {
+        "ok": true,
+        "errors": [],
+        "label": "web_engineering_frontend_backend_course_v17.html",
+        "light": {
+          "overflow": 0,
+          "imgCount": 0,
+          "brokenImgs": 0,
+          "hasNaN": false,
+          "gceVis": false,
+          "hasCodeBlock": false,
+          "hintOverlap": 0
+        },
+        "dark": {
+          "overflow": 0,
+          "sbLinkContrast": 13.98,
+          "testBtnContrast": 5.48
+        },
+        "test_out": {
+          "open": false,
+          "hasLazyImgText": true,
+          "hasRawLtEntity": false,
+          "closed_esc": true,
+          "closed_backdrop": true
+        },
+        "mobile_overflow": 0
+      }
+    },
+    "v16_original": {
+      "active_directory_sysadmin_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "apis_integrations_protocols_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "appsec_burp_owasp_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "aws_cloud_architecture_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "blue_team_dfir_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "cicd_devops_automation_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "cloud_iam_security_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "computer_arch_asm_x64_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "concurrency_multithreading_eventloop_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "crypto_pki_tls_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "cyber_fundamentals_cia_nist_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "data_analytics_engineering_ai_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "database_migrations_ops_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "databases_internals_indexing_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "distributed_systems_architecture_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "docker_containers_internals_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "git_internals_mastery_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "grc_risk_compliance_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "iac_terraform_ansible_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "kubernetes_orchestration_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "linux_os_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "networking_osi_tcpip_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "noc_network_admin_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "observability_monitoring_sre_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "pentest_red_team_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "reverse_engineering_malware_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "soc_analyst_siem_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "software_architecture_design_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "software_testing_qa_automation_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "tech_cyber_career_interviews_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "threat_intel_detection_eng_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      },
+      "web_engineering_frontend_backend_course_v16.html": {
+        "ok": true,
+        "errors": [],
+        "desktop": {
+          "overflow": 0,
+          "broken": 0
+        },
+        "mobile": {
+          "overflow": 0,
+          "broken": 0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 116.7,
+  "total_failures": 0
+}

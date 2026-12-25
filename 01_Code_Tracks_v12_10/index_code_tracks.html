@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מסלולי למידת קוד ואולפני ראיונות — פורטל מקומי</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M24 20L12 32l12 12M40 20l12 12-12 12M35 16l-6 32' stroke='%2338bdf8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --accent: #0284c7;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Heebo", "Rubik", "Arial", sans-serif;
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #38bdf8;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 32px 28px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      max-width: 78ch;
+      font-size: 1rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 28px 0 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-langs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .lang-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--c2);
+    }
+
+    .lang-banner {
+      padding: 18px 20px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .lang-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .lang-accent-line {
+      height: 4px;
+      background: var(--c3);
+    }
+
+    .lang-body {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .lang-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .metric small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .lang-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--c2);
+      padding-top: 4px;
+    }
+
+    html[data-theme="dark"] .lang-cta {
+      color: var(--c3);
+    }
+
+    .grid-studios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      border-top: 5px solid #2563eb;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .studio-card:hover {
+      transform: translateY(-3px);
+      border-color: #2563eb;
+    }
+
+    .studio-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .studio-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .studio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .gk-banner {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .gk-banner h3 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .gk-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gk-link {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .gk-link {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+      .hero {
+        padding: 22px 18px;
+      }
+      .grid-langs {
+        grid-template-columns: 1fr;
+      }
+      .grid-studios {
+        grid-template-columns: 1fr;
+      }
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>
+          <p class="brand-title">מסלולי למידת הקוד ואולפני הראיונות</p>
+          <p class="brand-sub">פורטל מקומי עצמאי לשימוש מלא ללא חיבור רשת</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn-pill" href="../02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/index_v7.html" id="gkNavLink">מסלולי הידע הכללי</a>
+        <button class="btn-pill" id="themeToggleBtn" type="button" aria-label="החלפת מצב תצוגה">מצב כהה</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>10 שפות תכנות מאפס ועד שליטה מלאה + 2 אולפני ראיונות</h1>
+      <p>כל מסלול הוא יישום דפדפן עצמאי לחלוטין הכולל מצב קוד מוער, דיאגרמות וקטוריות, סימולציות אינטראקטיביות, הרצה מקומית, תרגילים עם בדיקות אוטומטיות וחידוני שליטה. כל שפה מוצגת בפלטת הצבעים הייחודית שלה.</p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-val">10</div><div class="stat-label">שפות תכנות עצמאיות</div></div>
+        <div class="stat-box"><div class="stat-val">148</div><div class="stat-label">פרקים וסימולציות חיות</div></div>
+        <div class="stat-box"><div class="stat-val">346</div><div class="stat-label">תתי-פרקים מלאים</div></div>
+        <div class="stat-box"><div class="stat-val">413</div><div class="stat-label">תרגילים עם טסטים</div></div>
+        <div class="stat-box"><div class="stat-val">2</div><div class="stat-label">אולפני אלגוריתמים וראיונות</div></div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>10 מסלולי התכנות העצמאיים</h2>
+      <span>לחיצה על כל כרטיסייה פותחת את הקורס העצמאי במלואו</span>
+    </div>
+
+    <section class="grid-langs" aria-label="מסלולי שפות תכנות">
+      <a class="lang-card" href="python_zero_to_100_mastery_v12_10.html" style="--c1:#1e3a8a;--c2:#2563eb;--c3:#f59e0b">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">Python</span><span class="lang-badge" dir="ltr">Py</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">יסודות, מבני נתונים, OOP, ביטויים רגולריים, עיבוד קבצים, אוטומציה ומערכות מתקדמות.</p>
+          <div class="metrics">
+            <div class="metric"><strong>18</strong><small>פרקים</small></div>
+            <div class="metric"><strong>46</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>108</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>151</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="javascript_zero_to_100_mastery_v12_10.html" style="--c1:#92400e;--c2:#d97706;--c3:#fbbf24">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">JavaScript</span><span class="lang-badge" dir="ltr">JS</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">לולאת אירועים, Closures, Promises, אסינכרוניות, DOM, מערכים וביצועי מנוע בדפדפן.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>32</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>32</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>108</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="typescript_zero_to_100_mastery_v12_10.html" style="--c1:#0c4a6e;--c2:#0284c7;--c3:#38bdf8">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">TypeScript</span><span class="lang-badge" dir="ltr">TS</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">מערכת הטיפוסים, Generics, צמצום טיפוסים, Utility Types וארכיטקטורת קוד בקנה מידה גדול.</p>
+          <div class="metrics">
+            <div class="metric"><strong>16</strong><small>פרקים</small></div>
+            <div class="metric"><strong>40</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>40</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>196</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="sql_zero_to_100_mastery_v12_10.html" style="--c1:#064e3b;--c2:#059669;--c3:#10b981">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">SQL</span><span class="lang-badge" dir="ltr">SQL</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">שאילתות, JOINs, תת-שאילתות, Window Functions, אינדקסים, טרנזקציות ומיטוב ביצועים.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>38</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>38</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>130</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="c_zero_to_100_mastery_v12_10.html" style="--c1:#1e293b;--c2:#334155;--c3:#64748b">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">C</span><span class="lang-badge" dir="ltr">C</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">מצביעים, ניהול זיכרון ידני, Stack מול Heap, מבנים, קבצים ותכנות מערכות קרוב לחומרה.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>32</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>32</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>104</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="cpp_zero_to_100_mastery_v12_10.html" style="--c1:#4c1d95;--c2:#7c3aed;--c3:#a78bfa">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">C++</span><span class="lang-badge" dir="ltr">C++</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">RAII, Smart Pointers, ספריית STL, תבניות, Move Semantics ותכנות בביצועים מרביים.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>30</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>30</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>114</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="java_zero_to_100_mastery_v12_10.html" style="--c1:#881337;--c2:#e11d48;--c3:#fb7185">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">Java</span><span class="lang-badge" dir="ltr">JV</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">מערכת ה-JVM, OOP מעמיק, אוספים, Streams, ריבוי תהליכונים ובקרת זיכרון ארגונית.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>111</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="csharp_zero_to_100_mastery_v12_10.html" style="--c1:#3b0764;--c2:#6d28d9;--c3:#c084fc">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">C#</span><span class="lang-badge" dir="ltr">C#</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">פלטפורמת .NET, LINQ, אסינכרוניות, דפוסי עיצוב, טיפוסים מתקדמים ופיתוח מערכות מודרניות.</p>
+          <div class="metrics">
+            <div class="metric"><strong>16</strong><small>פרקים</small></div>
+            <div class="metric"><strong>35</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>35</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>116</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="go_zero_to_100_mastery_v12_10.html" style="--c1:#164e63;--c2:#0891b2;--c3:#22d3ee">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">Go</span><span class="lang-badge" dir="ltr">Go</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">Goroutines, Channels, ממשקים, טיפול מפורש בשגיאות, בדיקות ושירותי רשת מבוזרים.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>106</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+
+      <a class="lang-card" href="rust_zero_to_100_mastery_v12_10.html" style="--c1:#7c2d12;--c2:#ea580c;--c3:#fb923c">
+        <div class="lang-banner"><span class="lang-name" dir="ltr">Rust</span><span class="lang-badge" dir="ltr">Rs</span></div>
+        <div class="lang-accent-line"></div>
+        <div class="lang-body">
+          <p class="lang-desc">Ownership, Borrowing, Lifetimes, Traits, טיפול בטוח בשגיאות ומקביליות ללא מרוצי נתונים.</p>
+          <div class="metrics">
+            <div class="metric"><strong>14</strong><small>פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תתי-פרקים</small></div>
+            <div class="metric"><strong>31</strong><small>תרגילים</small></div>
+            <div class="metric"><strong>120</strong><small>מילון</small></div>
+          </div>
+          <div class="lang-cta"><span>פתיחת המסלול</span><span aria-hidden="true">←</span></div>
+        </div>
+      </a>
+    </section>
+
+    <div class="section-head">
+      <h2>אולפני אלגוריתמים וראיונות טכניים</h2>
+      <span>חובה לפתוח דרך שרת HTTP מקומי עבור פריסת מטען דחוס</span>
+    </div>
+
+    <section class="grid-studios" aria-label="אולפני ראיונות">
+      <a class="studio-card" href="../03_Interview_Studios/leetcode_master_studio_v21_gold_hebrew.html">
+        <h3 class="studio-title" dir="ltr">LeetCode Master Studio</h3>
+        <p class="studio-desc">זירות תרגול לאלגוריתמים, לוגיקה, אימון ממוקד והכנה לפי חברות טכנולוגיה עם אימות חשיבה ויזואלי מלא בעברית.</p>
+        <div class="studio-meta">
+          <span class="chip">4 זירות למידה</span>
+          <span class="chip">קיצורי מקלדת</span>
+          <span class="chip">עצמאי Offline</span>
+        </div>
+      </a>
+
+      <a class="studio-card" href="../03_Interview_Studios/swe_interviews_master_studio_v9.0_visual_pedagogy_gold_master.html">
+        <h3 class="studio-title" dir="ltr">SWE &amp; Tech Interviews Master Studio</h3>
+        <p class="studio-desc">אולפן פדגוגי ויזואלי למסלולי ראיונות תוכנה, הסברי מערכות, שאלות עומק ומפות מושגים אינטראקטיביות ללא תלות ברשת.</p>
+        <div class="studio-meta">
+          <span class="chip">מפות מושגים</span>
+          <span class="chip">דיאגרמות חיות</span>
+          <span class="chip">עצמאי Offline</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="gk-banner" aria-label="מסלולי הידע הכללי">
+      <div>
+        <h3>מסלולי הלמידה והידע הכללי (8 מסלולים מאוחדים + 32 קורסים עצמאיים)</h3>
+        <p>תשתיות, ענן, DevOps, סייבר הגנתי והתקפי, הנדסת בקאנד, ארכיטקטורת מחשב, QA, נתונים וקריירה.</p>
+      </div>
+      <a class="gk-link" href="../02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/index_v7.html" id="gkBannerLink">כניסה למסלולי הידע הכללי ←</a>
+    </section>
+  </main>
+
+  <footer>
+    סביבת למידה מקומית עצמאית | כל הקורסים שמורים כקבצי HTML5 מלאים ועצמאיים
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const key = 'code_tracks_portal_theme';
+      function applyTheme(t) {
+        if (t === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          btn.textContent = 'מצב בהיר';
+        } else {
+          root.removeAttribute('data-theme');
+          btn.textContent = 'מצב כהה';
+        }
+      }
+      applyTheme(localStorage.getItem(key) || 'light');
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(key, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
