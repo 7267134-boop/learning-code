@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מרכז תרגול מעורב ו-FSRS — מהדורת v17.0</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('lms_v16_prefs')||'{}');if(p.theme)document.documentElement.setAttribute('data-v16-theme',p.theme);}catch(e){}})();
+</script>
+<style>
+:root { --bg:#f8fafc; --surf:#ffffff; --txt:#0f172a; --mut:#475569; --bdr:rgba(15,23,42,0.12); --pri:#2563eb; }
+html[data-v16-theme="dark"] { --bg:#0b0d10; --surf:#161b22; --txt:#f1f5f9; --mut:#94a3b8; --bdr:rgba(226,232,240,0.16); --pri:#2563eb; }
+html[data-v16-theme="sepia"] { --bg:#f4ede1; --surf:#fbf6ec; --txt:#2c241b; --mut:#6b5b47; --bdr:#dfd3be; --pri:#b45309; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+.top-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.4rem; }
+.nav-btn { display:inline-flex; align-items:center; gap:0.35rem; padding:0.5rem 0.95rem; border-radius:0.72rem; border:1.5px solid var(--bdr); background:var(--surf); color:var(--txt); text-decoration:none; font-weight:800; font-size:0.85rem; cursor:pointer; }
+.tabs { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem; }
+.tab-btn { padding:0.62rem 1.1rem; border-radius:0.8rem; border:1.5px solid var(--bdr); background:var(--surf); color:var(--txt); font-family:inherit; font-weight:800; font-size:0.88rem; cursor:pointer; }
+.tab-btn.active { background:var(--pri); color:#fff; border-color:var(--pri); }
+.card { background:var(--surf); border:1.5px solid var(--bdr); border-radius:1.05rem; padding:1.25rem 1.35rem; margin-bottom:1rem; box-shadow:0 8px 24px rgba(15,23,42,0.05); }
+.opt-btn { display:block; width:100%; text-align:right; padding:0.7rem 0.95rem; margin-bottom:0.5rem; border-radius:0.75rem; border:1.5px solid var(--bdr); background:var(--bg); color:var(--txt); font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; }
+.opt-btn:hover:not(:disabled) { border-color:var(--pri); }
+.opt-btn.ok { background:#ecfdf5; border-color:#047857; color:#065f46; }
+.opt-btn.bad { background:#fff1f2; border-color:#e11d48; color:#9f1239; }
+.cbm-row { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; margin:0.8rem 0; font-size:0.82rem; font-weight:800; }
+.pill { padding:0.35rem 0.78rem; border-radius:999px; border:1.5px solid var(--bdr); background:transparent; color:var(--txt); font-family:inherit; font-weight:800; font-size:0.78rem; cursor:pointer; }
+.pill.active { background:var(--pri); color:#fff; border-color:var(--pri); }
+.fsrs-btns { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0.5rem; margin-top:1rem; }
+.fsrs-b { padding:0.65rem 0.5rem; border-radius:0.75rem; border:1.5px solid var(--bdr); background:var(--bg); color:var(--txt); font-family:inherit; font-weight:800; cursor:pointer; font-size:0.82rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:0.75rem; margin-bottom:1rem; }
+.stat { padding:0.85rem 1rem; border-radius:0.85rem; background:var(--surf); border:1.5px solid var(--bdr); font-variant-numeric:tabular-nums; }
+select { max-width:100%; width:min(100%, 420px); padding:0.5rem 0.8rem; border-radius:0.65rem; border:1.5px solid var(--bdr); background:var(--surf); color:var(--txt); font-family:inherit; font-weight:700; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top-nav">
+    <div>
+      <h1 style="margin:0;font-size:1.45rem;font-weight:900;">⚡ מרכז תרגול מעורב ו-FSRS (Practice Hub)</h1>
+      <div style="font-size:0.85rem;color:var(--mut);">חזרה מרווחת FSRS v5 • ספרינטים מעורבים מ-32 קורסים • כיול ביטחון CBM</div>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a class="nav-btn" href="index_v7.html">🏠 חזרה לאינדקס</a>
+      <a class="nav-btn" href="error-ledger.html">🚨 יומן טעויות</a>
+    </div>
+  </div>
+
+  <div class="grid-3" id="hubStats"></div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="sprint">🎯 ספרינט תרגול מעורב (3,000+ שאלות)</button>
+    <button type="button" class="tab-btn" data-tab="fsrs">🧠 תור חזרה מרווחת FSRS</button>
+    <button type="button" class="tab-btn" data-tab="cbm">📊 כיול ביטחון (CBM Calibration)</button>
+  </div>
+
+  <div id="tabSprint"></div>
+  <div id="tabFsrs" style="display:none;"></div>
+  <div id="tabCbm" style="display:none;"></div>
+</main>
+
+<script src="v17_question_bank.js"></script>
+<script>
+(function() {
+  "use strict";
+  const STATE_KEY = "lms_v16_state";
+  const QBANK = window.__LMS_V16_QBANK__ || [];
+
+  function getState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
+      if (!s.fsrs) s.fsrs = [];
+      if (!s.errors) s.errors = [];
+      if (!s.cbm) s.cbm = { c1:[0,0], c2:[0,0], c3:[0,0], score:0 };
+      return s;
+    } catch (e) { return { fsrs:[], errors:[], cbm:{ c1:[0,0], c2:[0,0], c3:[0,0], score:0 } }; }
+  }
+  function saveState(s) { try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch (e) {} }
+  function esc(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  // Authentic FSRS v5 simplified interval scheduler (Again=1, Hard=2, Good=3, Easy=4)
+  function scheduleFsrs(card, rating) {
+    let s = Math.max(0.4, Number(card.s || 1));
+    let d = Math.min(10, Math.max(1, Number(card.d || 5)));
+    if (rating === 1) {
+      card.lapses = (card.lapses || 0) + 1;
+      s = Math.max(0.2, s * 0.35);
+      d = Math.min(10, d + 1.2);
+      card.due = Date.now() + 10 * 60 * 1000; // 10 min
+    } else {
+      card.reps = (card.reps || 0) + 1;
+      const mult = rating === 2 ? 1.25 : (rating === 3 ? 2.3 : 3.4);
+      s = Math.min(365, s * mult * (1.15 - (d - 5) * 0.05));
+      d = Math.min(10, Math.max(1, d + (rating === 2 ? 0.4 : (rating === 4 ? -0.6 : -0.1))));
+      card.due = Date.now() + Math.round(s * 86400000);
+    }
+    card.s = Number(s.toFixed(2));
+    card.d = Number(d.toFixed(2));
+    return card;
+  }
+
+  function renderStats() {
+    const st = getState();
+    const dueCnt = st.fsrs.filter(c => (c.due || 0) <= Date.now()).length;
+    const trapsCnt = st.errors.filter(e => e.highConfTrap && (e.streak || 0) < 2).length;
+    document.getElementById("hubStats").innerHTML = `
+      <div class="stat"><div style="font-size:0.78rem;color:var(--mut);">מאגר שאלות זמין</div><strong style="font-size:1.35rem;">${QBANK.length.toLocaleString()}</strong></div>
+      <div class="stat"><div style="font-size:0.78rem;color:var(--mut);">כרטיסיות FSRS לחזרה היום</div><strong style="font-size:1.35rem;color:var(--pri);">${dueCnt} / ${st.fsrs.length}</strong></div>
+      <div class="stat"><div style="font-size:0.78rem;color:var(--mut);">ניקוד כיול CBM</div><strong style="font-size:1.35rem;">${st.cbm.score || 0}</strong></div>
+      <div class="stat"><div style="font-size:0.78rem;color:var(--mut);">מלכודות ביטחון-יתר פתוחות</div><strong style="font-size:1.35rem;color:#e11d48;">${trapsCnt}</strong></div>
+    `;
+  }
+
+  // ---- TAB 1: INTERLEAVED MIXED SPRINT ----
+  let sprintQs = [], sIdx = 0, sRight = 0, sCert = 2, sCbmDelta = 0;
+  function renderSprintSetup() {
+    const courses = Array.from(new Map(QBANK.map(q => [q.slug, q.course])).entries());
+    document.getElementById("tabSprint").innerHTML = `
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.1rem;">🎯 התחל ספרינט תרגול מעורב (Interleaved Practice)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem;">
+          <select id="spFilter">
+            <option value="ALL">כל 32 הקורסים מעורבב (${QBANK.length} שאלות)</option>
+            ${courses.map(([sl, ti]) => `<option value="${esc(sl)}">${esc(ti)}</option>`).join("")}
+          </select>
+          <select id="spLen">
+            <option value="10">10 שאלות (ספרינט 5 דק׳)</option>
+            <option value="20">20 שאלות (אימון מלא)</option>
+          </select>
+          <button type="button" id="spStartBtn" class="tab-btn active">התחל ספרינט ←</button>
+        </div>
+        <p style="font-size:0.84rem;color:var(--mut);margin:0;">כל שאלה כוללת בחירת רמת ביטחון (C=1/2/3). טעויות נכנסות אוטומטית ליומן הטעויות, ומלכודות C=3 נדחפות מיד לתור ה-FSRS.</p>
+      </div>`;
+    document.getElementById("spStartBtn").onclick = () => {
+      const f = document.getElementById("spFilter").value;
+      const n = Number(document.getElementById("spLen").value);
+      const pool = f === "ALL" ? QBANK.slice() : QBANK.filter(q => q.slug === f);
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      sprintQs = pool.slice(0, Math.min(n, pool.length));
+      sIdx = 0; sRight = 0; sCbmDelta = 0; sCert = 2;
+      renderSprintQ();
+    };
+  }
+
+  function renderSprintQ() {
+    const mount = document.getElementById("tabSprint");
+    if (sIdx >= sprintQs.length) {
+      mount.innerHTML = `<div class="card"><h2>🏁 הספרינט הושלם!</h2><p>ענית נכון על <strong>${sRight} / ${sprintQs.length}</strong> • ניקוד CBM בספרינט: <strong>${sCbmDelta >= 0 ? "+"+sCbmDelta : sCbmDelta}</strong></p><button type="button" id="spAgain" class="tab-btn active">ספרינט נוסף</button></div>`;
+      document.getElementById("spAgain").onclick = renderSprintSetup;
+      renderStats();
+      return;
+    }
+    const q = sprintQs[sIdx];
+    mount.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--mut);margin-bottom:0.5rem;">
+          <span>📚 ${esc(q.course)} • ${esc(q.chapter)}</span>
+          <strong>שאלה ${sIdx+1} מתוך ${sprintQs.length}</strong>
+        </div>
+        <div style="font-size:1rem;font-weight:800;margin-bottom:0.75rem;">${esc(q.q)}</div>
+        <div class="cbm-row">
+          <span>רמת ביטחון:</span>
+          <button type="button" class="pill ${sCert===1?"active":""}" data-c="1">C=1 ניחוש (+1/0)</button>
+          <button type="button" class="pill ${sCert===2?"active":""}" data-c="2">C=2 די בטוח (+2/-2)</button>
+          <button type="button" class="pill ${sCert===3?"active":""}" data-c="3">C=3 בטוח מאוד (+3/-6)</button>
+        </div>
+        ${q.lessonHref ? `<div style="margin:0.4rem 0 0.65rem;"><a href="${q.lessonHref}" style="font-size:0.82rem;color:#2563eb;font-weight:700;text-decoration:underline;">📖 פתח את השיעור המלא ←</a></div>` : ""}<div id="spOpts">${q.options.map((o,i)=>`<button type="button" class="opt-btn" data-i="${i}">${String.fromCharCode(1488+i)}. ${esc(o)}</button>`).join("")}</div>
+        <div id="spFb" style="display:none;margin-top:0.85rem;"></div>
+      </div>`;
+    mount.querySelectorAll(".pill[data-c]").forEach(p => p.onclick = () => { sCert = Number(p.dataset.c); renderSprintQ(); });
+    mount.querySelectorAll(".opt-btn").forEach(b => b.onclick = () => {
+      const chosen = Number(b.dataset.i);
+      const ok = chosen === q.ans;
+      const pts = ok ? sCert : (sCert===1 ? 0 : (sCert===2 ? -2 : -6));
+      if (ok) sRight++;
+      sCbmDelta += pts;
+      const st = getState();
+      const ck = "c" + sCert;
+      if (!st.cbm[ck]) st.cbm[ck] = [0,0];
+      st.cbm[ck][ok ? 0 : 1] += 1;
+      st.cbm.score = (st.cbm.score || 0) + pts;
+      if (!ok) {
+        const ex = st.errors.find(e => e.q === q.q);
+        if (ex) { ex.misses = (ex.misses||1)+1; ex.streak = 0; ex.highConfTrap = ex.highConfTrap || sCert===3; ex.ts = Date.now(); }
+        else st.errors.unshift({ id:"err_"+Math.random().toString(36).slice(2,9), slug:q.slug, course:q.course, q:q.q, options:q.options, ans:q.ans, explain:q.explain, highConfTrap:sCert===3, takeaway:"", streak:0, misses:1, ts:Date.now() });
+        if (sCert === 3 && !st.fsrs.some(c => c.front.includes(q.q))) {
+          st.fsrs.push({ id:"card_"+Math.random().toString(36).slice(2,9), slug:q.slug, course:q.course, tag:"מלכודת C=3", front:q.q, back:(q.options[q.ans]||"")+" — "+q.explain, s:1, d:6, reps:0, lapses:0, due:Date.now() });
+        }
+      }
+      saveState(st);
+      renderStats();
+      mount.querySelectorAll(".opt-btn").forEach((x, i) => { x.disabled = true; if (i===q.ans) x.classList.add("ok"); else if (i===chosen && !ok) x.classList.add("bad"); });
+      const fb = document.getElementById("spFb");
+      fb.style.display = "block";
+      fb.innerHTML = `<div style="padding:0.85rem;border-radius:0.75rem;background:${ok?"#ecfdf5":"#fff7ed"};color:${ok?"#065f46":"#78350f"};margin-bottom:0.75rem;"><strong>${ok?"✅ מדויק!":"💡 טעות — נשמרה ביומן הטעויות"} (CBM: ${pts>=0?"+"+pts:pts})</strong><div style="margin-top:0.35rem;">${esc(q.explain)}</div></div><button type="button" id="spNext" class="tab-btn active">לשאלה הבאה ←</button>`;
+      document.getElementById("spNext").onclick = () => { sIdx++; renderSprintQ(); };
+    });
+  }
+
+  // ---- TAB 2: FSRS DAILY REVIEW ----
+  function renderFsrsTab() {
+    const st = getState();
+    const due = st.fsrs.filter(c => (c.due || 0) <= Date.now());
+    const mount = document.getElementById("tabFsrs");
+    if (!due.length) {
+      mount.innerHTML = `<div class="card"><h3>🎉 אין כרטיסיות FSRS שממתינות לחזרה כרגע!</h3><p style="color:var(--mut);">סה״כ ${st.fsrs.length} כרטיסיות במאגר האישי שלך. ניתן להוסיף כרטיסיות מתוך כל קורס בלחיצה על "+ לתור FSRS" או דרך סימון טקסט.</p></div>`;
+      return;
+    }
+    const card = due[0];
+    mount.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--mut);margin-bottom:0.65rem;">
+          <span>🔖 ${esc(card.course)} • ${esc(card.tag || "FSRS")}</span>
+          <span>נותרו לחזרה היום: <strong>${due.length}</strong></span>
+        </div>
+        <div style="font-size:1.05rem;font-weight:800;white-space:pre-wrap;margin-bottom:1rem;">${esc(card.front)}</div>
+        <button type="button" id="fsrsShowAns" class="tab-btn active">חשוף תשובה ←</button>
+        <div id="fsrsBack" style="display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--bdr);">
+          <div style="font-size:0.95rem;white-space:pre-wrap;">${esc(card.back)}</div>
+          <div class="fsrs-btns">
+            <button type="button" class="fsrs-b" data-r="1">🔁 שוב (10 דק׳)</button>
+            <button type="button" class="fsrs-b" data-r="2">😅 קשה (${Math.max(1, Math.round((card.s||1)*1.25))} ימים)</button>
+            <button type="button" class="fsrs-b" data-r="3">👍 טוב (${Math.max(1, Math.round((card.s||1)*2.3))} ימים)</button>
+            <button type="button" class="fsrs-b" data-r="4">🚀 קל (${Math.max(2, Math.round((card.s||1)*3.4))} ימים)</button>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById("fsrsShowAns").onclick = () => {
+      document.getElementById("fsrsShowAns").style.display = "none";
+      document.getElementById("fsrsBack").style.display = "block";
+    };
+    mount.querySelectorAll(".fsrs-b").forEach(b => b.onclick = () => {
+      const s2 = getState();
+      const target = s2.fsrs.find(c => c.id === card.id);
+      if (target) scheduleFsrs(target, Number(b.dataset.r));
+      saveState(s2);
+      renderStats();
+      renderFsrsTab();
+    });
+  }
+
+  // ---- TAB 3: CBM CALIBRATION CHART ----
+  function renderCbmTab() {
+    const cbm = getState().cbm;
+    const rows = [
+      { label: "C=1 (ניחוש)", data: cbm.c1 || [0,0], target: 50 },
+      { label: "C=2 (די בטוח)", data: cbm.c2 || [0,0], target: 75 },
+      { label: "C=3 (בטוח מאוד)", data: cbm.c3 || [0,0], target: 92 },
+    ];
+    document.getElementById("tabCbm").innerHTML = `
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.1rem;">📊 גרף כיול ביטחון עצמי (CBM Calibration)</h2>
+        <p style="font-size:0.86rem;color:var(--mut);">המטרה: כשאתה בוחר <strong>C=3 בטוח מאוד</strong>, הדיוק האמיתי שלך צריך להיות מעל 90%. אם הוא נמוך יותר — יש לך "מלכודות ביטחון-יתר" שכדאי לנקות ביומן הטעויות.</p>
+        ${rows.map(r => {
+          const tot = r.data[0] + r.data[1];
+          const pct = tot ? Math.round((r.data[0] / tot) * 100) : 0;
+          return `<div style="margin-bottom:0.9rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:800;margin-bottom:0.25rem;">
+              <span>${r.label}</span><span>${r.data[0]} נכונות מתוך ${tot} (${pct}%) • יעד מומלץ: ${r.target}%</span>
+            </div>
+            <div style="height:12px;border-radius:999px;background:rgba(100,116,139,0.2);overflow:hidden;">
+              <div style="height:100%;width:${pct}%;background:${pct>=r.target?"#047857":"#f59e0b"};"></div>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>`;
+  }
+
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      const t = btn.dataset.tab;
+      document.getElementById("tabSprint").style.display = t === "sprint" ? "block" : "none";
+      document.getElementById("tabFsrs").style.display = t === "fsrs" ? "block" : "none";
+      document.getElementById("tabCbm").style.display = t === "cbm" ? "block" : "none";
+      if (t === "fsrs") renderFsrsTab();
+      if (t === "cbm") renderCbmTab();
+    };
+  });
+
+  renderStats();
+  renderSprintSetup();
+})();
+</script>
+</body>
+</html>

@@ -7,8 +7,5 @@ __pycache__/
 *.part[0-9][0-9]
 _qa_scripts/screenshots/
 _qa_scripts/reports/*.png
-01_Code_Tracks_v12_10/*.html
+02_GK_Tracks_v17_0/SHA256SUMS.txt
 !01_Code_Tracks_v12_10/index_code_tracks.html
-02_GK_Tracks_v17_0/
-02b_GK_Standalone_32_Courses/
-03_Interview_Studios/

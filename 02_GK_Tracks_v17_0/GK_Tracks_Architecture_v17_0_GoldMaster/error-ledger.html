@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יומן טעויות אישי ומלכודות C=3 — מהדורת v17.0</title>
+<script>
+const V17_SLUG_HREF = {"linux_os": "01_Tracks/01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html", "networking_osi_tcpip": "01_Tracks/01_Infra_Networking_SysAdmin/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html", "noc_network_admin": "01_Tracks/01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html", "active_directory_sysadmin": "01_Tracks/01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html", "observability_monitoring_sre": "01_Tracks/01_Infra_Networking_SysAdmin/05_Stage_05_Observability_SRE/observability_monitoring_sre_course_v17.html", "aws_cloud_architecture": "01_Tracks/02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html", "cloud_iam_security": "01_Tracks/02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html", "iac_terraform_ansible": "01_Tracks/02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html", "git_internals_mastery": "01_Tracks/03_DevOps_Containers_Platform/02_Stage_02_Git_Internals/git_internals_mastery_course_v17.html", "docker_containers_internals": "01_Tracks/03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html", "kubernetes_orchestration": "01_Tracks/03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html", "cicd_devops_automation": "01_Tracks/03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html", "cyber_fundamentals_cia_nist": "01_Tracks/04_Cyber_Defense_SOC_DFIR/03_Stage_03_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html", "crypto_pki_tls": "01_Tracks/04_Cyber_Defense_SOC_DFIR/04_Stage_04_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html", "soc_analyst_siem": "01_Tracks/04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html", "blue_team_dfir": "01_Tracks/04_Cyber_Defense_SOC_DFIR/06_Stage_06_Blue_Team_DFIR/blue_team_dfir_course_v17.html", "threat_intel_detection_eng": "01_Tracks/04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html", "appsec_burp_owasp": "01_Tracks/05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html", "pentest_red_team": "01_Tracks/05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html", "grc_risk_compliance": "01_Tracks/05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html", "web_engineering_frontend_backend": "01_Tracks/06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html", "apis_integrations_protocols": "01_Tracks/06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html", "databases_internals_indexing": "01_Tracks/06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html", "database_migrations_ops": "01_Tracks/06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html", "concurrency_multithreading_eventloop": "01_Tracks/06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html", "software_architecture_design": "01_Tracks/06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html", "distributed_systems_architecture": "01_Tracks/06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html", "computer_arch_asm_x64": "01_Tracks/07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html", "reverse_engineering_malware": "01_Tracks/07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html", "software_testing_qa_automation": "01_Tracks/08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html", "data_analytics_engineering_ai": "01_Tracks/08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html", "tech_cyber_career_interviews": "01_Tracks/08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html"};
+
+(function(){try{var p=JSON.parse(localStorage.getItem('lms_v16_prefs')||'{}');if(p.theme)document.documentElement.setAttribute('data-v16-theme',p.theme);}catch(e){}})();
+</script>
+<style>
+:root { --bg:#f8fafc; --surf:#ffffff; --txt:#0f172a; --mut:#475569; --bdr:rgba(15,23,42,0.12); --pri:#2563eb; }
+html[data-v16-theme="dark"] { --bg:#0b0d10; --surf:#161b22; --txt:#f1f5f9; --mut:#94a3b8; --bdr:rgba(226,232,240,0.16); --pri:#2563eb; }
+html[data-v16-theme="sepia"] { --bg:#f4ede1; --surf:#fbf6ec; --txt:#2c241b; --mut:#6b5b47; --bdr:#dfd3be; --pri:#b45309; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+.top-nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.25rem; }
+.btn { display:inline-flex; align-items:center; gap:0.35rem; padding:0.5rem 0.95rem; border-radius:0.72rem; border:1.5px solid var(--bdr); background:var(--surf); color:var(--txt); text-decoration:none; font-family:inherit; font-weight:800; font-size:0.84rem; cursor:pointer; }
+.btn.active { background:var(--pri); color:#fff; border-color:var(--pri); }
+.card { background:var(--surf); border:1.5px solid var(--bdr); border-radius:1rem; padding:1.15rem 1.25rem; margin-bottom:0.9rem; }
+.trap-badge { display:inline-block; padding:0.18rem 0.6rem; border-radius:999px; background:#fff1f2; color:#be123c; border:1px solid #fda4af; font-size:0.74rem; font-weight:900; }
+.closed-badge { display:inline-block; padding:0.18rem 0.6rem; border-radius:999px; background:#ecfdf5; color:#065f46; border:1px solid #10b981; font-size:0.74rem; font-weight:900; }
+input[type="text"] { width:100%; padding:0.55rem 0.8rem; border-radius:0.65rem; border:1.5px solid var(--bdr); background:var(--bg); color:var(--txt); font-family:inherit; font-size:0.86rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top-nav">
+    <div>
+      <h1 style="margin:0;font-size:1.45rem;font-weight:900;">🚨 יומן טעויות אישי ומלכודות ביטחון-יתר (Error Ledger)</h1>
+      <div style="font-size:0.85rem;color:var(--mut);">כל טעות מ-32 הקורסים נאספת כאן ונסגרת רק אחרי 2 הצלחות רצופות (2/2)</div>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <a class="btn" href="index_v7.html">🏠 חזרה לאינדקס</a>
+      <a class="btn" href="practice-hub.html">⚡ מרכז תרגול FSRS</a>
+      <button type="button" class="btn" id="exportMdBtn">⬇️ ייצוא Markdown</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:1.1rem;">
+    <button type="button" class="btn active" data-f="open">פתוחות לחזרה</button>
+    <button type="button" class="btn" data-f="traps">🚨 מלכודות C=3 בלבד</button>
+    <button type="button" class="btn" data-f="closed">✅ נסגרו (2/2)</button>
+  </div>
+
+  <div id="ledgerList"></div>
+</main>
+<script>
+(function() {
+  "use strict";
+  const STATE_KEY = "lms_v16_state";
+  let filter = "open";
+
+  function getState() {
+    try { const s = JSON.parse(localStorage.getItem(STATE_KEY)||"{}"); if (!s.errors) s.errors=[]; if (!s.fsrs) s.fsrs=[]; return s; }
+    catch(e) { return { errors:[], fsrs:[] }; }
+  }
+  function saveState(s) { try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch(e) {} }
+  function esc(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function render() {
+    const st = getState();
+    const list = st.errors.filter(e => {
+      if (filter === "traps") return e.highConfTrap && (e.streak||0) < 2;
+      if (filter === "closed") return (e.streak||0) >= 2;
+      return (e.streak||0) < 2;
+    });
+    const mount = document.getElementById("ledgerList");
+    if (!list.length) {
+      mount.innerHTML = `<div class="card"><h3>✨ יומן הטעויות נקי במסנן הזה!</h3><p style="color:var(--mut);">כל טעות שתעשה במיקרו-בדיקות, במבדק Test-Out או ב-Practice Hub תופיע כאן אוטומטית עם אפשרות לכתיבת תובנה אישית וחזרה ממוקדת.</p></div>`;
+      return;
+    }
+    mount.innerHTML = list.map(e => `
+      <div class="card" data-eid="${esc(e.id)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span style="font-size:0.8rem;font-weight:800;color:var(--mut);">📚 ${esc(e.course)} • טעויות: ${e.misses||1}</span>
+          <div style="display:flex;gap:0.4rem;">
+            ${e.highConfTrap ? '<span class="trap-badge">🚨 מלכודת C=3</span>' : ''}
+            <span class="closed-badge">רצף הצלחה: ${e.streak||0}/2</span>
+          </div>
+        </div>
+        <div style="font-weight:800;font-size:0.96rem;margin-bottom:0.55rem;">${esc(e.q)}</div>
+        <div style="font-size:0.86rem;color:var(--mut);margin-bottom:0.7rem;"><strong>תשובה נכונה:</strong> ${esc((e.options||[])[e.ans] || "")} — ${esc(e.explain)}</div>
+        <div style="margin-bottom:0.7rem;">
+          <input type="text" class="tk-inp" placeholder="מה למדתי מהטעות הזו? (תובנה אישית של שורה אחת)" value="${esc(e.takeaway||"")}"/>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn pass-btn">✅ תרגלתי ועניתי נכון (+1 רצף)</button>
+          <button type="button" class="btn fsrs-btn">🔖 שלח לתור FSRS</button>${(e.slug || (e.id && e.id.includes("::"))) ? (() => { const sl = e.slug || e.id.split("::")[0]; const mm = (e.id || "").match(/::s_(\d+)_(\d+)/); const hh = mm ? "#sub=" + mm[1] + "_" + mm[2] : ""; return ` <a class="btn" href="${(V17_SLUG_HREF[sl] || 'index_v7.html')}${hh}" style="text-decoration:none;">📖 פתח את השיעור המלא ←</a>`; })() : ""}
+        </div>
+      </div>
+    `).join("");
+
+    mount.querySelectorAll(".card").forEach(card => {
+      const eid = card.dataset.eid;
+      card.querySelector(".tk-inp").onchange = (ev) => {
+        const s2 = getState();
+        const item = s2.errors.find(x => x.id === eid);
+        if (item) { item.takeaway = ev.target.value; saveState(s2); }
+      };
+      card.querySelector(".pass-btn").onclick = () => {
+        const s2 = getState();
+        const item = s2.errors.find(x => x.id === eid);
+        if (item) { item.streak = (item.streak || 0) + 1; saveState(s2); render(); }
+      };
+      card.querySelector(".fsrs-btn").onclick = (ev) => {
+        const s2 = getState();
+        const item = s2.errors.find(x => x.id === eid);
+        if (item && !s2.fsrs.some(c => c.front === item.q)) {
+          s2.fsrs.push({ id:"card_"+Math.random().toString(36).slice(2,9), slug:item.slug, course:item.course, tag:"יומן טעויות", front:item.q, back:((item.options||[])[item.ans]||"")+" — "+item.explain, s:1, d:6, reps:0, lapses:0, due:Date.now() });
+          saveState(s2);
+        }
+        ev.target.textContent = "✓ נוסף ל-FSRS";
+      };
+    });
+  }
+
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  });
+
+  document.getElementById("exportMdBtn").onclick = () => {
+    const errs = getState().errors;
+    const md = "# יומן טעויות אישי (Error Ledger v17.0)\n\n" + errs.map((e, i) =>
+      `## ${i+1}. ${e.course} ${e.highConfTrap ? "(🚨 מלכודת C=3)" : ""}\n- **שאלה:** ${e.q}\n- **תשובה נכונה:** ${(e.options||[])[e.ans]||""}\n- **הסבר:** ${e.explain}\n- **תובנה אישית:** ${e.takeaway || "—"}\n`
+    ).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+    a.download = "error_ledger_v16.md";
+    a.click();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

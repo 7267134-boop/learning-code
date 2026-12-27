@@ -1,0 +1,52 @@
+# יומן תהליך, החלטות ובקרת איכות (Process & QA Log)
+
+מסמך זה מתעד את כל התהליך מראשיתו ועד הכנת המאגר לפריסה ב-Cloudflare.
+
+---
+
+## שלב 1 — הקמת סביבה נקייה ומבודדת
+- הוקמה תיקייה חדשה לחלוטין: `C:\Learning_Tracks_Web_2026\` (אפס נגיעה בתיקיות קורסים קודמות).
+- הוקמה סביבה וירטואלית מבודדת `.venv` (`Python 3.14.2`): הותקנו `playwright 1.66.1`, `pillow 13.0.0`, `gdown 7.0.1`, `ruff 0.17.8` והורד Chromium.
+- אותחל מאגר Git מקומי על `main` עם `core.hooksPath .githooks`.
+
+## שלב 2 — הורדה מאומתת, איחוד ZIP מאובטח וגיבויים נקיים
+- הורדו **52 קבצים** מ-Google Drive באמצעות `gdrive readonly download` מאומת (לאחר שהתגלה שה-OAuth זמין לקריאות ישירות ולא לתהליכי-בן של Python):
+  - **10 מסלולי קוד `v12.10`** מתיקיית `01-Production-Final-Release` (`1K8AamH-0c37ZBdxscSicuCf0U-P9GXEa`).
+  - **2 אולפני ראיונות**: `LeetCode v21.0` (`7,156,289 B`, SHA-256 `39a13610...`) ו-`SWE v9.0` (`3,937,616 B`, SHA-256 `a200e904...`).
+  - **7 חלקי פיצול של `GK v17.0`** + `SHA256SUMS.txt`.
+  - **32 קורסים עצמאיים `v16.2`** מ-`00_General_Catalog`.
+- **איחוד בטוח (ללא `join_files.ps1`):** ה-7 חלקים חוברו ב-Python במצב `"wb"` ונבדקו:
+  - גודל ZIP: **`34,299,535 B`**
+  - SHA-256: **`2fec5ce1b35f8830e5c1cbcb5cd0f12321c28f623c9c80c457f6ae6ba03cd16b`**
+  - חילוץ מאובטח (בדיקת ZipSlip) של **56 קבצים בדיוק** ל-`02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/`.
+- **גיבוי בלתי-משתנה:** כל קובצי המקור הועתקו ל-`_backups/v12_10_clean/` (10), `_backups/interview_studios_clean/` (2), ו-`_backups/v17_0_clean/` (56).
+
+## שלב 3 — הפקת השכבה העצמאית הכפולה, פורטל ומניפסט
+- נכתב `_qa_scripts/build_v17_standalone.py` (Single-Pass Regex למניעת שכתוב כפול) שהפיק **32/32** קבצי `v17_standalone/` לפי הכלל הדטרמיניסטי שבמסמך הייחוס 2 חלק ה' סעיף 3 — עם **563 קישורים יחסיים משוכתבים ו-0 קישורים לא פתורים**.
+- נבנה פורטל `01_Code_Tracks_v12_10/index_code_tracks.html` בעברית RTL עם Dark Mode ופלטות צבעים ייחודיות לכל 10 השפות.
+- נוצר `manifest_assets.json` כ-Single Source of Truth.
+
+## שלב 4 — סבב בקרת איכות בסיסי + גילוי 8 תיקונים אמיתיים
+בבדיקה הסטטית, בדיקת Playwright E2E וסקירה ויזואלית של כל 7 גיליונות ה-Contact Sheets + חיתוכי SVG ברזולוציה גבוהה התגלו ותוקנו **8 סוגיות אמיתיות** באמצעות `_qa_scripts/patches/apply_polish_patches.py`:
+1. `safeRichHtml` חסר `bdi` ב-8 שפות קוד (15 הגדרות).
+2. Python `svg_slice_ruler`: היפוך BiDi של `(0..5)` / `(-6..-1)` ושורת הדוגמה התחתונה.
+3. Python `svg_operator_precedence`: היפוך BiDi בשורות האופרטורים ועיגון נקודתיים בעברית.
+4. JavaScript `svg_ch3_strings_ieee754`: היפוך `(0-based, Immutable)` ו-`<text>` ריק מיותר.
+5. TypeScript `ex_11_1` (`doubleAsync`): שגיאת Promise לא-מטופל בעת הרצת starter — נוספו `.catch(() => {})`.
+6. C++ (`214` שדות) ו-Rust (`3` שדות): ניקוי `<code dir="ltr">...</code>` ו-`&rlm;` משדות קוד/טקסט רגיל (`esc()`) + הגנת רגרסיה קבועה ב-`verify_integrity.py`.
+7. GK `index_v7.html`: רוחב `#course-search-input` בדסקטופ ירד ל-`188px` במצב Offline — ננעל ל-`min-width: 245px`.
+8. GK 49 שלבים (+ סנכרון מלא ל-32 `v17_standalone`):
+   - הוספת מאזין סגירה בלחיצת רקע ל-`#v16TestOutOverlay` (לצד `Escape` ו-`×`).
+   - חיזוק ניגודיות Dark Mode ל-WCAG AAA (`#f8fafc` על `#1e293b`) בקישורי `.sb-track-crumb-links a` (21 שלבים היו בטווח `4.07–4.45`).
+
+## שלב 5 — אימות סופי (100% PASS)
+- `py_compile` + `ruff`: **PASS**
+- `verify_integrity.py` (מלא + `--ci-light`): **PASS (0 errors)** — `148/148` SVGs בקוד, `108/108` `ast.parse` ב-Python, `3,488` SVGs ב-GK, `49/49` מפות מסלול, `41/41` `prev_stage`/`next_stage`.
+- `run_full_qa_suite.py`: **total_failures = 0** — `10/10` שפות קוד (`346/346` תתי-פרקים, `408/408` תרגילים, `0` false-pass, `ch6HashMutated: True`), `2/2` אולפני ראיונות, `3/3` מסכי בית + `49/49` שלבי GK, `32/32` `v17_standalone`, `32/32` `v16.2`.
+- commit מקומי `88baa48` עבר את `.githooks/pre-commit`.
+
+## שלב 6 — הכנה ל-Cloudflare ודחיפה למאגר הציבורי `learning-code`
+- נוצר המאגר הציבורי [github.com/7267134-boop/learning-code](https://github.com/7267134-boop/learning-code) ושויך כ-`origin`.
+- בוצעה סריקת סודות (`0` ממצאים) ובדיקת מגבלות גודל (`133` קבצי אתר, `271.00 MB`, קובץ מקסימלי `6.82 MB` < מגבלת `25 MiB` של Cloudflare ומגבלת `100 MB` של GitHub).
+- נוספו `index.html`, `wrangler.jsonc`, `.assetsignore`, `_headers`, `README.md` ותיקיית `docs/` מלאה.
+- עודכן `.gitignore` כך שכל קובצי האתר (ללא `_backups/`, `.venv/`, `*.zip`, `*.part*` ו-PNG screenshots) יישמרו ב-Git ויידחפו ל-`origin/main` מוכנים לחיבור ישיר ל-Cloudflare Workers Static Assets.

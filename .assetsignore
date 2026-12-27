@@ -1,0 +1,22 @@
+# Exclude non-web files from Cloudflare Workers Static Assets uploads
+.git
+.github
+.githooks
+.gitignore
+.assetsignore
+.venv
+_backups
+_staging
+_qa_scripts
+docs
+__pycache__
+*.py
+*.pyc
+*.md
+*.ps1
+*.sh
+*.zip
+*.part*
+**/SHA256SUMS.txt
+manifest_assets.json
+wrangler.jsonc
