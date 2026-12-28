@@ -272,7 +272,26 @@ if _orig_os_exit is not None:
 json.dumps(_out_rows)
 `;
 
+  async function runPythonViaCodapi(payload, onStatus, isEn) {
+    if (onStatus) onStatus(isEn ? '⏳ Running Python 3 tests (fast cloud sandbox — $0)...' : '⏳ מריץ טסטים בפייתון 3 (הרצה מהירה — $0)...');
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const script = `import base64 as _b64\n__lc_payload__ = _b64.b64decode("${b64}").decode("utf-8")\n` +
+      PY_JUDGE_RUNNER.replace(/\njson\.dumps\(_out_rows\)\s*$/, `\nprint("${MARKER}" + json.dumps(_out_rows))\n`);
+    const execRes = await execCodapi('python', script);
+    const rows = extractJudgeRows(execRes.stdout || '');
+    if (rows && Array.isArray(rows)) {
+      return { ok: true, rows, engine: isEn ? 'Python 3 (Fast Cloud Sandbox — $0)' : 'Python 3 (הרצה מהירה — $0)' };
+    }
+    return { ok: false, error: execRes.stderr || execRes.err || 'Codapi Python fallback' };
+  }
+
   async function runPythonJudge(payload, onStatus, isEn, _retry) {
+    // Fast path: if Pyodide isn't warm yet, run immediately in ~1s via Codapi Python while warming Pyodide in background!
+    if (!pyInstance && !_retry) {
+      ensureLcPyodide(null, isEn).catch(() => {});
+      const fast = await runPythonViaCodapi(payload, onStatus, isEn);
+      if (fast.ok) return fast;
+    }
     try {
       const py = await ensureLcPyodide(onStatus, isEn);
       if (onStatus) onStatus(isEn ? '⏳ Running Python test cases in browser...' : '⏳ מריץ טסטים בפייתון 3.12 בדפדפן...');
@@ -1281,6 +1300,12 @@ fun main() {
   function attachToTestEngine() {
     const TE = global.TestEngine10Lang;
     if (!TE || TE.runTestsAsync) return;
+
+    TE.prewarmPython = function prewarmPython() {
+      if (!pyInstance && !pyLoading) {
+        ensureLcPyodide(null, false).catch(() => {});
+      }
+    };
 
     TE.runTestsAsync = async function runTestsAsync(p, userCode, langId, uiLang, customCase, onStatus) {
       const isEn = uiLang === 'en';

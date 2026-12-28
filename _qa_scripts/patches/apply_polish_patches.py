@@ -1021,33 +1021,13 @@ def patch_leetcode_live_judge() -> list[str]:
             dirty = True
             changes.append("leetcode_v21: injected v21-lc-live-judge-script (Pyodide + Codapi $0 live judge)")
 
-    # Wire $('btnRunTests') to call async runTestsAsync with loading feedback & engine badge
-    old_handler = (
-        "$('btnRunTests')?.addEventListener('click', () => {\n"
-        "      let customCase = null;\n"
-        "      const cArgsRaw = ($('customTcArgs')?.value || '').trim();\n"
-        "      const cExpRaw = ($('customTcExp')?.value || '').trim();\n"
-        "      if (cArgsRaw) {\n"
-        "        try {\n"
-        "          const parsedArgs = JSON.parse(cArgsRaw);\n"
-        "          if (Array.isArray(parsedArgs)) {\n"
-        "            customCase = { rawArgs: parsedArgs, hasExpected: !!cExpRaw, rawExp: cExpRaw ? JSON.parse(cExpRaw) : undefined };\n"
-        "          }\n"
-        "        } catch (_) {}\n"
-        "      }\n"
-        "      const res = global.TestEngine10Lang.runTests(p, editor.value, STATE.activeLang, STATE.uiLang, customCase);\n"
-        "      const info = global.SolutionsEngine.getLangInfo(STATE.activeLang);\n"
-        "      const isEn = STATE.uiLang === 'en';\n"
-        "      let summaryHtml = '';\n"
-        "      if (res.live) {\n"
-        "        const allOk = res.passed === res.total && res.total > 0;\n"
-        "        summaryHtml = `<div class=\"test-summary ${allOk ? 'ok' : 'fail'}\"><span>${esc(t('tests_summary', res.passed, res.total, info.label, res.elapsedMs))}</span></div>`;"
-    )
+    # Wire $('btnRunTests') to call async runTestsAsync with instant button feedback, auto-scroll, error guard & engine badge
     new_handler = (
         "$('btnRunTests')?.addEventListener('click', async () => {\n"
         "      const runBtnEl = $('btnRunTests');\n"
         "      const resBoxEl = $('practiceTestResults');\n"
-        "      if (runBtnEl) runBtnEl.disabled = true;\n"
+        "      const origBtnText = runBtnEl ? runBtnEl.textContent : '';\n"
+        "      if (runBtnEl) { runBtnEl.disabled = true; runBtnEl.textContent = (STATE.uiLang === 'en' ? '⏳ Running...' : '⏳ מריץ טסטים...'); }\n"
         "      let customCase = null;\n"
         "      const cArgsRaw = ($('customTcArgs')?.value || '').trim();\n"
         "      const cExpRaw = ($('customTcExp')?.value || '').trim();\n"
@@ -1061,14 +1041,23 @@ def patch_leetcode_live_judge() -> list[str]:
         "      }\n"
         "      const info = global.SolutionsEngine.getLangInfo(STATE.activeLang);\n"
         "      const isEn = STATE.uiLang === 'en';\n"
-        "      const onStatus = (msg) => { if (resBoxEl) resBoxEl.innerHTML = `<div class=\"test-summary static-info\"><span>${esc(msg)}</span></div>`; };\n"
+        "      const onStatus = (msg) => {\n"
+        "        if (runBtnEl) runBtnEl.textContent = msg.slice(0, 34);\n"
+        "        if (resBoxEl) {\n"
+        "          resBoxEl.innerHTML = `<div class=\"test-summary static-info\"><span>${esc(msg)}</span></div>`;\n"
+        "          resBoxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });\n"
+        "        }\n"
+        "      };\n"
         "      let res;\n"
         "      try {\n"
         "        res = (typeof global.TestEngine10Lang.runTestsAsync === 'function')\n"
         "          ? await global.TestEngine10Lang.runTestsAsync(p, editor.value, STATE.activeLang, STATE.uiLang, customCase, onStatus)\n"
         "          : global.TestEngine10Lang.runTests(p, editor.value, STATE.activeLang, STATE.uiLang, customCase);\n"
+        "      } catch (err) {\n"
+        "        if (resBoxEl) resBoxEl.innerHTML = `<div class=\"test-summary fail\"><span>⚠️ ${esc(String(err && err.message ? err.message : err))}</span></div>`;\n"
+        "        return;\n"
         "      } finally {\n"
-        "        if (runBtnEl) runBtnEl.disabled = false;\n"
+        "        if (runBtnEl) { runBtnEl.disabled = false; runBtnEl.textContent = origBtnText; }\n"
         "      }\n"
         "      let summaryHtml = '';\n"
         "      if (res.live) {\n"
@@ -1076,19 +1065,55 @@ def patch_leetcode_live_judge() -> list[str]:
         "        const engBadge = res.engine ? ` · ${res.engine}` : '';\n"
         "        summaryHtml = `<div class=\"test-summary ${allOk ? 'ok' : 'fail'}\"><span>${esc(t('tests_summary', res.passed, res.total, info.label, res.elapsedMs))}${esc(engBadge)}</span></div>`;"
     )
-    if "global.TestEngine10Lang.runTestsAsync" not in html:
-        if old_handler in html:
-            html = html.replace(old_handler, new_handler, 1)
-            dirty = True
-            changes.append("leetcode_v21: wired #btnRunTests to async multi-language live judge")
-        elif old_handler.replace("\n", "\r\n") in html:
-            html = html.replace(old_handler.replace("\n", "\r\n"), new_handler.replace("\n", "\r\n"), 1)
-            dirty = True
-            changes.append("leetcode_v21: wired #btnRunTests to async multi-language live judge")
-        else:
-            raise RuntimeError("Could not find #btnRunTests handler in leetcode_master_studio_v21_gold_hebrew.html")
+    existing_handler_re = re.compile(
+        r"\$\('btnRunTests'\)\?\.addEventListener\('click',\s*(?:async\s*)?\(\)\s*=>\s*\{.*?summaryHtml = `<div class=\"test-summary \$\{allOk \? 'ok' : 'fail'\}\"><span>\$\{esc\(t\('tests_summary', res\.passed, res\.total, info\.label, res\.elapsedMs\)\)\}(?:\$\{esc\(engBadge\)\})?</span></div>`;",
+        re.S,
+    )
+    if "origBtnText" not in html:
+        new_html, n_h = existing_handler_re.subn(lambda _m: new_handler, html, count=1)
+        if n_h != 1:
+            raise RuntimeError("Could not locate #btnRunTests handler in leetcode_master_studio_v21_gold_hebrew.html")
+        html = new_html
+        dirty = True
+        changes.append("leetcode_v21: upgraded #btnRunTests with live spinner text, auto-scroll, and error guard")
     else:
-        changes.append("leetcode_v21: #btnRunTests already wired to runTestsAsync")
+        changes.append("leetcode_v21: #btnRunTests live UX already upgraded")
+
+    # Auto-scroll results table into view right after rendering results
+    old_res_end = "      $('practiceTestResults').innerHTML = `"
+    new_res_end = "      $('practiceTestResults').innerHTML = `"
+    if "scrollIntoView({ behavior: 'smooth', block: 'nearest' }); /* lc-res-scroll */" not in html:
+        scroll_anchor = "      if (res.live && res.passed === res.total && res.total > 0) {"
+        if scroll_anchor in html:
+            html = html.replace(
+                scroll_anchor,
+                "      $('practiceTestResults')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); /* lc-res-scroll */\n" + scroll_anchor,
+                1,
+            )
+            dirty = True
+            changes.append("leetcode_v21: added auto-scroll to #practiceTestResults after run")
+
+    # Update stale buildPracticeHtml isLive check + banner text so Python/Java/C#/C++/Go/Rust show live judge badge
+    old_is_live = "const isLive = (STATE.activeLang === 'javascript' || STATE.activeLang === 'typescript') && (p.ts || []).length > 0;"
+    new_is_live = "const isLive = ['python','javascript','typescript','java','csharp','cpp','go','rust','kotlin'].includes(STATE.activeLang) && (p.ts || []).length > 0;"
+    if old_is_live in html:
+        html = html.replace(old_is_live, new_is_live, 1)
+        dirty = True
+        changes.append("leetcode_v21: updated buildPracticeHtml isLive for all 9 live-judged languages")
+
+    old_static_banner = "isEn ? '🔍 Static syntax check only — switch to JavaScript / TypeScript for live execution' : '🔍 בדיקת תחביר סטטית בלבד — להרצה חיה מול קלטים בחר JavaScript / TypeScript'"
+    new_static_banner = "isEn ? '🔍 Static syntax check for this language/problem — switch to Python / JS / TS / Java / C# / C++ / Go / Rust for live tests' : '🔍 בדיקת תחביר סטטית לשפה/בעיה זו — להרצה חיה מול קלטים בחר Python / JS / TS / Java / C# / C++ / Go / Rust'"
+    if old_static_banner in html:
+        html = html.replace(old_static_banner, new_static_banner, 1)
+        dirty = True
+
+    # Silently pre-warm Pyodide when user opens the Python practice editor so first click is instant!
+    old_wire = "  function wirePracticePanel(p) {\n    const editor = $('practiceEditor');"
+    new_wire = "  function wirePracticePanel(p) {\n    if (STATE.activeLang === 'python' && global.TestEngine10Lang && typeof global.TestEngine10Lang.prewarmPython === 'function') global.TestEngine10Lang.prewarmPython();\n    const editor = $('practiceEditor');"
+    if "prewarmPython()" not in html and old_wire in html:
+        html = html.replace(old_wire, new_wire, 1)
+        dirty = True
+        changes.append("leetcode_v21: added background Pyodide pre-warm on Python practice panel open")
 
     if dirty:
         lc_path.write_text(html, encoding="utf-8")

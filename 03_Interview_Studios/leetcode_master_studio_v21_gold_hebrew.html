@@ -3923,7 +3923,26 @@ if _orig_os_exit is not None:
 json.dumps(_out_rows)
 `;
 
+  async function runPythonViaCodapi(payload, onStatus, isEn) {
+    if (onStatus) onStatus(isEn ? '⏳ Running Python 3 tests (fast cloud sandbox — $0)...' : '⏳ מריץ טסטים בפייתון 3 (הרצה מהירה — $0)...');
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const script = `import base64 as _b64\n__lc_payload__ = _b64.b64decode("${b64}").decode("utf-8")\n` +
+      PY_JUDGE_RUNNER.replace(/\njson\.dumps\(_out_rows\)\s*$/, `\nprint("${MARKER}" + json.dumps(_out_rows))\n`);
+    const execRes = await execCodapi('python', script);
+    const rows = extractJudgeRows(execRes.stdout || '');
+    if (rows && Array.isArray(rows)) {
+      return { ok: true, rows, engine: isEn ? 'Python 3 (Fast Cloud Sandbox — $0)' : 'Python 3 (הרצה מהירה — $0)' };
+    }
+    return { ok: false, error: execRes.stderr || execRes.err || 'Codapi Python fallback' };
+  }
+
   async function runPythonJudge(payload, onStatus, isEn, _retry) {
+    // Fast path: if Pyodide isn't warm yet, run immediately in ~1s via Codapi Python while warming Pyodide in background!
+    if (!pyInstance && !_retry) {
+      ensureLcPyodide(null, isEn).catch(() => {});
+      const fast = await runPythonViaCodapi(payload, onStatus, isEn);
+      if (fast.ok) return fast;
+    }
     try {
       const py = await ensureLcPyodide(onStatus, isEn);
       if (onStatus) onStatus(isEn ? '⏳ Running Python test cases in browser...' : '⏳ מריץ טסטים בפייתון 3.12 בדפדפן...');
@@ -4932,6 +4951,12 @@ fun main() {
   function attachToTestEngine() {
     const TE = global.TestEngine10Lang;
     if (!TE || TE.runTestsAsync) return;
+
+    TE.prewarmPython = function prewarmPython() {
+      if (!pyInstance && !pyLoading) {
+        ensureLcPyodide(null, false).catch(() => {});
+      }
+    };
 
     TE.runTestsAsync = async function runTestsAsync(p, userCode, langId, uiLang, customCase, onStatus) {
       const isEn = uiLang === 'en';
@@ -5989,7 +6014,7 @@ fun main() {
     const draftKey = `${p.id}_${STATE.activeLang}`;
     const starter = global.SolutionsEngine.getStarterCode(p, STATE.activeLang);
     const currentCode = STATE.userDrafts[draftKey] ?? starter;
-    const isLive = (STATE.activeLang === 'javascript' || STATE.activeLang === 'typescript') && (p.ts || []).length > 0;
+    const isLive = ['python','javascript','typescript','java','csharp','cpp','go','rust','kotlin'].includes(STATE.activeLang) && (p.ts || []).length > 0;
     const lineCount = Math.max(1, String(currentCode).split('\n').length);
     const gutterNums = Array.from({ length: lineCount }, (_, i) => i + 1).join('\n');
 
@@ -6015,7 +6040,7 @@ fun main() {
             <input type="text" id="customTcExp" placeholder='${isEn ? 'Expected output (optional)' : 'פלט צפוי (אופציונלי), למשל [0,1]'}' />
           </div>
         </details>
-        <div class="p-sub" style="margin-bottom:12px;">${esc(isLive ? t('live_note') : (isEn ? '🔍 Static syntax check only — switch to JavaScript / TypeScript for live execution' : '🔍 בדיקת תחביר סטטית בלבד — להרצה חיה מול קלטים בחר JavaScript / TypeScript'))}</div>
+        <div class="p-sub" style="margin-bottom:12px;">${esc(isLive ? t('live_note') : (isEn ? '🔍 Static syntax check for this language/problem — switch to Python / JS / TS / Java / C# / C++ / Go / Rust for live tests' : '🔍 בדיקת תחביר סטטית לשפה/בעיה זו — להרצה חיה מול קלטים בחר Python / JS / TS / Java / C# / C++ / Go / Rust'))}</div>
         <div id="practiceTestResults"></div>
       </div>`;
   }
@@ -6093,7 +6118,8 @@ fun main() {
     $('btnRunTests')?.addEventListener('click', async () => {
       const runBtnEl = $('btnRunTests');
       const resBoxEl = $('practiceTestResults');
-      if (runBtnEl) runBtnEl.disabled = true;
+      const origBtnText = runBtnEl ? runBtnEl.textContent : '';
+      if (runBtnEl) { runBtnEl.disabled = true; runBtnEl.textContent = (STATE.uiLang === 'en' ? '⏳ Running...' : '⏳ מריץ טסטים...'); }
       let customCase = null;
       const cArgsRaw = ($('customTcArgs')?.value || '').trim();
       const cExpRaw = ($('customTcExp')?.value || '').trim();
@@ -6107,14 +6133,23 @@ fun main() {
       }
       const info = global.SolutionsEngine.getLangInfo(STATE.activeLang);
       const isEn = STATE.uiLang === 'en';
-      const onStatus = (msg) => { if (resBoxEl) resBoxEl.innerHTML = `<div class="test-summary static-info"><span>${esc(msg)}</span></div>`; };
+      const onStatus = (msg) => {
+        if (runBtnEl) runBtnEl.textContent = msg.slice(0, 34);
+        if (resBoxEl) {
+          resBoxEl.innerHTML = `<div class="test-summary static-info"><span>${esc(msg)}</span></div>`;
+          resBoxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
       let res;
       try {
         res = (typeof global.TestEngine10Lang.runTestsAsync === 'function')
           ? await global.TestEngine10Lang.runTestsAsync(p, editor.value, STATE.activeLang, STATE.uiLang, customCase, onStatus)
           : global.TestEngine10Lang.runTests(p, editor.value, STATE.activeLang, STATE.uiLang, customCase);
+      } catch (err) {
+        if (resBoxEl) resBoxEl.innerHTML = `<div class="test-summary fail"><span>⚠️ ${esc(String(err && err.message ? err.message : err))}</span></div>`;
+        return;
       } finally {
-        if (runBtnEl) runBtnEl.disabled = false;
+        if (runBtnEl) { runBtnEl.disabled = false; runBtnEl.textContent = origBtnText; }
       }
       let summaryHtml = '';
       if (res.live) {
