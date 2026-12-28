@@ -578,6 +578,409 @@ def patch_gk_typography_and_index_design() -> list[str]:
     return changes
 
 
+EDITOR_CARET_MARKER = 'id="v12-editor-caret-alignment-patch-v2"'
+EDITOR_CARET_CSS = (
+    f'<style {EDITOR_CARET_MARKER}>\n'
+    '/* 100% pixel-exact 1:1 caret, selection, height & wrap alignment between transparent <textarea> and .code-hl-backdrop */\n'
+    '.code-hl-wrap > textarea.runner-editor,\n'
+    '.code-hl-wrap > .code-hl-backdrop {\n'
+    '  direction: ltr !important;\n'
+    '  text-align: left !important;\n'
+    '  font-family: \'Fira Code\', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;\n'
+    '  font-size: 0.87rem !important;\n'
+    '  line-height: 1.68 !important;\n'
+    '  letter-spacing: 0 !important;\n'
+    '  word-spacing: 0 !important;\n'
+    '  tab-size: 4 !important;\n'
+    '  white-space: pre-wrap !important;\n'
+    '  word-break: break-word !important;\n'
+    '  overflow-wrap: break-word !important;\n'
+    '  font-weight: 400 !important;\n'
+    '  font-style: normal !important;\n'
+    '  font-variant-ligatures: none !important;\n'
+    '  font-feature-settings: "liga" 0, "calt" 0 !important;\n'
+    '  padding: 1rem 1.2rem !important;\n'
+    '  border: 0 !important;\n'
+    '  margin: 0 !important;\n'
+    '  box-sizing: border-box !important;\n'
+    '}\n'
+    '/* Lock <textarea> height 1:1 to .code-hl-backdrop so .code-hl-wrap NEVER scrolls top lines out of view */\n'
+    '.code-hl-wrap:has(#ideCodeInput) > .code-hl-backdrop,\n'
+    '.code-hl-wrap:has(#progEditor) > .code-hl-backdrop {\n'
+    '  min-height: 280px !important;\n'
+    '}\n'
+    '.code-hl-wrap > textarea.runner-editor {\n'
+    '  top: 0 !important;\n'
+    '  bottom: 0 !important;\n'
+    '  min-height: 0 !important;\n'
+    '  height: 100% !important;\n'
+    '}\n'
+    '.code-hl-wrap.v12-has-live-gutter > textarea.runner-editor {\n'
+    '  left: 3.1rem !important;\n'
+    '  width: calc(100% - 3.1rem) !important;\n'
+    '  padding: 1rem 1.2rem !important;\n'
+    '}\n'
+    '.code-hl-wrap.has-line-gutter:not(.v12-has-live-gutter) > textarea.runner-editor {\n'
+    '  left: 2.55rem !important;\n'
+    '  width: calc(100% - 2.55rem) !important;\n'
+    '  padding: 1rem 1.2rem !important;\n'
+    '}\n'
+    '/* Neutralize bolding & BiDi-isolate differences inside live editable backdrop so caret NEVER drifts */\n'
+    '.code-hl-backdrop span,\n'
+    '.code-hl-backdrop bdi {\n'
+    '  font-weight: 400 !important;\n'
+    '  font-style: normal !important;\n'
+    '  letter-spacing: 0 !important;\n'
+    '  unicode-bidi: normal !important;\n'
+    '}\n'
+    '/* Align line-number gutter buttons 1:1 with editor rows (0.87rem * 1.68 = 1.4616rem) */\n'
+    '.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter {\n'
+    '  padding-top: 1rem !important;\n'
+    '  padding-bottom: 1rem !important;\n'
+    '}\n'
+    '.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter .v12-gutter-btn {\n'
+    '  height: 1.4616rem !important;\n'
+    '  line-height: 1.4616rem !important;\n'
+    '}\n'
+    '</style>\n'
+)
+
+CODAPI_SANDBOX_MAP = {
+    "c": "gcc",
+    "cpp": "cpp",
+    "java": "java",
+    "csharp": "dotnet",
+    "go": "go",
+    "rust": "rust",
+}
+
+
+def patch_code_editors_caret_and_codapi() -> list[str]:
+    changes: list[str] = []
+    caret_patched = 0
+    sync_patched = 0
+    codapi_patched = 0
+
+    all_langs = ["python", "javascript", "typescript", "sql", "c", "cpp", "java", "csharp", "go", "rust"]
+    piston_re = re.compile(
+        r"try\s*\{\s*const resp = await fetch\('https://emkc\.org/api/v2/piston/execute'.*?\}\s*catch\s*\(_\)\s*\{\}",
+        re.S,
+    )
+
+    for lang in all_langs:
+        p = CODE_DIR / f"{lang}_zero_to_100_mastery_v12_10.html"
+        html = p.read_text(encoding="utf-8")
+        dirty = False
+
+        # 1. Inject/upgrade 1:1 caret alignment CSS into all 10 languages
+        old_caret_re = re.compile(r'<style id="v12-editor-caret-alignment-patch">.*?</style>\s*', re.S)
+        if old_caret_re.search(html):
+            html = old_caret_re.sub(EDITOR_CARET_CSS, html, count=1)
+            caret_patched += 1
+            dirty = True
+        elif EDITOR_CARET_MARKER not in html:
+            if "</head>" not in html:
+                raise RuntimeError(f"Missing </head> in {p.name}")
+            html = html.replace("</head>", EDITOR_CARET_CSS + "</head>", 1)
+            caret_patched += 1
+            dirty = True
+
+        # 2. Enforce dir="ltr" + scroll sync in syncHighlightEditor
+        old_sync = (
+            "        const pre = wrap.querySelector('.code-hl-backdrop');\n"
+            "        if (pre) {\n"
+            "          // Trailing newline prevents height mismatch on empty last line\n"
+            "          pre.innerHTML = highlightPython(ta.value) + '\\n';\n"
+            "          const h = Math.max(pre.scrollHeight, 92);\n"
+            "          ta.style.height = h + 'px';\n"
+            "        }"
+        )
+        new_sync = (
+            "        ta.setAttribute('dir', 'ltr');\n"
+            "        const pre = wrap.querySelector('.code-hl-backdrop');\n"
+            "        if (pre) {\n"
+            "          pre.setAttribute('dir', 'ltr');\n"
+            "          // Trailing newline prevents height mismatch on empty last line\n"
+            "          pre.innerHTML = highlightPython(ta.value) + '\\n';\n"
+            "          const h = Math.max(pre.scrollHeight, 92);\n"
+            "          ta.style.height = h + 'px';\n"
+            "          pre.scrollTop = ta.scrollTop;\n"
+            "          pre.scrollLeft = ta.scrollLeft;\n"
+            "        }"
+        )
+        if old_sync in html:
+            html = html.replace(old_sync, new_sync, 1)
+            sync_patched += 1
+            dirty = True
+        elif old_sync.replace("\n", "\r\n") in html:
+            html = html.replace(old_sync.replace("\n", "\r\n"), new_sync.replace("\n", "\r\n"), 1)
+            sync_patched += 1
+            dirty = True
+
+        # 3. Replace defunct emkc.org Piston API (HTTP 401 since Feb 2026) with live Codapi CORS API on all 6 compiled languages
+        if lang in CODAPI_SANDBOX_MAP:
+            sb = CODAPI_SANDBOX_MAP[lang]
+            cs_prep = (
+                "const _runCode = /\\busing\\s+System\\b/.test(code) ? code : ('using System;\\nusing System.Collections.Generic;\\nusing System.Linq;\\nusing System.Text;\\n' + code);\n          "
+                if lang == "csharp"
+                else "const _runCode = code;\n          "
+            )
+            codapi_block = (
+                "try {\n"
+                f"          {cs_prep}"
+                "const resp = await fetch('https://api.codapi.org/v1/exec', {\n"
+                "            method: 'POST',\n"
+                "            headers: { 'Content-Type': 'application/json' },\n"
+                f"            body: JSON.stringify({{ sandbox: '{sb}', command: 'run', files: {{ '': _runCode }} }})\n"
+                "          });\n"
+                "          if (resp.ok) {\n"
+                "            const data = await resp.json();\n"
+                "            if (data.ok) {\n"
+                "              return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(data.stdout || '(רץ בהצלחה ללא פלט הדפסה)', data.stderr || '');\n"
+                "            }\n"
+                "            if (data.stderr || data.stdout) {\n"
+                "              return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(data.stdout || '', data.stderr || 'שגיאת קומפילציה / ריצה');\n"
+                "            }\n"
+                "          }\n"
+                "        } catch (_) {}"
+            )
+            if "api.codapi.org/v1/exec" not in html:
+                new_html, n_sub = piston_re.subn(lambda _m: codapi_block, html, count=1)
+                if n_sub != 1:
+                    raise RuntimeError(f"Expected Piston fetch block not found in {lang}")
+                html = new_html
+                codapi_patched += 1
+                dirty = True
+            elif lang == "csharp" and "_runCode" not in html:
+                old_cs_codapi_re = re.compile(
+                    r"try\s*\{\s*const resp = await fetch\('https://api\.codapi\.org/v1/exec'.*?\}\s*catch\s*\(_\)\s*\{\}",
+                    re.S,
+                )
+                new_html, n_sub = old_cs_codapi_re.subn(lambda _m: codapi_block, html, count=1)
+                if n_sub != 1:
+                    raise RuntimeError("Could not upgrade C# Codapi block with implicit usings")
+                html = new_html
+                codapi_patched += 1
+                dirty = True
+
+        if dirty:
+            p.write_text(html, encoding="utf-8")
+
+    changes.append(
+        f"Code Tracks (10 langs): 1:1 caret alignment CSS (patched={caret_patched}), "
+        f"LTR/scroll sync (patched={sync_patched}), Codapi live compiler for 6 compiled langs (patched={codapi_patched})"
+    )
+    return changes
+
+
+def patch_python_pyodide_hardening() -> list[str]:
+    changes: list[str] = []
+    p = CODE_DIR / "python_zero_to_100_mastery_v12_10.html"
+    html = p.read_text(encoding="utf-8")
+    marker = "/* v12-pyodide-hardened-v1 */"
+    if marker in html:
+        changes.append("python: Pyodide hardening already applied")
+        return changes
+
+    # 1. Replace ensurePyodide + runPythonSnippet with hardened, self-healing, sqlite3/asyncio/input/SystemExit-safe version
+    old_py_re = re.compile(
+        r"async function ensurePyodide\(\)\s*\{.*?async function runPythonSnippet\(code\)\s*\{.*?return JSON\.parse\(resultJson\);\s*\}",
+        re.S,
+    )
+    new_py_block = (
+        f"{marker}\n"
+        "      function resetPyodide() {\n"
+        "        pyodideInstance = null;\n"
+        "        pyodideLoadingPromise = null;\n"
+        "      }\n\n"
+        "      async function ensurePyodide() {\n"
+        "        if (pyodideInstance) return pyodideInstance;\n"
+        "        if (pyodideLoadingPromise) return pyodideLoadingPromise;\n"
+        "        setPyStatus('#f59e0b', 'טוען Python 3...');\n"
+        "        pyodideLoadingPromise = (async () => {\n"
+        "          try {\n"
+        "            if (typeof window.loadPyodide !== 'function') {\n"
+        "              await new Promise((resolve, reject) => {\n"
+        "                const existing = document.querySelector('script[data-v12-pyodide=\"1\"]');\n"
+        "                if (existing) existing.remove();\n"
+        "                const s = document.createElement('script');\n"
+        "                s.src = PYODIDE_URL;\n"
+        "                s.dataset.v12Pyodide = '1';\n"
+        "                s.onload = resolve;\n"
+        "                s.onerror = () => reject(new Error('להרצה חיה יש לפתוח בדפדפן (Chrome/Edge) עם חיבור אינטרנט פעיל.'));\n"
+        "                document.head.appendChild(s);\n"
+        "              });\n"
+        "            }\n"
+        "            const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/' });\n"
+        "            pyodideInstance = py;\n"
+        "            setPyStatus('#10b981', 'Python 3.12 חי');\n"
+        "            return py;\n"
+        "          } catch (err) {\n"
+        "            resetPyodide();\n"
+        "            setPyStatus('#ef4444', 'שגיאת טעינה — נסה שוב');\n"
+        "            throw err;\n"
+        "          }\n"
+        "        })();\n"
+        "        return pyodideLoadingPromise;\n"
+        "      }\n\n"
+        "      async function ensurePythonPackages(py, code) {\n"
+        "        if (/\\bsqlite3\\b/.test(code) && !py._v12SqliteLoaded) {\n"
+        "          try { await py.loadPackage('sqlite3'); py._v12SqliteLoaded = true; } catch (_) {}\n"
+        "        }\n"
+        "      }\n\n"
+        "      const PY_V12_EXEC_HELPER = `\n"
+        "import sys, os, io, ast, json, inspect, builtins, traceback, contextlib\n"
+        "async def _v12_exec_safe(_src, _filename, _ns):\n"
+        "    _orig_input = builtins.input\n"
+        "    _orig_os_exit = getattr(os, '_exit', None)\n"
+        "    def _safe_input(_prompt=''):\n"
+        "        if isinstance(sys.stdin, io.StringIO):\n"
+        "            return _orig_input(_prompt)\n"
+        "        try:\n"
+        "            import js\n"
+        "            _ans = js.window.prompt(str(_prompt) if _prompt else 'הזן קלט עבור התוכנית:')\n"
+        "            if _prompt:\n"
+        "                print(_prompt, end='')\n"
+        "            if _ans is None:\n"
+        "                print('')\n"
+        "                return ''\n"
+        "            print(_ans)\n"
+        "            return str(_ans)\n"
+        "        except Exception:\n"
+        "            return ''\n"
+        "    def _safe_os_exit(_code=0):\n"
+        "        raise SystemExit(_code)\n"
+        "    builtins.input = _safe_input\n"
+        "    os._exit = _safe_os_exit\n"
+        "    try:\n"
+        "        _tree = ast.parse(_src, filename=_filename, mode='exec')\n"
+        "        _uses_async_run = False\n"
+        "        class _AsyncRunRewriter(ast.NodeTransformer):\n"
+        "            def __init__(self):\n"
+        "                self._sync_depth = 0\n"
+        "            def visit_FunctionDef(self, node):\n"
+        "                self._sync_depth += 1\n"
+        "                self.generic_visit(node)\n"
+        "                self._sync_depth -= 1\n"
+        "                return node\n"
+        "            def visit_Call(self, node):\n"
+        "                nonlocal _uses_async_run\n"
+        "                self.generic_visit(node)\n"
+        "                if (self._sync_depth == 0\n"
+        "                    and isinstance(node.func, ast.Attribute)\n"
+        "                    and isinstance(node.func.value, ast.Name)\n"
+        "                    and node.func.value.id == 'asyncio'\n"
+        "                    and node.func.attr == 'run'\n"
+        "                    and len(node.args) >= 1):\n"
+        "                    _uses_async_run = True\n"
+        "                    return ast.copy_location(ast.Await(value=node.args[0]), node)\n"
+        "                return node\n"
+        "        _tree = _AsyncRunRewriter().visit(_tree)\n"
+        "        ast.fix_missing_locations(_tree)\n"
+        "        if _uses_async_run:\n"
+        "            _code_obj = compile(_tree, _filename, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)\n"
+        "            _res = eval(_code_obj, _ns)\n"
+        "            if inspect.isawaitable(_res):\n"
+        "                await _res\n"
+        "        else:\n"
+        "            exec(compile(_src, _filename, 'exec'), _ns)\n"
+        "    finally:\n"
+        "        builtins.input = _orig_input\n"
+        "        if _orig_os_exit is not None:\n"
+        "            os._exit = _orig_os_exit\n"
+        "`;\n\n"
+        "      async function runPythonSnippet(code, _retry) {\n"
+        "        try {\n"
+        "          const py = await ensurePyodide();\n"
+        "          await ensurePythonPackages(py, code);\n"
+        "          py.globals.set('__user_code__', code);\n"
+        "          const resultJson = await py.runPythonAsync(PY_V12_EXEC_HELPER + `\n"
+        "_buf = io.StringIO()\n"
+        "_err = ''\n"
+        "_ns = {'__name__': '__main__'}\n"
+        "try:\n"
+        "    with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):\n"
+        "        await _v12_exec_safe(__user_code__, '<main.py>', _ns)\n"
+        "except SystemExit as _se:\n"
+        "    if _se.code not in (None, 0):\n"
+        "        _err = f'SystemExit: התוכנית הסתיימה עם קוד יציאה ({_se.code})'\n"
+        "except BaseException:\n"
+        "    _err = traceback.format_exc()\n"
+        "json.dumps({'out': _buf.getvalue(), 'err': _err})\n"
+        "          `);\n"
+        "          return JSON.parse(resultJson);\n"
+        "        } catch (err) {\n"
+        "          const msg = String(err && err.message ? err.message : err);\n"
+        "          if (!_retry && /ExitStatus|Program terminated|unreachable|Aborted|Memory/i.test(msg)) {\n"
+        "            resetPyodide();\n"
+        "            return runPythonSnippet(code, true);\n"
+        "          }\n"
+        "          return { out: '', err: 'שגיאת מנוע Pyodide: ' + msg };\n"
+        "        }\n"
+        "      }"
+    )
+
+    new_html, n1 = old_py_re.subn(lambda _m: new_py_block, html, count=1)
+    if n1 != 1:
+        raise RuntimeError("Could not locate ensurePyodide + runPythonSnippet block in Python track")
+    html = new_html
+
+    # 2. Harden runTestsForExercise (support asyncio.run, sqlite3, BaseException/SystemExit, WASM recovery)
+    old_test_re = re.compile(
+        r"const py = await ensurePyodide\(\);\s*py\.globals\.set\('__sol_code__', code\);\s*py\.globals\.set\('__tests_json__', JSON\.stringify\(ex\.tests\)\);\s*const outJson = await py\.runPythonAsync\(`.*?json\.dumps\(_results\)\s*`\);",
+        re.S,
+    )
+    new_test_block = (
+        "const py = await ensurePyodide();\n"
+        "          await ensurePythonPackages(py, code + '\\n' + JSON.stringify(ex.tests));\n"
+        "          py.globals.set('__sol_code__', code);\n"
+        "          py.globals.set('__tests_json__', JSON.stringify(ex.tests));\n"
+        "          const outJson = await py.runPythonAsync(PY_V12_EXEC_HELPER + `\n"
+        "_tests = json.loads(__tests_json__)\n"
+        "_ns = {'__name__': '__main__'}\n"
+        "_results = []\n"
+        "_compile_err = ''\n"
+        "try:\n"
+        "    await _v12_exec_safe(__sol_code__, '<solution.py>', _ns)\n"
+        "except SystemExit as _se:\n"
+        "    if _se.code not in (None, 0):\n"
+        "        _compile_err = f'SystemExit: הקוד קרא ל-exit({_se.code})'\n"
+        "except BaseException:\n"
+        "    _compile_err = traceback.format_exc()\n"
+        "if _compile_err:\n"
+        "    for t in _tests:\n"
+        "        _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': False, 'err': _compile_err})\n"
+        "else:\n"
+        "    for t in _tests:\n"
+        "        try:\n"
+        "            await _v12_exec_safe(t['code'], '<test>', dict(_ns))\n"
+        "            _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': True, 'err': ''})\n"
+        "        except BaseException:\n"
+        "            _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': False, 'err': traceback.format_exc()})\n"
+        "json.dumps(_results)\n"
+        "          `);"
+    )
+    new_html, n2 = old_test_re.subn(lambda _m: new_test_block, html, count=1)
+    if n2 != 1:
+        raise RuntimeError("Could not locate runTestsForExercise Pyodide block in Python track")
+    html = new_html
+
+    # 3. Expand HEBREW_ERRORS with SystemExit, ModuleNotFoundError, and browser threading explanation
+    old_he_end = "AssertionError: ['בדיקת assert נכשלה (AssertionError): הפלט שהפונקציה החזירה שונה מהמצופה בטסט.', 'בדוק את קוד הטסט המוסבר למטה, ודא שהשתמשת ב-return ולא print, ובדוק מקרי קצה.'],"
+    new_he_end = (
+        old_he_end + "\n"
+        "        SystemExit: ['התוכנית עצרה במכוון באמצעות sys.exit() / exit().', 'בסביבת תרגול בדפדפן מומלץ להחזיר ערך (return) או לזרוק Exception במקום sys.exit().'],\n"
+        "        ModuleNotFoundError: ['מודול חיצוני לא נמצא בסביבת הדפדפן (ModuleNotFoundError).', 'השתמש בספרייה התקנית של Python (כגון json, math, sqlite3, asyncio) או הרץ מקומית במחשב לאחר pip install.'],\n"
+        "        \"can't start new thread\": ['מגבלת אבטחת דפדפן: יצירת Threads מקבילים (threading) אינה זמינה בתוך WebAssembly ללא SharedArrayBuffer.', 'למקביליות חיה בדפדפן השתמש ב-asyncio + await, או הרץ את דוגמת ה-threading במחשב המקומי עם python3.'],"
+    )
+    if old_he_end in html:
+        html = html.replace(old_he_end, new_he_end, 1)
+
+    p.write_text(html, encoding="utf-8")
+    changes.append("python: hardened Pyodide (self-healing ExitStatus/resetPyodide, BaseException/SystemExit catch, asyncio.run AST await, sqlite3 auto-load, safe input() prompt bridge)")
+    return changes
+
+
 def main() -> int:
     verify_backups()
     all_changes: list[str] = []
@@ -588,6 +991,8 @@ def main() -> int:
     all_changes.extend(patch_cpp_and_rust_raw_code_tags())
     all_changes.extend(patch_gk_index_and_testout())
     all_changes.extend(patch_gk_typography_and_index_design())
+    all_changes.extend(patch_code_editors_caret_and_codapi())
+    all_changes.extend(patch_python_pyodide_hardening())
 
     print("=== POLISH PATCHES SUMMARY ===")
     for c in all_changes:

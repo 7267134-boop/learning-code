@@ -70,7 +70,8 @@ npx wrangler deploy
 - **Python (`python_zero_to_100_mastery_v12_10.html`)** טוען בזמן הרצת קוד את `https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js`.
 - **SQL (`sql_zero_to_100_mastery_v12_10.html`)** טוען בזמן הרצת שאילתות את `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js`.
 - **עיצוב, טיפוגרפיה ואייקונים (`Code Tracks` + `GK v17.0` + `index_v7.html`):** טוענים `https://fonts.googleapis.com` (`Heebo`, `Rubik`, `Assistant`, `Atkinson Hyperlegible`, `JetBrains Mono`, `Fira Code`), `https://cdn.tailwindcss.com`, ו-`https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css` (עם fallback מקומי אוטומטי במצב Offline).
-- **חשוב:** אם תוסיף בעתיד כותרת `Content-Security-Policy`, חובה להתיר ב-`script-src` / `style-src` / `font-src` / `connect-src` / `wasm-unsafe-eval` את `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `cdn.tailwindcss.com`, `fonts.googleapis.com` ו-`fonts.gstatic.com`.
+- **הרצת קוד ערוך ל-6 השפות המקומפלות (`C`, `C++`, `Java`, `C#`, `Go`, `Rust`):** משתמשת ב-`https://api.codapi.org/v1/exec` (CORS מלא, במקום `emkc.org` Piston שנחסם ב-02/2026 עם `401`).
+- **חשוב:** אם תוסיף בעתיד כותרת `Content-Security-Policy`, חובה להתיר ב-`script-src` / `style-src` / `font-src` / `connect-src` / `wasm-unsafe-eval` את `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `cdn.tailwindcss.com`, `api.codapi.org`, `fonts.googleapis.com` ו-`fonts.gstatic.com`.
 
 ---
 

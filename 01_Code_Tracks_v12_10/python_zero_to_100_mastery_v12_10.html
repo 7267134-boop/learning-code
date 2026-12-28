@@ -1545,6 +1545,69 @@
     word-break: break-word;
   }
 </style>
+<style id="v12-editor-caret-alignment-patch-v2">
+/* 100% pixel-exact 1:1 caret, selection, height & wrap alignment between transparent <textarea> and .code-hl-backdrop */
+.code-hl-wrap > textarea.runner-editor,
+.code-hl-wrap > .code-hl-backdrop {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 0.87rem !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  tab-size: 4 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+  padding: 1rem 1.2rem !important;
+  border: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Lock <textarea> height 1:1 to .code-hl-backdrop so .code-hl-wrap NEVER scrolls top lines out of view */
+.code-hl-wrap:has(#ideCodeInput) > .code-hl-backdrop,
+.code-hl-wrap:has(#progEditor) > .code-hl-backdrop {
+  min-height: 280px !important;
+}
+.code-hl-wrap > textarea.runner-editor {
+  top: 0 !important;
+  bottom: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.code-hl-wrap.v12-has-live-gutter > textarea.runner-editor {
+  left: 3.1rem !important;
+  width: calc(100% - 3.1rem) !important;
+  padding: 1rem 1.2rem !important;
+}
+.code-hl-wrap.has-line-gutter:not(.v12-has-live-gutter) > textarea.runner-editor {
+  left: 2.55rem !important;
+  width: calc(100% - 2.55rem) !important;
+  padding: 1rem 1.2rem !important;
+}
+/* Neutralize bolding & BiDi-isolate differences inside live editable backdrop so caret NEVER drifts */
+.code-hl-backdrop span,
+.code-hl-backdrop bdi {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  unicode-bidi: normal !important;
+}
+/* Align line-number gutter buttons 1:1 with editor rows (0.87rem * 1.68 = 1.4616rem) */
+.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter .v12-gutter-btn {
+  height: 1.4616rem !important;
+  line-height: 1.4616rem !important;
+}
+</style>
 </head>
 <body>
 
@@ -2526,12 +2589,16 @@ window.safeRichHtml = function safeRichHtml(str) {
           wrap.appendChild(pre);
           wrap.appendChild(ta);
         }
+        ta.setAttribute('dir', 'ltr');
         const pre = wrap.querySelector('.code-hl-backdrop');
         if (pre) {
+          pre.setAttribute('dir', 'ltr');
           // Trailing newline prevents height mismatch on empty last line
           pre.innerHTML = highlightPython(ta.value) + '\n';
           const h = Math.max(pre.scrollHeight, 92);
           ta.style.height = h + 'px';
+          pre.scrollTop = ta.scrollTop;
+          pre.scrollLeft = ta.scrollLeft;
         }
       }
 
@@ -2572,49 +2639,139 @@ window.safeRichHtml = function safeRichHtml(str) {
         if (txt) txt.textContent = text;
       }
 
+      /* v12-pyodide-hardened-v1 */
+      function resetPyodide() {
+        pyodideInstance = null;
+        pyodideLoadingPromise = null;
+      }
+
       async function ensurePyodide() {
         if (pyodideInstance) return pyodideInstance;
         if (pyodideLoadingPromise) return pyodideLoadingPromise;
         setPyStatus('#f59e0b', 'טוען Python 3...');
-        pyodideLoadingPromise = new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = PYODIDE_URL;
-          s.onload = async () => {
-            try {
-              const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/' });
-              pyodideInstance = py;
-              setPyStatus('#10b981', 'Python 3.12 חי');
-              resolve(py);
-            } catch (err) {
-              setPyStatus('#ef4444', 'שגיאת טעינה');
-              reject(err);
+        pyodideLoadingPromise = (async () => {
+          try {
+            if (typeof window.loadPyodide !== 'function') {
+              await new Promise((resolve, reject) => {
+                const existing = document.querySelector('script[data-v12-pyodide="1"]');
+                if (existing) existing.remove();
+                const s = document.createElement('script');
+                s.src = PYODIDE_URL;
+                s.dataset.v12Pyodide = '1';
+                s.onload = resolve;
+                s.onerror = () => reject(new Error('להרצה חיה יש לפתוח בדפדפן (Chrome/Edge) עם חיבור אינטרנט פעיל.'));
+                document.head.appendChild(s);
+              });
             }
-          };
-          s.onerror = () => {
-            setPyStatus('#ef4444', 'נדרש אינטרנט להרצה');
-            reject(new Error('להרצה חיה יש להוריד את הקובץ ולפתוח בדפדפן (Chrome/Edge) עם חיבור אינטרנט.'));
-          };
-          document.head.appendChild(s);
-        });
+            const py = await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/' });
+            pyodideInstance = py;
+            setPyStatus('#10b981', 'Python 3.12 חי');
+            return py;
+          } catch (err) {
+            resetPyodide();
+            setPyStatus('#ef4444', 'שגיאת טעינה — נסה שוב');
+            throw err;
+          }
+        })();
         return pyodideLoadingPromise;
       }
 
-      async function runPythonSnippet(code) {
-        const py = await ensurePyodide();
-        py.globals.set('__user_code__', code);
-        const resultJson = await py.runPythonAsync(`
-import sys, io, json, traceback, contextlib
+      async function ensurePythonPackages(py, code) {
+        if (/\bsqlite3\b/.test(code) && !py._v12SqliteLoaded) {
+          try { await py.loadPackage('sqlite3'); py._v12SqliteLoaded = true; } catch (_) {}
+        }
+      }
+
+      const PY_V12_EXEC_HELPER = `
+import sys, os, io, ast, json, inspect, builtins, traceback, contextlib
+async def _v12_exec_safe(_src, _filename, _ns):
+    _orig_input = builtins.input
+    _orig_os_exit = getattr(os, '_exit', None)
+    def _safe_input(_prompt=''):
+        if isinstance(sys.stdin, io.StringIO):
+            return _orig_input(_prompt)
+        try:
+            import js
+            _ans = js.window.prompt(str(_prompt) if _prompt else 'הזן קלט עבור התוכנית:')
+            if _prompt:
+                print(_prompt, end='')
+            if _ans is None:
+                print('')
+                return ''
+            print(_ans)
+            return str(_ans)
+        except Exception:
+            return ''
+    def _safe_os_exit(_code=0):
+        raise SystemExit(_code)
+    builtins.input = _safe_input
+    os._exit = _safe_os_exit
+    try:
+        _tree = ast.parse(_src, filename=_filename, mode='exec')
+        _uses_async_run = False
+        class _AsyncRunRewriter(ast.NodeTransformer):
+            def __init__(self):
+                self._sync_depth = 0
+            def visit_FunctionDef(self, node):
+                self._sync_depth += 1
+                self.generic_visit(node)
+                self._sync_depth -= 1
+                return node
+            def visit_Call(self, node):
+                nonlocal _uses_async_run
+                self.generic_visit(node)
+                if (self._sync_depth == 0
+                    and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == 'asyncio'
+                    and node.func.attr == 'run'
+                    and len(node.args) >= 1):
+                    _uses_async_run = True
+                    return ast.copy_location(ast.Await(value=node.args[0]), node)
+                return node
+        _tree = _AsyncRunRewriter().visit(_tree)
+        ast.fix_missing_locations(_tree)
+        if _uses_async_run:
+            _code_obj = compile(_tree, _filename, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            _res = eval(_code_obj, _ns)
+            if inspect.isawaitable(_res):
+                await _res
+        else:
+            exec(compile(_src, _filename, 'exec'), _ns)
+    finally:
+        builtins.input = _orig_input
+        if _orig_os_exit is not None:
+            os._exit = _orig_os_exit
+`;
+
+      async function runPythonSnippet(code, _retry) {
+        try {
+          const py = await ensurePyodide();
+          await ensurePythonPackages(py, code);
+          py.globals.set('__user_code__', code);
+          const resultJson = await py.runPythonAsync(PY_V12_EXEC_HELPER + `
 _buf = io.StringIO()
-_err = ""
-_ns = {"__name__": "__main__"}
+_err = ''
+_ns = {'__name__': '__main__'}
 try:
     with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):
-        exec(compile(__user_code__, "<main.py>", "exec"), _ns)
-except Exception:
+        await _v12_exec_safe(__user_code__, '<main.py>', _ns)
+except SystemExit as _se:
+    if _se.code not in (None, 0):
+        _err = f'SystemExit: התוכנית הסתיימה עם קוד יציאה ({_se.code})'
+except BaseException:
     _err = traceback.format_exc()
-json.dumps({"out": _buf.getvalue(), "err": _err})
-        `);
-        return JSON.parse(resultJson);
+json.dumps({'out': _buf.getvalue(), 'err': _err})
+          `);
+          return JSON.parse(resultJson);
+        } catch (err) {
+          const msg = String(err && err.message ? err.message : err);
+          if (!_retry && /ExitStatus|Program terminated|unreachable|Aborted|Memory/i.test(msg)) {
+            resetPyodide();
+            return runPythonSnippet(code, true);
+          }
+          return { out: '', err: 'שגיאת מנוע Pyodide: ' + msg };
+        }
       }
 
       const HEBREW_ERRORS = {
@@ -2628,6 +2785,9 @@ json.dumps({"out": _buf.getvalue(), "err": _err})
         ZeroDivisionError: ['חלוקה באפס (ZeroDivisionError): אי אפשר לחלק ב-0.', 'בדוק שהמכנה שונה מאפס לפני החלוקה.'],
         AttributeError: ['שגיאת מתודה/תכונה (AttributeError): לאובייקט אין מתודה בשם זה.', 'בדוק את טיפוס האובייקט באמצעות print(type(x)).'],
         AssertionError: ['בדיקת assert נכשלה (AssertionError): הפלט שהפונקציה החזירה שונה מהמצופה בטסט.', 'בדוק את קוד הטסט המוסבר למטה, ודא שהשתמשת ב-return ולא print, ובדוק מקרי קצה.'],
+        SystemExit: ['התוכנית עצרה במכוון באמצעות sys.exit() / exit().', 'בסביבת תרגול בדפדפן מומלץ להחזיר ערך (return) או לזרוק Exception במקום sys.exit().'],
+        ModuleNotFoundError: ['מודול חיצוני לא נמצא בסביבת הדפדפן (ModuleNotFoundError).', 'השתמש בספרייה התקנית של Python (כגון json, math, sqlite3, asyncio) או הרץ מקומית במחשב לאחר pip install.'],
+        "can't start new thread": ['מגבלת אבטחת דפדפן: יצירת Threads מקבילים (threading) אינה זמינה בתוך WebAssembly ללא SharedArrayBuffer.', 'למקביליות חיה בדפדפן השתמש ב-asyncio + await, או הרץ את דוגמת ה-threading במחשב המקומי עם python3.'],
       };
 
       function explainPythonError(errText) {
@@ -2730,27 +2890,31 @@ json.dumps({"out": _buf.getvalue(), "err": _err})
         summaryEl.textContent = '⏳ מריץ טסטים בפייתון 3...';
         try {
           const py = await ensurePyodide();
+          await ensurePythonPackages(py, code + '\n' + JSON.stringify(ex.tests));
           py.globals.set('__sol_code__', code);
           py.globals.set('__tests_json__', JSON.stringify(ex.tests));
-          const outJson = await py.runPythonAsync(`
-import json, traceback
+          const outJson = await py.runPythonAsync(PY_V12_EXEC_HELPER + `
 _tests = json.loads(__tests_json__)
-_ns = {"__name__": "__main__"}
+_ns = {'__name__': '__main__'}
 _results = []
-_compile_err = ""
+_compile_err = ''
 try:
-    exec(compile(__sol_code__, "<solution.py>", "exec"), _ns)
-except Exception:
+    await _v12_exec_safe(__sol_code__, '<solution.py>', _ns)
+except SystemExit as _se:
+    if _se.code not in (None, 0):
+        _compile_err = f'SystemExit: הקוד קרא ל-exit({_se.code})'
+except BaseException:
     _compile_err = traceback.format_exc()
 if _compile_err:
-    for t in _tests: _results.append({"name": t["name"], "code": t["code"], "explain": t.get("explain",""), "passed": False, "err": _compile_err})
+    for t in _tests:
+        _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': False, 'err': _compile_err})
 else:
     for t in _tests:
         try:
-            exec(compile(t["code"], "<test>", "exec"), dict(_ns))
-            _results.append({"name": t["name"], "code": t["code"], "explain": t.get("explain",""), "passed": True, "err": ""})
-        except Exception:
-            _results.append({"name": t["name"], "code": t["code"], "explain": t.get("explain",""), "passed": False, "err": traceback.format_exc()})
+            await _v12_exec_safe(t['code'], '<test>', dict(_ns))
+            _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': True, 'err': ''})
+        except BaseException:
+            _results.append({'name': t['name'], 'code': t['code'], 'explain': t.get('explain',''), 'passed': False, 'err': traceback.format_exc()})
 json.dumps(_results)
           `);
           const results = JSON.parse(outJson);

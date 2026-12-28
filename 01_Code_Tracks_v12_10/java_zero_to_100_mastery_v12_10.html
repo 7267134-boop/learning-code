@@ -1599,6 +1599,69 @@ body:not(.tab-has-sidebar) #sidebar-toggle-btn { display: none !important; }
   }
 </style>
 
+<style id="v12-editor-caret-alignment-patch-v2">
+/* 100% pixel-exact 1:1 caret, selection, height & wrap alignment between transparent <textarea> and .code-hl-backdrop */
+.code-hl-wrap > textarea.runner-editor,
+.code-hl-wrap > .code-hl-backdrop {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 0.87rem !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  tab-size: 4 !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+  padding: 1rem 1.2rem !important;
+  border: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Lock <textarea> height 1:1 to .code-hl-backdrop so .code-hl-wrap NEVER scrolls top lines out of view */
+.code-hl-wrap:has(#ideCodeInput) > .code-hl-backdrop,
+.code-hl-wrap:has(#progEditor) > .code-hl-backdrop {
+  min-height: 280px !important;
+}
+.code-hl-wrap > textarea.runner-editor {
+  top: 0 !important;
+  bottom: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+.code-hl-wrap.v12-has-live-gutter > textarea.runner-editor {
+  left: 3.1rem !important;
+  width: calc(100% - 3.1rem) !important;
+  padding: 1rem 1.2rem !important;
+}
+.code-hl-wrap.has-line-gutter:not(.v12-has-live-gutter) > textarea.runner-editor {
+  left: 2.55rem !important;
+  width: calc(100% - 2.55rem) !important;
+  padding: 1rem 1.2rem !important;
+}
+/* Neutralize bolding & BiDi-isolate differences inside live editable backdrop so caret NEVER drifts */
+.code-hl-backdrop span,
+.code-hl-backdrop bdi {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  unicode-bidi: normal !important;
+}
+/* Align line-number gutter buttons 1:1 with editor rows (0.87rem * 1.68 = 1.4616rem) */
+.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+.code-hl-wrap.v12-has-live-gutter > .v12-live-gutter .v12-gutter-btn {
+  height: 1.4616rem !important;
+  line-height: 1.4616rem !important;
+}
+</style>
 </head>
 <body>
 
@@ -2158,12 +2221,16 @@ window.safeRichHtml = function safeRichHtml(str) {
           wrap.appendChild(pre);
           wrap.appendChild(ta);
         }
+        ta.setAttribute('dir', 'ltr');
         const pre = wrap.querySelector('.code-hl-backdrop');
         if (pre) {
+          pre.setAttribute('dir', 'ltr');
           // Trailing newline prevents height mismatch on empty last line
           pre.innerHTML = highlightPython(ta.value) + '\n';
           const h = Math.max(pre.scrollHeight, 92);
           ta.style.height = h + 'px';
+          pre.scrollTop = ta.scrollTop;
+          pre.scrollLeft = ta.scrollLeft;
         }
       }
 
@@ -2320,17 +2387,20 @@ window.safeRichHtml = function safeRichHtml(str) {
           return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(cached + '\n\n────────────────────────────\n✓ פלט מאומת מהרצה מקומית | להרצה במחשב שלך: ' + LOCAL_CLI_CMD, '' );
         }
         try {
-          const resp = await fetch('https://emkc.org/api/v2/piston/execute', {
+          const _runCode = code;
+          const resp = await fetch('https://api.codapi.org/v1/exec', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ language: PISTON_LANG, version: PISTON_VER, files: [{ content: code }] })
+            body: JSON.stringify({ sandbox: 'java', command: 'run', files: { '': _runCode } })
           });
           if (resp.ok) {
             const data = await resp.json();
-            const run = data.run || {};
-            const compile = data.compile || {};
-            if (compile.stderr) return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })('', compile.stderr );
-            return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(run.stdout || '(ללא פלט)', run.stderr || '' );
+            if (data.ok) {
+              return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(data.stdout || '(רץ בהצלחה ללא פלט הדפסה)', data.stderr || '');
+            }
+            if (data.stderr || data.stdout) {
+              return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })(data.stdout || '', data.stderr || 'שגיאת קומפילציה / ריצה');
+            }
           }
         } catch (_) {}
         return (function(_s,_e){ return { out: _s, err: _e, stdout: _s, error: _e }; })('💡 הקוד נערך! בשפת ' + LANG_NAME_EN + ' נדרש קומפיילר מקומי או חיבור רשת פעיל להרצת קוד חדש.\nהעתק והרץ במחשב שלך בעזרת:\n  ' + LOCAL_CLI_CMD, ''

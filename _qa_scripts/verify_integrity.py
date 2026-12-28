@@ -468,8 +468,13 @@ def verify_gk_html_file(path: Path, label: str, check_v16_leaks: bool = True, ch
                 or "{" in href
             ):
                 continue
-            target = Path(os.path.normpath(str(path.parent / href)))
-            if not target.exists():
+            if href.startswith("/"):
+                target = Path(os.path.normpath(str(ROOT / href.lstrip("/"))))
+                exists = target.exists() or (target.suffix == "" and target.with_suffix(".html").exists())
+            else:
+                target = Path(os.path.normpath(str(path.parent / href)))
+                exists = target.exists() or (target.suffix == "" and target.with_suffix(".html").exists())
+            if not exists:
                 failures.append(f"[GK_LINK:{label}] Broken relative link: {href}")
 
     return failures, svg_count
