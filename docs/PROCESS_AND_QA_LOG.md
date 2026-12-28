@@ -72,3 +72,10 @@
   - `C++` / `Go` / `Rust` / `Kotlin`: **Typed Driver Generators** דרך **Codapi**.
 - אומת ב-Playwright: **17/17 PASS** (`TwoSum` ב-9/9 שפות, `ListNode` ב-Python/Java/C#/C++, `TreeNode` ב-Python/Java, תשובה שגויה ו-`sys.exit(1)` בפייתון, `0` שגיאות Console/Page).
 - נכתב תדרוך מלא להרצה חיה ובקרת \$0: `docs/FREE_EXECUTION_GUIDE.md`.
+
+## שלב 10 — שדרוג אוניברסלי של כל הסברי הקוד לבועית הריחוף הקומפקטית (`#cp-hover-bubble`)
+- הועתק והותאם במדויק דפוס ה-Zero Point מ**מערכות הפעלה** ו**שפות תכנות** (`#cp-hover-bubble` צף צמוד מתחת לשורת הקוד בריחוף עם חץ 45°, `pointer-events: none`, פס סימון ציאן על השורה, ניגודיות AAA במצב בהיר וכהה, אפס לחיצות, הסתרת `#globalCodeExplainBar` ו-`.code-side-panel` המסורבלים):
+  - **10 מסלולי הקוד (`v12.10`):** `_qa_scripts/patches/cp_hover_bubble_code.js` — קדימות ל-`fullPrograms[].line_explanations` הידניים ולאחר מכן למסביר העומק של כל שפה.
+  - **49 שלבי `GK v17.0` + 32 `v17_standalone`:** `_qa_scripts/patches/cp_hover_bubble_gk.js` — בועית ריחוף ישירות מהסברי השורות המקוריים (`data-exp`).
+  - **`LeetCode Master Studio v21`:** `_qa_scripts/patches/cp_hover_bubble_lc.js` — מסביר שורה ספציפי ומודע-הקשר (בונה טבלת סמלים ומבני נתונים לפתרון, משלב שם הבעיה, שמות המשתנים והערות פנימיות — אפס טקסט גנרי), פעיל בפתרונות המוסברים (`1,932` שאלות × `10` שפות × `4` רמות), בהיגיון ומערכות, ובריחוף על מספרי השורות (`#editorGutter`) בעורך התרגול.
+- ב-`_headers` עודכן `/*.html` ל-`Cache-Control: public, max-age=0, must-revalidate` למניעת cache ישן בדפדפן, ופייתון ב-LeetCode הואץ ל-`<1.6s` בלחיצה קרה (Codapi מהיר + חימום Pyodide ברקע).

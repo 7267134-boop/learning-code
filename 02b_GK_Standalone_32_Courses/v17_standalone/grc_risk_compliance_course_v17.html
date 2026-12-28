@@ -2186,6 +2186,105 @@ html[data-v16-theme="dark"] .v162-qa-toggle-bar {
 <style id="v17-dark-sb-contrast-patch">html[data-v16-theme="dark"] .sb-track-crumb-links a { background: #1e293b !important; color: #f8fafc !important; border: 1px solid #475569 !important; }html[data-v16-theme="dark"] .sb-track-crumb-links a:hover { background: #334155 !important; color: #ffffff !important; }</style>
 <style>#v16ToolbarDock, #v16AaPopover, #v16CmdOverlay { display: none !important; }</style>
   <script src="/learning-theme-manager.js"></script>
+<style id="v17-cp-hover-bubble-css">
+
+/* Exact OS/PL Zero-Point Compact Hover Bubble (#cp-hover-bubble) flush right BELOW/ABOVE hovered line */
+#cp-hover-bubble {
+  position: fixed;
+  z-index: 10050;
+  max-width: min(460px, calc(100vw - 24px));
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.28), 0 3px 10px -2px rgba(2, 132, 199, 0.16);
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  direction: rtl;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+#cp-hover-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#cp-hover-bubble.place-above {
+  transform: translateY(-4px);
+}
+#cp-hover-bubble.place-above.visible {
+  transform: translateY(0);
+}
+#cp-hover-bubble::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  border-left: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-top: 1.5px solid rgba(56, 189, 248, 0.55);
+  left: var(--cp-arrow-x, 28px);
+  transform: translateX(-50%) rotate(45deg);
+  top: -6px;
+}
+#cp-hover-bubble.place-above::before {
+  top: auto;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(225deg);
+}
+html.dark #cp-hover-bubble,
+html[data-v16-theme="dark"] #cp-hover-bubble,
+html[data-theme="dark"] #cp-hover-bubble,
+body.dark #cp-hover-bubble {
+  background: rgba(15, 23, 42, 0.98);
+  color: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.65);
+}
+html.dark #cp-hover-bubble::before,
+html[data-v16-theme="dark"] #cp-hover-bubble::before,
+html[data-theme="dark"] #cp-hover-bubble::before,
+body.dark #cp-hover-bubble::before {
+  background: rgba(15, 23, 42, 0.98);
+  border-left-color: rgba(56, 189, 248, 0.65);
+  border-top-color: rgba(56, 189, 248, 0.65);
+}
+.cp-row-active {
+  background: rgba(56, 189, 248, 0.16) !important;
+  box-shadow: inset 3px 0 0 #38bdf8 !important;
+}
+#cp-hover-bubble code,
+#cp-hover-bubble .code-pill,
+#cp-hover-bubble span[dir="ltr"] {
+  background: #e0f2fe !important;
+  color: #0c4a6e !important;
+  border: 1px solid #bae6fd !important;
+  padding: 1px 5px !important;
+  border-radius: 5px !important;
+  font-weight: 700 !important;
+  font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 0.9em !important;
+  unicode-bidi: isolate !important;
+}
+html.dark #cp-hover-bubble code,
+html.dark #cp-hover-bubble .code-pill,
+html.dark #cp-hover-bubble span[dir="ltr"],
+html[data-v16-theme="dark"] #cp-hover-bubble code,
+html[data-theme="dark"] #cp-hover-bubble code,
+body.dark #cp-hover-bubble code {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+#globalCodeExplainBar, #codeTooltip { display: none !important; }
+.code-line { cursor: default !important; }
+
+</style>
 </head>
 <body>
 <a class="v16-skip-link" href="#main-scroll">דלג לתוכן הראשי</a>
@@ -5964,5 +6063,100 @@ body.dark-mode .sidebar, body.dark-mode aside.sidebar, html.dark .sidebar {
 })();
 </script>
 
+<script id="v17-cp-hover-bubble-js">
+/* v17-cp-hover-bubble-gk-v1 — Exact OS/PL Zero-Point Compact Hover Bubble for GK v17.0 (49 stages + 32 standalone)
+ * - Uses every stage's authored specific per-line explanation (data-exp / data-explain)
+ * - Pure mouseover hover right BELOW the hovered line (flips ABOVE if near bottom)
+ * - Hides bulky #globalCodeExplainBar & legacy tooltip; zero clicks required
+ */
+(function initGkHoverBubble() {
+  'use strict';
+  if (window.__v17CpHoverBubbleInit) return;
+  window.__v17CpHoverBubbleInit = true;
+
+  var bubbleEl = null;
+  var activeLine = null;
+
+  function ensureBubble() {
+    if (!bubbleEl || !document.body.contains(bubbleEl)) {
+      bubbleEl = document.getElementById('cp-hover-bubble');
+      if (!bubbleEl) {
+        bubbleEl = document.createElement('div');
+        bubbleEl.id = 'cp-hover-bubble';
+        bubbleEl.setAttribute('role', 'tooltip');
+        document.body.appendChild(bubbleEl);
+      }
+    }
+    return bubbleEl;
+  }
+
+  function hideBubble() {
+    if (activeLine) {
+      activeLine.classList.remove('cp-row-active');
+      activeLine = null;
+    }
+    if (bubbleEl) bubbleEl.classList.remove('visible');
+  }
+
+  function positionBubble(lineRect, clientX, text, key) {
+    if (!text) { hideBubble(); return; }
+    var b = ensureBubble();
+    if (b.dataset.curKey !== key) {
+      b.textContent = text;
+      b.dataset.curKey = key;
+    }
+    b.style.left = '0px';
+    b.style.top = '-9999px';
+    b.classList.remove('place-above');
+    b.classList.add('visible');
+
+    var bw = b.offsetWidth || 320;
+    var bh = b.offsetHeight || 56;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    var anchorX = Math.max(lineRect.left + 16, Math.min(vw - 16, clientX || (lineRect.left + lineRect.width * 0.4)));
+    var left = Math.round(Math.max(12, Math.min(vw - bw - 12, anchorX - bw * 0.5)));
+    var arrowX = Math.max(18, Math.min(bw - 18, Math.round(anchorX - left)));
+
+    var top = Math.round(lineRect.bottom + 8);
+    var placeAbove = false;
+    if (top + bh > vh - 12 && lineRect.top - bh - 10 > 8) {
+      top = Math.round(lineRect.top - bh - 8);
+      placeAbove = true;
+    }
+
+    b.classList.toggle('place-above', placeAbove);
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
+    b.style.setProperty('--cp-arrow-x', arrowX + 'px');
+  }
+
+  // Silence legacy click/hover tooltip handlers so only #cp-hover-bubble renders
+  window.showTooltip = function () {};
+  window.hideTooltip = function () {};
+
+  document.addEventListener('mousemove', function (ev) {
+    var el = ev.target && ev.target.nodeType === 1 ? ev.target.closest('.code-line') : null;
+    if (!el) {
+      if (activeLine) hideBubble();
+      return;
+    }
+    var exp = (el.getAttribute('data-exp') || el.getAttribute('data-explain') || '').trim();
+    if (!exp) {
+      if (activeLine) hideBubble();
+      return;
+    }
+    if (activeLine && activeLine !== el) activeLine.classList.remove('cp-row-active');
+    activeLine = el;
+    activeLine.classList.add('cp-row-active');
+    positionBubble(el.getBoundingClientRect(), ev.clientX, exp, exp.slice(0, 48));
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', hideBubble);
+  window.addEventListener('scroll', hideBubble, { passive: true, capture: true });
+})();
+
+</script>
 </body>
 </html>

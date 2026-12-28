@@ -1609,6 +1609,107 @@
 }
 </style>
   <script src="/learning-theme-manager.js"></script>
+<style id="v12-cp-hover-bubble-css">
+
+/* Exact OS/PL Zero-Point Compact Hover Bubble (#cp-hover-bubble) flush right BELOW/ABOVE hovered line */
+#cp-hover-bubble {
+  position: fixed;
+  z-index: 10050;
+  max-width: min(460px, calc(100vw - 24px));
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.28), 0 3px 10px -2px rgba(2, 132, 199, 0.16);
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  direction: rtl;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+#cp-hover-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#cp-hover-bubble.place-above {
+  transform: translateY(-4px);
+}
+#cp-hover-bubble.place-above.visible {
+  transform: translateY(0);
+}
+#cp-hover-bubble::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  border-left: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-top: 1.5px solid rgba(56, 189, 248, 0.55);
+  left: var(--cp-arrow-x, 28px);
+  transform: translateX(-50%) rotate(45deg);
+  top: -6px;
+}
+#cp-hover-bubble.place-above::before {
+  top: auto;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(225deg);
+}
+html.dark #cp-hover-bubble,
+html[data-v16-theme="dark"] #cp-hover-bubble,
+html[data-theme="dark"] #cp-hover-bubble,
+body.dark #cp-hover-bubble {
+  background: rgba(15, 23, 42, 0.98);
+  color: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.65);
+}
+html.dark #cp-hover-bubble::before,
+html[data-v16-theme="dark"] #cp-hover-bubble::before,
+html[data-theme="dark"] #cp-hover-bubble::before,
+body.dark #cp-hover-bubble::before {
+  background: rgba(15, 23, 42, 0.98);
+  border-left-color: rgba(56, 189, 248, 0.65);
+  border-top-color: rgba(56, 189, 248, 0.65);
+}
+.cp-row-active {
+  background: rgba(56, 189, 248, 0.16) !important;
+  box-shadow: inset 3px 0 0 #38bdf8 !important;
+}
+#cp-hover-bubble code,
+#cp-hover-bubble .code-pill,
+#cp-hover-bubble span[dir="ltr"] {
+  background: #e0f2fe !important;
+  color: #0c4a6e !important;
+  border: 1px solid #bae6fd !important;
+  padding: 1px 5px !important;
+  border-radius: 5px !important;
+  font-weight: 700 !important;
+  font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 0.9em !important;
+  unicode-bidi: isolate !important;
+}
+html.dark #cp-hover-bubble code,
+html.dark #cp-hover-bubble .code-pill,
+html.dark #cp-hover-bubble span[dir="ltr"],
+html[data-v16-theme="dark"] #cp-hover-bubble code,
+html[data-theme="dark"] #cp-hover-bubble code,
+body.dark #cp-hover-bubble code {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+#globalCodeExplainBar, #progFloatingTooltip, .raw-bulb { display: none !important; }
+.v12-gutter-btn > span:nth-child(2) { display: none !important; }
+.v12-gutter-btn { justify-content: center !important; }
+.raw-code-line { cursor: default !important; border-radius: 3px; transition: background 0.08s ease; }
+
+</style>
 </head>
 <body>
 
@@ -3356,7 +3457,7 @@ json.dumps(_results)
                   <button class="btn-run sc-run-ex" data-sc-id="${sc.id}" data-ex-idx="${eIdx}">▶ הרץ כאן</button>
                 </div>
               </div>
-              <div class="v12-annotated-pane"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>💡 לחץ או רחף על <strong>כל שורה בקוד</strong> להסבר מפורט (לפי הבורר משמאל)</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#334155;color:#f8fafc;border-color:#475569;">✏️ ערוך והרץ קוד</button></div><pre class="v12-annotated-code" dir="ltr" style="margin:0;border-radius:0 0 0.75rem 0.75rem;border:none;">${escHtml(ex.code)}</pre></div><div class="v12-edit-pane hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>✏️ מצב עריכה חופשית — לחץ ▶ הרץ קוד כדי להריץ את השינויים שלך</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#4338ca;color:#ffffff;border-color:#6366f1;">💡 חזרה למצב הסבר שורות</button></div><textarea class="runner-editor sc-ex-editor" data-sc-id="${sc.id}" data-ex-idx="${eIdx}" spellcheck="false">${escHtml(ex.code)}</textarea></div>
+              <div class="v12-annotated-pane"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>💡 לחץ או רחף על <strong>כל שורה בקוד</strong> להסבר מפורט</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#334155;color:#f8fafc;border-color:#475569;">✏️ ערוך והרץ קוד</button></div><pre class="v12-annotated-code" dir="ltr" style="margin:0;border-radius:0 0 0.75rem 0.75rem;border:none;">${escHtml(ex.code)}</pre></div><div class="v12-edit-pane hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>✏️ מצב עריכה חופשית — לחץ ▶ הרץ קוד כדי להריץ את השינויים שלך</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#4338ca;color:#ffffff;border-color:#6366f1;">💡 חזרה למצב הסבר שורות</button></div><textarea class="runner-editor sc-ex-editor" data-sc-id="${sc.id}" data-ex-idx="${eIdx}" spellcheck="false">${escHtml(ex.code)}</textarea></div>
               <pre class="runner-output ltr-code hidden sc-ex-out" data-sc-id="${sc.id}" data-ex-idx="${eIdx}"></pre>
               <div class="hidden info-box-rose sc-ex-err" data-sc-id="${sc.id}" data-ex-idx="${eIdx}" style="margin:0.65rem;font-size:0.82rem;"></div>
             </div>
@@ -3556,7 +3657,7 @@ json.dumps(_results)
                 <button class="btn-run ch-run-ex" data-ex-idx="${idx}">▶ הרץ כאן</button>
               </div>
             </div>
-            <div class="v12-annotated-pane"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>💡 לחץ או רחף על <strong>כל שורה בקוד</strong> להסבר מפורט (לפי הבורר משמאל)</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#334155;color:#f8fafc;border-color:#475569;">✏️ ערוך והרץ קוד</button></div><pre class="v12-annotated-code" dir="ltr" style="margin:0;border-radius:0 0 0.75rem 0.75rem;border:none;">${escHtml(ex.code)}</pre></div>
+            <div class="v12-annotated-pane"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>💡 לחץ או רחף על <strong>כל שורה בקוד</strong> להסבר מפורט</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#334155;color:#f8fafc;border-color:#475569;">✏️ ערוך והרץ קוד</button></div><pre class="v12-annotated-code" dir="ltr" style="margin:0;border-radius:0 0 0.75rem 0.75rem;border:none;">${escHtml(ex.code)}</pre></div>
             <div class="v12-edit-pane hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:0.42rem 0.75rem;background:#1e293b;border-bottom:1px solid #334155;font-size:0.76rem;color:#cbd5e1;"><span>✏️ מצב עריכה חופשית — לחץ ▶ הרץ כאן להרצת השינויים</span><button type="button" class="btn-soft v12-toggle-edit-btn" style="padding:0.2rem 0.6rem;font-size:0.74rem;background:#334155;color:#f8fafc;border-color:#475569;">💡 חזרה למצב הסבר שורות</button></div><textarea class="runner-editor ch-ex-editor" data-ex-idx="${idx}" spellcheck="false">${escHtml(ex.code)}</textarea></div>
             <pre class="runner-output ltr-code hidden ch-ex-out" data-ex-idx="${idx}"></pre>
             <div class="hidden info-box-rose ch-ex-err" data-ex-idx="${idx}" style="margin:0.65rem;font-size:0.82rem;"></div>
@@ -5886,6 +5987,199 @@ window.safeRichHtml = function safeRichHtml(str) {
   a.style.cssText = 'display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.5rem;padding:0.38rem 0.78rem;border-radius:999px;background:#0f172a;color:#fff;font-size:0.78rem;font-weight:800;text-decoration:none;';
   target.appendChild(a);
 })();
+</script>
+<script id="v12-cp-hover-bubble-js">
+/* v12-cp-hover-bubble-code-v1 — Exact OS/PL Zero-Point Compact Hover Bubble for all 10 Code Tracks
+ * - Sleek explanation-only floating bubble (#cp-hover-bubble) flush right BELOW the hovered line (flips ABOVE if near bottom)
+ * - Pure mouseover/hover — zero clicking, zero bulky side bar (#globalCodeExplainBar hidden), zero bulb clutter
+ * - Prioritizes hand-authored fullPrograms[].line_explanations[ln] before deep language-specific line explainers
+ */
+(function initCodeTracksHoverBubble() {
+  'use strict';
+  if (window.__v12CpHoverBubbleInit) return;
+  window.__v12CpHoverBubbleInit = true;
+
+  var bubbleEl = null;
+  var activeRow = null;
+
+  function ensureBubble() {
+    if (!bubbleEl || !document.body.contains(bubbleEl)) {
+      bubbleEl = document.getElementById('cp-hover-bubble');
+      if (!bubbleEl) {
+        bubbleEl = document.createElement('div');
+        bubbleEl.id = 'cp-hover-bubble';
+        bubbleEl.setAttribute('role', 'tooltip');
+        document.body.appendChild(bubbleEl);
+      }
+    }
+    return bubbleEl;
+  }
+
+  function hideBubble() {
+    if (activeRow) {
+      activeRow.classList.remove('cp-row-active');
+      activeRow = null;
+    }
+    if (bubbleEl) {
+      bubbleEl.classList.remove('visible');
+    }
+    var legacy = document.getElementById('progFloatingTooltip');
+    if (legacy) legacy.classList.add('hidden');
+  }
+
+  function getAuthoredProgramNote(targetEl, lineNum) {
+    try {
+      if (!targetEl.closest('#progEditorWrap, #tab-programs, #programsSection') && !targetEl.closest('.code-hl-wrap')?.querySelector('#progEditor')) {
+        return '';
+      }
+      var dataEl = document.getElementById('appDataJson');
+      if (!dataEl) return '';
+      if (!window.__v12ParsedProgramsCache) {
+        var parsed = JSON.parse(dataEl.textContent || '{}');
+        window.__v12ParsedProgramsCache = parsed.fullPrograms || [];
+      }
+      var progs = window.__v12ParsedProgramsCache;
+      var ta = document.getElementById('progEditor');
+      var curCode = ta ? ta.value : '';
+      for (var i = 0; i < progs.length; i++) {
+        if (progs[i] && progs[i].line_explanations && progs[i].code && curCode.trim() === progs[i].code.trim()) {
+          var note = progs[i].line_explanations[String(lineNum)] || progs[i].line_explanations[lineNum];
+          if (note) return String(note);
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function getLineExplanation(targetEl, rawCode, lineNum) {
+    var trimmed = String(rawCode || '').trim();
+    if (!trimmed) return '';
+
+    // 1. Hand-authored specific explanation (e.g. fullPrograms[].line_explanations)
+    var authored = getAuthoredProgramNote(targetEl, lineNum);
+    if (authored) return authored;
+
+    // 2. Language-specific deep explainer already embedded in the track
+    var html = '';
+    var fnNames = [
+      'explainJavaLineDeep', 'explainJsLineDeep', 'explainTsLineDeep',
+      'explainSqlLineDeep', 'explainCLineDeep', 'explainCppLineDeep', 'explainCSharpLineDeep',
+      'explainRustLineDeep', 'explainGoLine', 'explainPythonLineDeep', 'explainCodeLineSmart'
+    ];
+    for (var i = 0; i < fnNames.length; i++) {
+      var fn = window[fnNames[i]];
+      if (typeof fn === 'function') {
+        try {
+          html = fn(rawCode, lineNum) || '';
+          if (html) break;
+        } catch (_) {}
+      }
+    }
+    return String(html || '').trim();
+  }
+
+  function positionBubble(lineRect, clientX, html, key) {
+    if (!html) { hideBubble(); return; }
+    var b = ensureBubble();
+    if (b.dataset.curKey !== key) {
+      b.innerHTML = html;
+      b.dataset.curKey = key;
+    }
+    b.style.left = '0px';
+    b.style.top = '-9999px';
+    b.classList.remove('place-above');
+    b.classList.add('visible');
+
+    var bw = b.offsetWidth || 320;
+    var bh = b.offsetHeight || 56;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    var anchorX = Math.max(lineRect.left + 16, Math.min(vw - 16, clientX || (lineRect.left + lineRect.width * 0.4)));
+    var left = Math.round(Math.max(12, Math.min(vw - bw - 12, anchorX - bw * 0.5)));
+    var arrowX = Math.max(18, Math.min(bw - 18, Math.round(anchorX - left)));
+
+    var top = Math.round(lineRect.bottom + 8);
+    var placeAbove = false;
+    if (top + bh > vh - 12 && lineRect.top - bh - 10 > 8) {
+      top = Math.round(lineRect.top - bh - 8);
+      placeAbove = true;
+    }
+
+    b.classList.toggle('place-above', placeAbove);
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
+    b.style.setProperty('--cp-arrow-x', arrowX + 'px');
+  }
+
+  function resolveRowTarget(el) {
+    if (!el || el.nodeType !== 1) return null;
+    var row = el.closest('.raw-code-line');
+    if (row) {
+      return {
+        el: row,
+        raw: row.dataset.raw != null ? row.dataset.raw : (row.querySelector('.raw-code-txt')?.textContent || ''),
+        ln: parseInt(row.dataset.ln || '1', 10) || 1
+      };
+    }
+    var gbtn = el.closest('.v12-gutter-btn');
+    if (gbtn) {
+      var wrap = gbtn.closest('.code-hl-wrap, .v12-has-live-gutter');
+      var ta = wrap ? wrap.querySelector('textarea.runner-editor') : null;
+      var ln = parseInt((gbtn.textContent || '').replace(/[^\d]/g, ''), 10) || 1;
+      var lines = ta ? ta.value.replace(/\r\n/g, '\n').split('\n') : [];
+      return {
+        el: gbtn,
+        raw: lines[ln - 1] || '',
+        ln: ln
+      };
+    }
+    var crow = el.closest('.code-gutter-row');
+    if (crow) {
+      var wrap2 = crow.closest('.code-hl-wrap');
+      var ta2 = wrap2 ? wrap2.querySelector('textarea.runner-editor') : null;
+      var ln2 = parseInt((crow.textContent || '').replace(/[^\d]/g, ''), 10) || 1;
+      var lines2 = ta2 ? ta2.value.replace(/\r\n/g, '\n').split('\n') : [];
+      return {
+        el: crow,
+        raw: lines2[ln2 - 1] || '',
+        ln: ln2
+      };
+    }
+    return null;
+  }
+
+  // Force legacy code-explain mode to 'off' so legacy giant tooltip never pops alongside #cp-hover-bubble
+  try { localStorage.setItem('v12_code_explain_mode', 'off'); } catch (_) {}
+  if (typeof window.v12HideCodeTooltip === 'function') {
+    try { window.v12HideCodeTooltip(); } catch (_) {}
+  }
+
+  document.addEventListener('mousemove', function (ev) {
+    var hit = resolveRowTarget(ev.target);
+    if (!hit) {
+      if (activeRow) hideBubble();
+      return;
+    }
+    if (activeRow && activeRow !== hit.el) {
+      activeRow.classList.remove('cp-row-active');
+    }
+    activeRow = hit.el;
+    activeRow.classList.add('cp-row-active');
+
+    var exp = getLineExplanation(hit.el, hit.raw, hit.ln);
+    if (!exp) {
+      if (bubbleEl) bubbleEl.classList.remove('visible');
+      return;
+    }
+    var rect = hit.el.getBoundingClientRect();
+    positionBubble(rect, ev.clientX, exp, hit.ln + '|' + hit.raw);
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', hideBubble);
+  window.addEventListener('scroll', hideBubble, { passive: true, capture: true });
+})();
+
 </script>
 </body>
 </html>

@@ -1120,6 +1120,190 @@ def patch_leetcode_live_judge() -> list[str]:
     return changes
 
 
+CP_BUBBLE_BASE_CSS = """
+/* Exact OS/PL Zero-Point Compact Hover Bubble (#cp-hover-bubble) flush right BELOW/ABOVE hovered line */
+#cp-hover-bubble {
+  position: fixed;
+  z-index: 10050;
+  max-width: min(460px, calc(100vw - 24px));
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.28), 0 3px 10px -2px rgba(2, 132, 199, 0.16);
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  direction: rtl;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+#cp-hover-bubble.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+#cp-hover-bubble.place-above {
+  transform: translateY(-4px);
+}
+#cp-hover-bubble.place-above.visible {
+  transform: translateY(0);
+}
+#cp-hover-bubble::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.98);
+  border-left: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-top: 1.5px solid rgba(56, 189, 248, 0.55);
+  left: var(--cp-arrow-x, 28px);
+  transform: translateX(-50%) rotate(45deg);
+  top: -6px;
+}
+#cp-hover-bubble.place-above::before {
+  top: auto;
+  bottom: -6px;
+  transform: translateX(-50%) rotate(225deg);
+}
+html.dark #cp-hover-bubble,
+html[data-v16-theme="dark"] #cp-hover-bubble,
+html[data-theme="dark"] #cp-hover-bubble,
+body.dark #cp-hover-bubble {
+  background: rgba(15, 23, 42, 0.98);
+  color: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.65);
+}
+html.dark #cp-hover-bubble::before,
+html[data-v16-theme="dark"] #cp-hover-bubble::before,
+html[data-theme="dark"] #cp-hover-bubble::before,
+body.dark #cp-hover-bubble::before {
+  background: rgba(15, 23, 42, 0.98);
+  border-left-color: rgba(56, 189, 248, 0.65);
+  border-top-color: rgba(56, 189, 248, 0.65);
+}
+.cp-row-active {
+  background: rgba(56, 189, 248, 0.16) !important;
+  box-shadow: inset 3px 0 0 #38bdf8 !important;
+}
+#cp-hover-bubble code,
+#cp-hover-bubble .code-pill,
+#cp-hover-bubble span[dir="ltr"] {
+  background: #e0f2fe !important;
+  color: #0c4a6e !important;
+  border: 1px solid #bae6fd !important;
+  padding: 1px 5px !important;
+  border-radius: 5px !important;
+  font-weight: 700 !important;
+  font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, Consolas, monospace !important;
+  font-size: 0.9em !important;
+  unicode-bidi: isolate !important;
+}
+html.dark #cp-hover-bubble code,
+html.dark #cp-hover-bubble .code-pill,
+html.dark #cp-hover-bubble span[dir="ltr"],
+html[data-v16-theme="dark"] #cp-hover-bubble code,
+html[data-theme="dark"] #cp-hover-bubble code,
+body.dark #cp-hover-bubble code {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+"""
+
+
+def _upsert_tag(html: str, tag_id: str, tag_name: str, inner: str, before: str) -> tuple[str, bool]:
+    full_tag = f'<{tag_name} id="{tag_id}">\n{inner}\n</{tag_name}>'
+    pat = re.compile(rf'<{tag_name} id="{re.escape(tag_id)}">.*?</{tag_name}>', re.S)
+    if pat.search(html):
+        new_html = pat.sub(lambda _m: full_tag, html, count=1)
+        return new_html, new_html != html
+    if before not in html:
+        raise RuntimeError(f"Anchor {before!r} not found for {tag_id}")
+    return html.replace(before, full_tag + "\n" + before, 1), True
+
+
+def patch_cp_hover_bubble_universal() -> list[str]:
+    changes: list[str] = []
+    patches_dir = Path(__file__).parent
+
+    # 1. All 10 Code Tracks
+    code_js = (patches_dir / "cp_hover_bubble_code.js").read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    code_css = (
+        CP_BUBBLE_BASE_CSS
+        + "#globalCodeExplainBar, #progFloatingTooltip, .raw-bulb { display: none !important; }\n"
+        + ".v12-gutter-btn > span:nth-child(2) { display: none !important; }\n"
+        + ".v12-gutter-btn { justify-content: center !important; }\n"
+        + ".raw-code-line { cursor: default !important; border-radius: 3px; transition: background 0.08s ease; }\n"
+    )
+    c_patched = 0
+    for lang in ("python", "javascript", "typescript", "sql", "c", "cpp", "java", "csharp", "go", "rust"):
+        p = CODE_DIR / f"{lang}_zero_to_100_mastery_v12_10.html"
+        html = p.read_text(encoding="utf-8")
+        html, d1 = _upsert_tag(html, "v12-cp-hover-bubble-css", "style", code_css, "</head>")
+        html, d2 = _upsert_tag(html, "v12-cp-hover-bubble-js", "script", code_js, "</body>")
+        d3 = False
+        if " (לפי הבורר משמאל)" in html:
+            html = html.replace(" (לפי הבורר משמאל)", "")
+            d3 = True
+        if "💡 לחץ או רחף על כל שורה בקוד" in html:
+            html = html.replace("💡 לחץ או רחף על כל שורה בקוד", "✨ העבר עכבר על כל שורה בקוד")
+            d3 = True
+        if d1 or d2 or d3:
+            p.write_text(html, encoding="utf-8")
+            c_patched += 1
+    changes.append(f"Code Tracks (10 langs): sleek OS/PL #cp-hover-bubble hover tooltips + hide bulky side bar (patched={c_patched})")
+
+    # 2. All 49 GK v17.0 stages (build_v17_standalone.py propagates to 32 v17_standalone)
+    gk_js = (patches_dir / "cp_hover_bubble_gk.js").read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    gk_css = (
+        CP_BUBBLE_BASE_CSS
+        + "#globalCodeExplainBar, #codeTooltip { display: none !important; }\n"
+        + ".code-line { cursor: default !important; }\n"
+    )
+    g_patched = 0
+    for sp in sorted((GK_ROOT / "01_Tracks").rglob("*_course_v17.html")):
+        sh = sp.read_text(encoding="utf-8")
+        sh, d1 = _upsert_tag(sh, "v17-cp-hover-bubble-css", "style", gk_css, "</head>")
+        sh, d2 = _upsert_tag(sh, "v17-cp-hover-bubble-js", "script", gk_js, "</body>")
+        if d1 or d2:
+            sp.write_text(sh, encoding="utf-8")
+            g_patched += 1
+    changes.append(f"GK 49 stages: sleek OS/PL #cp-hover-bubble hover tooltips on authored code explanations (patched={g_patched})")
+
+    # 3. LeetCode Master Studio v21 (sleek #cp-hover-bubble + specific non-generic line explainer + practice gutter hover + remove bulky side panel)
+    lc_js = (patches_dir / "cp_hover_bubble_lc.js").read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    lc_css = (
+        CP_BUBBLE_BASE_CSS
+        + "#codeHoverPopover, .code-side-panel, #codeSidePanel { display: none !important; }\n"
+        + ".code-side-layout { display: block !important; grid-template-columns: 1fr !important; }\n"
+        + ".code-line { cursor: default !important; transition: background 0.08s ease; }\n"
+        + "#editorGutter { cursor: help; }\n"
+    )
+    lc_p = STUDIOS_DIR / "leetcode_master_studio_v21_gold_hebrew.html"
+    lc_h = lc_p.read_text(encoding="utf-8")
+    lc_h, d1 = _upsert_tag(lc_h, "v21-cp-hover-bubble-css", "style", lc_css, "</head>")
+    lc_h, d2 = _upsert_tag(lc_h, "v21-cp-hover-bubble-js", "script", lc_js, "</body>")
+    old_hint = "hover_hint: '💡 רחף על שורה בקוד לצפייה בהסבר צף · לחץ לנעיצה',"
+    new_hint = "hover_hint: '✨ העבר עכבר על כל שורה בקוד להסבר מדויק בבועית מתחת לשורה',"
+    d3 = False
+    if old_hint in lc_h:
+        lc_h = lc_h.replace(old_hint, new_hint, 1)
+        d3 = True
+    if d1 or d2 or d3:
+        lc_p.write_text(lc_h, encoding="utf-8")
+        changes.append("leetcode_v21: sleek OS/PL #cp-hover-bubble + specific context-aware line explainer (solutions + logic + practice gutter)")
+    else:
+        changes.append("leetcode_v21: #cp-hover-bubble already up-to-date")
+
+    return changes
+
+
 def main() -> int:
     verify_backups()
     all_changes: list[str] = []
@@ -1133,6 +1317,7 @@ def main() -> int:
     all_changes.extend(patch_code_editors_caret_and_codapi())
     all_changes.extend(patch_python_pyodide_hardening())
     all_changes.extend(patch_leetcode_live_judge())
+    all_changes.extend(patch_cp_hover_bubble_universal())
 
     print("=== POLISH PATCHES SUMMARY ===")
     for c in all_changes:
