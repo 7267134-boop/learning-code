@@ -12,3 +12,11 @@
 
 /*.json
   Cache-Control: public, max-age=3600
+
+/progress-bridge
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
+
+/progress-bridge.html
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *

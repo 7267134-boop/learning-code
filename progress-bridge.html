@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>Learning Code Local Progress Bridge</title>
+</head>
+<body>
+<script>
+(function () {
+  'use strict';
+  var GLOBAL_KEY = 'lc_global_progress_v1';
+  var THEME_KEY = 'site-theme';
+  function readAll() {
+    var g = {};
+    try { g = JSON.parse(localStorage.getItem(GLOBAL_KEY) || '{}'); } catch (_) {}
+    var theme = 'normal';
+    try { theme = localStorage.getItem(THEME_KEY) || 'normal'; } catch (_) {}
+    return { global: g, theme: theme };
+  }
+  function broadcast() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'LC_PROGRESS_SYNC', payload: readAll() }, '*');
+    }
+  }
+  window.addEventListener('message', function (ev) {
+    if (!ev.data || typeof ev.data !== 'object') return;
+    if (ev.data.type === 'LC_PROGRESS_REQ') {
+      broadcast();
+    } else if (ev.data.type === 'LC_THEME_SET' && ev.data.theme) {
+      try { localStorage.setItem(THEME_KEY, String(ev.data.theme)); } catch (_) {}
+    }
+  });
+  window.addEventListener('storage', broadcast);
+  broadcast();
+})();
+</script>
+</body>
+</html>

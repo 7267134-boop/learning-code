@@ -19,8 +19,8 @@
   "code_tracks_v12_10": [
     {
       "rel_path": "01_Code_Tracks_v12_10/python_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 4863823,
-      "sha256": "f71d95117538e0aa4ecfe0594b077f47ebc58cf0f491582ff8b4821971a76d8e",
+      "size_bytes": 4863876,
+      "sha256": "52ebf46f09217c3e36fb05ca6687c4bdd75fd16555d1b09f51d15e4e940b2658",
       "drive_id": "1_j3cepzGY41A9AARIkq55kwUASZkWy5r",
       "clean_backup_rel_path": "_backups/v12_10_clean/python_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 4848606,
@@ -28,8 +28,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/javascript_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3180669,
-      "sha256": "c207a98b939fddbc499bca198bf7e404509c7680ff1a6b82b5046e48a557fc2d",
+      "size_bytes": 3180722,
+      "sha256": "db5b0f06074830bbbbf03bfe85547b28bb7182c7cf305614edac7d55d757477e",
       "drive_id": "1mLZp5Yv1SqQkMQGH0tjLtnzWlhiuQA-Y",
       "clean_backup_rel_path": "_backups/v12_10_clean/javascript_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3171870,
@@ -37,8 +37,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/typescript_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3579643,
-      "sha256": "3289fa65c9781a3944a0273bf1a889f5c3f4c9b11c515778e4daee1bee3a5f12",
+      "size_bytes": 3579696,
+      "sha256": "bf5a8cad6a00f5c56218f593fdda1b3c124b2eedd98cae8af73ba3725b7a4953",
       "drive_id": "1lJkG-bHYSjoHDwNVBvr9NPeIcYsZcO5_",
       "clean_backup_rel_path": "_backups/v12_10_clean/typescript_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3571003,
@@ -46,8 +46,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/sql_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3365866,
-      "sha256": "31c16408fdbf53533ca113f7f318bc041962304748504a75edc8828e0019af0c",
+      "size_bytes": 3365919,
+      "sha256": "ee140ae5c9fa49a38f68cde12b95d5209f62c13c2d4220a3a359cf48a52cb39a",
       "drive_id": "1grWO4ZboTOG_L_Y1jpNSBKArwDKB0DZd",
       "clean_backup_rel_path": "_backups/v12_10_clean/sql_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3357349,
@@ -55,8 +55,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/c_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3291691,
-      "sha256": "590c133105266c13fca5f56a9ff095c9cd760dcb9db9f5d131e70146178aa189",
+      "size_bytes": 3291744,
+      "sha256": "932f063d16c8a196cc6e7fb32cb3c541632c82acbdedc7bee64adad1f9710ddd",
       "drive_id": "1PJuvW6U2756HqU0HaVmt3qSeeG6BLkAc",
       "clean_backup_rel_path": "_backups/v12_10_clean/c_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3282801,
@@ -64,8 +64,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/cpp_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3432552,
-      "sha256": "5ba28d764aa6dfc8d32a2c5f459ec012cacbb4220e2b25098921a6aba728ac30",
+      "size_bytes": 3432605,
+      "sha256": "8f763b27876cfbe7b92cfbbba0c3e3be95240e23088aa880e265d9c414f8276c",
       "drive_id": "17Qj9ZRQfjY_wPNNT6opAyEifih4FdJpA",
       "clean_backup_rel_path": "_backups/v12_10_clean/cpp_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3429316,
@@ -73,8 +73,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/java_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3259113,
-      "sha256": "44ae93e7bc74f8711b1df37810ef52468da9bc8ee94ffe3533c8d5274e807bb5",
+      "size_bytes": 3259166,
+      "sha256": "92f48136c7672468f4c277c5dd37b2d0a78da8b6e58af6a0f1c3f88096af9164",
       "drive_id": "1VKdG-F9Yi3L2ungEgWeVQwSpbrBiPEQS",
       "clean_backup_rel_path": "_backups/v12_10_clean/java_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3250169,
@@ -82,8 +82,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/csharp_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3294326,
-      "sha256": "03ba8379536d9ffc124d77940cec253d692aef595861a33181be2ff4ed58cc4c",
+      "size_bytes": 3294379,
+      "sha256": "5986ef38ce90f3d0179ad4ca73f029590bb3c0bbdfbae0e44bbc2ddb3108db02",
       "drive_id": "1ApESWMjP1sfNl1lqiPY5vhQnhGgdDNNh",
       "clean_backup_rel_path": "_backups/v12_10_clean/csharp_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3285330,
@@ -91,8 +91,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/go_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3319821,
-      "sha256": "af77236ce17fd8092321d260f927b4ff70608e3821930e29459c3364dce6d3f3",
+      "size_bytes": 3319874,
+      "sha256": "7c3c958f6190f99b1a44e45d70e5ddbf2ef2a457ea2babd1ac94a7244184defc",
       "drive_id": "15-CLbrbJKU2tIpOKtAi9ePJsW41H3GAk",
       "clean_backup_rel_path": "_backups/v12_10_clean/go_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3309147,
@@ -100,8 +100,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/rust_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3347109,
-      "sha256": "499f8323d667f9a726edd5a6f5906bf1d410e8f5b466cf8d3c4f1bf5a794f2b0",
+      "size_bytes": 3347162,
+      "sha256": "9f0c099c5a9004716274f748863afe921211bc2bd546d314af4d073f5f36af31",
       "drive_id": "1KXp-7GTTDtP8qWTOr3krdC8vRVsYWWDP",
       "clean_backup_rel_path": "_backups/v12_10_clean/rust_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3338320,
@@ -120,8 +120,8 @@
     },
     {
       "rel_path": "03_Interview_Studios/swe_interviews_master_studio_v9.0_visual_pedagogy_gold_master.html",
-      "size_bytes": 3937616,
-      "sha256": "a200e90492de79af3ab53f89e3a23792d30b19cb31b2d850d2da0506fe7b207a",
+      "size_bytes": 3940685,
+      "sha256": "5b8e5af3f97e932b5d28b584135ecd5ebcf49cdc46ec6259e19c1feefeb2aa2f",
       "drive_id": "1U7shLDpp87sy1u_VFZYgvhkYgN8eqn58",
       "clean_backup_rel_path": "_backups/interview_studios_clean/swe_interviews_master_studio_v9.0_visual_pedagogy_gold_master.html",
       "clean_backup_size_bytes": 3937616,
@@ -180,400 +180,400 @@
   "gk_v17_extracted": [
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html",
-      "size_bytes": 2045754,
-      "sha256": "b97670a3c87bbf068ffe9edf5ffff6cc12765ad39602f550538e4c6d7deec9d2",
+      "size_bytes": 2045853,
+      "sha256": "9c742c8d04075b1ed7a1c0ee7dd233ed5643b5f7a72b64ea74af6d9a28319758",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html",
       "clean_backup_size_bytes": 2037793,
       "clean_backup_sha256": "b23e7838ad625f43ec5322b69b3a4680a443c20830108f0b28349582362a0819"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
-      "size_bytes": 2114646,
-      "sha256": "c9ae2e887ad00114aeef2f755108a6385b74e3c24fe5d763daa0f3e03f3cc665",
+      "size_bytes": 2114745,
+      "sha256": "1ac0906a92cdba76248c0fe97f05753a2a0c44d1624bfaf233f31e029faa5382",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
       "clean_backup_size_bytes": 2106187,
       "clean_backup_sha256": "44c806cae107ff47917d093d1c4d31880acc9076b8a70e50d1b7c76145b99b0b"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html",
-      "size_bytes": 1787381,
-      "sha256": "096b698740cdf719e24b39413ccf5c1e10eb3c5dbf89bf03064c97182aaa39a5",
+      "size_bytes": 1787480,
+      "sha256": "1a33ee931ac08a446964416eab571aa3df60e9b591393f92f43fb58a5d4a4884",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html",
       "clean_backup_size_bytes": 1778731,
       "clean_backup_sha256": "c4eaf6774c8dd97364a10bcd1fa95b54d41d944fc6d4cff9a6cc03e23e55821d"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
-      "size_bytes": 1756099,
-      "sha256": "3e7ae75546ca02b67c6331d6375bd9e2cc454fbbda003332ea378ea9ef942251",
+      "size_bytes": 1756198,
+      "sha256": "8f975bd8a1f03a3d4b9ff6ce858fca3b4df70c58c36a09a650ed56917ce53f64",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
       "clean_backup_size_bytes": 1747247,
       "clean_backup_sha256": "3fc38bc6bcc8f888260dd21ff337a47371f7404dd477cd2e775d5f91f67e907a"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/05_Stage_05_Observability_SRE/observability_monitoring_sre_course_v17.html",
-      "size_bytes": 3175043,
-      "sha256": "1e4eaa2ac1f6addbdd13ffc3f9ff2144f8481d53193d32181a556b4ee0bfb252",
+      "size_bytes": 3175142,
+      "sha256": "cf54419d9f167100bb73c4325cc89197cd02dc807f8404c539764d7b74d7ada2",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/01_Infra_Networking_SysAdmin/05_Stage_05_Observability_SRE/observability_monitoring_sre_course_v17.html",
       "clean_backup_size_bytes": 3167148,
       "clean_backup_sha256": "9760c2bebcea4e1a74f890cbe1bb072fadb62bfbe5f26a30cea68773d4e9f6fd"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/01_Stage_01_Linux_OS/linux_os_course_v17.html",
-      "size_bytes": 2046092,
-      "sha256": "e674428447ccd80cfad670cf07fd417bfbf4af5ddc8c21e85f9dbbf434de2b82",
+      "size_bytes": 2046191,
+      "sha256": "de330fd274cba3fdda91024902fd925d660fd3681adc57448fbeb77c9de01d3b",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/01_Stage_01_Linux_OS/linux_os_course_v17.html",
       "clean_backup_size_bytes": 2038131,
       "clean_backup_sha256": "3fad889c6c208ed6257ae964dec84ec2ebf572f6a2f2bebac3e322391ee8b0fa"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
-      "size_bytes": 2114912,
-      "sha256": "2d8174654d507ec690e49453a7c1377e617c11291a4dd22612868d26ca14ddd1",
+      "size_bytes": 2115011,
+      "sha256": "8e43d1ed26ba1c81a6777eecf0ff71c969edda6abcfe4c1b99a0ef1561b9dfa4",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
       "clean_backup_size_bytes": 2106453,
       "clean_backup_sha256": "55fc695e43f415df2cbcaac91f294aa107215159c2d825f883ea994fc339dbd9"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html",
-      "size_bytes": 2043483,
-      "sha256": "38e4773ad6886ed39d9199958303bef62bce9587bfeae60feaffe99e6b26256c",
+      "size_bytes": 2043582,
+      "sha256": "fb41a97ae25bb4c92a28248f78228a15b090cb0d67b388802285b20020bae9b5",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html",
       "clean_backup_size_bytes": 2035488,
       "clean_backup_sha256": "b75d2e9ce743bf5ebe2a65925d8a00bbd0b503c4e4d6ea3796d4a6e9aee4d9a6"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html",
-      "size_bytes": 1880686,
-      "sha256": "a4ce69c13999b3363b611064bbd8f5819df8a87215fc814810f4edfbefd39bad",
+      "size_bytes": 1880785,
+      "sha256": "ba33aef0b0a1126ce9874ab8886bf9f3fbb04b98f0e1e2b59168c0d61c6d3725",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html",
       "clean_backup_size_bytes": 1872725,
       "clean_backup_sha256": "59acfbbebd0f5de29476e2a2ef0e5bc5c0b1638855f2ffdb16c50666cd31f6b4"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
-      "size_bytes": 1843081,
-      "sha256": "19faa27caadf7926c13279d62e21ca2bc66fb0a1570846f1c6d5d5562e0f9050",
+      "size_bytes": 1843180,
+      "sha256": "7d134e8bafc2ab6e6f36de0c69b66eb43b297d53edd50f22ba9eb204ad56102c",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
       "clean_backup_size_bytes": 1835253,
       "clean_backup_sha256": "a4bac97028bf2e788003ee6548e663ba72c16dab274770b6c1c2bb3e6df3e3fd"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/06_Stage_06_Observability_SRE/observability_monitoring_sre_course_v17.html",
-      "size_bytes": 3175504,
-      "sha256": "fdc3f931d991291aafaf802cc3ab7541e5ad3bc77ba11cbd8e03844b49c329b4",
+      "size_bytes": 3175603,
+      "sha256": "554e93ac47daa70bf8bc08185a359ab6e118b65418267185fed1f7b42f8a47a1",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/02_Cloud_AWS_Security/06_Stage_06_Observability_SRE/observability_monitoring_sre_course_v17.html",
       "clean_backup_size_bytes": 3167609,
       "clean_backup_sha256": "644abe575d276267e5b8dc5f3925dfa3c9f64ce666c3bcb2e68c357f56af4cae"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/01_Stage_01_Linux_OS/linux_os_course_v17.html",
-      "size_bytes": 2046497,
-      "sha256": "b8f59a2a8e89301580d5a156f198d3b95a79b3416ed77858ec563b5eaab93d63",
+      "size_bytes": 2046596,
+      "sha256": "c7ce852b8df4fbcce617077d2af6f60a59272e9e507217c81a30f1074553b279",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/01_Stage_01_Linux_OS/linux_os_course_v17.html",
       "clean_backup_size_bytes": 2038536,
       "clean_backup_sha256": "48ecabd7130f881f7963321eae05fedde4e5f64a15561e4b691c861da7588476"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/02_Stage_02_Git_Internals/git_internals_mastery_course_v17.html",
-      "size_bytes": 1765283,
-      "sha256": "5340a95c185669b59448d1926a9f76fc52de645401230da363a21e81ede40729",
+      "size_bytes": 1765382,
+      "sha256": "5dcf7dbe952fab413a03028bef659cff3b658e02cdbbde9aecaa8e1dd0eaa656",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/02_Stage_02_Git_Internals/git_internals_mastery_course_v17.html",
       "clean_backup_size_bytes": 1757379,
       "clean_backup_sha256": "3477ed8acfd8aff12dc71fc83615ffb44606047fd05ce47549aeb7d6e2ad9455"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html",
-      "size_bytes": 1926325,
-      "sha256": "4581071abba35b260e49c4344abf5ba378b47217944fb1e35401a0d87e0c6fd1",
+      "size_bytes": 1926424,
+      "sha256": "d0b7172b2cbab52bcc93c1b9054aee3d858d6d30720ce124ff648e2234e81eb7",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html",
       "clean_backup_size_bytes": 1918185,
       "clean_backup_sha256": "02fdd8df2ca480555978ae7a7703675f9eaf1502926aebbd98890f96cc674dfa"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html",
-      "size_bytes": 1836246,
-      "sha256": "54c53379326031f8d23e8b25dd0acef5e6d57d8c141708dec69d97dc4407dca1",
+      "size_bytes": 1836345,
+      "sha256": "039616f8df1885fdd296ff436f7cec5d5e89258099460b683125e7af3c339799",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html",
       "clean_backup_size_bytes": 1827865,
       "clean_backup_sha256": "77da5a8667f3e1a81dd7942333f9794819cfba6385cbcaaf603078a0e7eeba1f"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html",
-      "size_bytes": 1919099,
-      "sha256": "573770df0e52fcc7fd11b9914ad510d4a88dda6de4a314b38e0ba4e4ec8ebe7d",
+      "size_bytes": 1919198,
+      "sha256": "e14224157005b332dd8fb1cf9a0212092add322547340aa12c6c626e095709cb",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html",
       "clean_backup_size_bytes": 1911271,
       "clean_backup_sha256": "f0814f4f65138b2d06e495a3e1e8c54640c61e31fb377fd9c48a70a4993c08a0"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/06_Stage_06_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
-      "size_bytes": 1843899,
-      "sha256": "59f19d5cc33bc48c81da00e0b88177d41a1cd17bb39685d16a32201a663ac8f1",
+      "size_bytes": 1843998,
+      "sha256": "b7a2cfd9380f3d0fda8b4a338b4499b4dd4773696a0feb28f2de71664b975772",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/06_Stage_06_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html",
       "clean_backup_size_bytes": 1836071,
       "clean_backup_sha256": "5937d0f9558b3b14232027e61a08746dc7ed5f20f104178558f339ce45c1d70c"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/07_Stage_07_Observability_SRE/observability_monitoring_sre_course_v17.html",
-      "size_bytes": 3176160,
-      "sha256": "4e50b15a54cd5f8613253c77e8209ba8bbb1edca7af98c12e6f4205442a4e41c",
+      "size_bytes": 3176259,
+      "sha256": "a693c17387a0e3432dcffe34b97b4133c5e4406e5308a1ef1ac1976cb598ceeb",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/03_DevOps_Containers_Platform/07_Stage_07_Observability_SRE/observability_monitoring_sre_course_v17.html",
       "clean_backup_size_bytes": 3168265,
       "clean_backup_sha256": "0e309500df718d2391bcad451c2052cf9fae50dcc518ee11345a269d44f03049"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/01_Stage_01_Linux_OS/linux_os_course_v17.html",
-      "size_bytes": 2048149,
-      "sha256": "bdfc2527071193596120b4eac5c1cac9500a5082f10c8c75ac4f2f7162715e40",
+      "size_bytes": 2048248,
+      "sha256": "ae585965c0ac9d5be490cb2f47433e1ba412fd5ce1cf9f43c9e519d4c17bc23e",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/01_Stage_01_Linux_OS/linux_os_course_v17.html",
       "clean_backup_size_bytes": 2040188,
       "clean_backup_sha256": "c06fa203582251f00fd616cefda022dd04d1e344c5daecc99a9eb5b9720319a3"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
-      "size_bytes": 2117165,
-      "sha256": "12d3598f880e12396c4244bd113510101eecf7d588b74e76156b9378ab0d04fd",
+      "size_bytes": 2117264,
+      "sha256": "73cac3b892440cec09abf4cc5afd4eb4096921b7d210dc603ca2c2b544a88651",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/02_Stage_02_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
       "clean_backup_size_bytes": 2108706,
       "clean_backup_sha256": "ea1dcde182e1c8861f2f60f0f597358ad97964afe47ae1d30a287dc2fedccab8"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/03_Stage_03_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
-      "size_bytes": 2123748,
-      "sha256": "c8311e243ab850ae35ca38ac33468df820ee554eeaba4c3db8a9b72f9a629b9f",
+      "size_bytes": 2123847,
+      "sha256": "d0caef925baa7711611df924f81ad898770e424233cf5b6fe5f9c1e1cf880dd1",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/03_Stage_03_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
       "clean_backup_size_bytes": 2115601,
       "clean_backup_sha256": "bbe1399cb2b56a5237725bc4b60f3152738412ff8e90b99e5dd800cd13580631"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/04_Stage_04_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
-      "size_bytes": 1909776,
-      "sha256": "346282ae3d270523305d37104ccd0e0d24e721f618a03711d061df86548d0132",
+      "size_bytes": 1909875,
+      "sha256": "70bb6f32f2be3c1e93d3889c064b069a5f3393a1da29189deb5a2d25f0a1bee8",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/04_Stage_04_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
       "clean_backup_size_bytes": 1901874,
       "clean_backup_sha256": "45db5116593ea733c3963dc6dcd73b5ae7e3122c0be24d5e2aa835d5d96a8c39"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html",
-      "size_bytes": 2198373,
-      "sha256": "999cf4b8a979656e694c02fc31968e0017a44b681e941f1c216d1bb91bf5fa63",
+      "size_bytes": 2198472,
+      "sha256": "5325c2161f64ce6863e3ed0b6ad6f4c00c4a390ada81ce5a309cf015f0d9f0a1",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html",
       "clean_backup_size_bytes": 2190248,
       "clean_backup_sha256": "099fc0cd6242c14c2ad9604ea003f1ba40ee33735458a850ce00305ac9bbe561"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/06_Stage_06_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
-      "size_bytes": 1955451,
-      "sha256": "ae9217beec8c71e05cce1cf2e25fdbd32b43b2dd47f7e304ae297204db47663f",
+      "size_bytes": 1955550,
+      "sha256": "00efe80669e49fb4745adbca00497c54b59fdbb16cd49652ef2b0ee686a690d0",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/06_Stage_06_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
       "clean_backup_size_bytes": 1947145,
       "clean_backup_sha256": "d9be75913823253b0d4f2d3b7da9feab4a96fffeb76711ebf630f4654de907e8"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html",
-      "size_bytes": 2123537,
-      "sha256": "90b6b047f65bda8daf349346e3d9ef7a6d84c19b49859b52930c75686f979fcb",
+      "size_bytes": 2123636,
+      "sha256": "66e800b11e7ecb0449a1e09ecfb4f7340f32882d47921bdc7c0aa8ee3fb3940c",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html",
       "clean_backup_size_bytes": 2115027,
       "clean_backup_sha256": "3a0a963082629749d1eaf1f8226653149da09322e3b53aff8f1429976fca16e8"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/01_Stage_01_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
-      "size_bytes": 2116763,
-      "sha256": "0a966a1a9794526d45a5df5621b7b9f574f945e97a6ceb787480596eed1f9681",
+      "size_bytes": 2116862,
+      "sha256": "d8ece7e6dd8b78d137d65464d3f89f7176b88689f9e10b447f50d5c087ff4507",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/01_Stage_01_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html",
       "clean_backup_size_bytes": 2108304,
       "clean_backup_sha256": "291da158d24ae844cd46277541a2432c12ed84b2c6dd00aa410c9cd1d5b26f50"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/02_Stage_02_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
-      "size_bytes": 2123554,
-      "sha256": "65b45841d8ec09b8c0fdea8c226f6c73bddb73e642b9ee1b3aed277f022c46ec",
+      "size_bytes": 2123653,
+      "sha256": "b854377b26b8cf609ea6c2ac790dd1f4dc04a6e04740ad292a0829a3a34d9b89",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/02_Stage_02_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html",
       "clean_backup_size_bytes": 2115407,
       "clean_backup_sha256": "dc0519c1ed60fd99fe1bf2f1906d3452c67b0c82b8f09ffe87d47c41718b1313"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/03_Stage_03_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
-      "size_bytes": 1909767,
-      "sha256": "a1b966e8ca3490e175526eb5c8e1a26dad637b5c0af92f6624fb8195c4d40d6a",
+      "size_bytes": 1909866,
+      "sha256": "5203305f8ccae9c23b4b007c16ade8ebae26f80c0a2a6e92e42fead0c364a838",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/03_Stage_03_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html",
       "clean_backup_size_bytes": 1901865,
       "clean_backup_sha256": "ed693dad41204605786313bfa67b611b85f0b218fea0c8eb8131489c8f81e5f3"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
-      "size_bytes": 1758505,
-      "sha256": "1078df525c7a633f87e75cb273f83b48d58de227058facea517998559df587cb",
+      "size_bytes": 1758604,
+      "sha256": "bf3c32b3076684e9329f0b0c6c747725cf2b250d2263dfb0c030c7400052894e",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html",
       "clean_backup_size_bytes": 1749653,
       "clean_backup_sha256": "fc63f2e81d7baee7315d79fd97d5a751556aa3631e4adbcd2e3df27ba5933bce"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html",
-      "size_bytes": 2047053,
-      "sha256": "aa1cc2ad8dba794431dc2d55da2d339b56826aa87687494714b3515c3ba47eb5",
+      "size_bytes": 2047152,
+      "sha256": "f0d45e21c7382e353bce242022c7b36f8206296c5c624c0fee692774d1480e7a",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html",
       "clean_backup_size_bytes": 2039126,
       "clean_backup_sha256": "d574049a46d18bdde3864895417fe78a3bedf031b9c3da40a586477b5ad11e3c"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html",
-      "size_bytes": 2028587,
-      "sha256": "352c6af35e60eaf17696dbfb00e6a82e32fd7ed8242ccf6a9e526442ddb394d3",
+      "size_bytes": 2028686,
+      "sha256": "4fcfccba80b4363c215a361954cde0a4584aaa529c0a590f5a8637910c1507cc",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html",
       "clean_backup_size_bytes": 2020811,
       "clean_backup_sha256": "702d0a3e2fc24b394ae0688e410c2d6f05f63a47e4b84eedd4efba039edf92b4"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html",
-      "size_bytes": 2132028,
-      "sha256": "51f8350a2557730a5df0fbd8e27ec9cdc990653e1eb09749bd628b9a32cf3266",
+      "size_bytes": 2132127,
+      "sha256": "414e6119a9335ce7546586b3db7dd80cb072941534a4b4d23a6273d2aec24eb9",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html",
       "clean_backup_size_bytes": 2123872,
       "clean_backup_sha256": "8d08c6c3c6e1b069f34187a2f0e7af795e25e7dbe4c53f0f84f1bd5b5f1e0706"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
-      "size_bytes": 1768164,
-      "sha256": "7c0aee3710bb6597befa10af8a0fb9697213c95b567bc3b3a58a3b759d29c93b",
+      "size_bytes": 1768263,
+      "sha256": "c330d9cf0ba9dd276dfbd87f3dbde2a42ab47d4840b3b189f98bc48931f03590",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
       "clean_backup_size_bytes": 1760260,
       "clean_backup_sha256": "f73d1c0a58e25dbb5d95c32fd3f89c04709ced48048d4d2b18303fe2a14c9e7f"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html",
-      "size_bytes": 1521514,
-      "sha256": "1d253030b38c172451997b7e3e356aa22632fe221864836fa353b52532649d52",
+      "size_bytes": 1521613,
+      "sha256": "45e45de32454e2c5cc862218568cfec0a2a09d3866bf3ffcf377d1a04d4ccdda",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html",
       "clean_backup_size_bytes": 1513769,
       "clean_backup_sha256": "884871496b7ed212c85f80a086c5ea18d1aad2a3a37663abe670ff46c68ec4b6"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html",
-      "size_bytes": 1866425,
-      "sha256": "1be8f7027ecee1339c382ef6ec5c703cb6be753b0db32a6f93631c64543fae1d",
+      "size_bytes": 1866524,
+      "sha256": "85d8d8430c8944b020fd82e38dad56c29ef6df1eb957d2b4717eaaecb0a3b5a8",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html",
       "clean_backup_size_bytes": 1858597,
       "clean_backup_sha256": "894cabbed61bcdceabc9f8aad4f892a3018d8d940e0551d1cf1090318bc2b5ca"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html",
-      "size_bytes": 2234566,
-      "sha256": "12be60a82f5cd473929b1c1670670bd789b5dfc97d29620092fe5ab656bf5e31",
+      "size_bytes": 2234665,
+      "sha256": "5940f4a87297b5b5a13e74445ac96284956118477ad1cee89f0e957b8bdb8edc",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html",
       "clean_backup_size_bytes": 2226702,
       "clean_backup_sha256": "c8f49cabd29be07d40082f1406e992091e93a0ea2e6c3804b86cf4c98c467735"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html",
-      "size_bytes": 2078795,
-      "sha256": "8309e5e4ded7771ab12e91a5d15167d98a6a169d69ac61f9281b79a2dc1c0f5c",
+      "size_bytes": 2078894,
+      "sha256": "31b0ac3ec6aa407bf7fd6e1095ac14c20796ff64cd8a2ed46d8b1f5b561b60ff",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html",
       "clean_backup_size_bytes": 2070931,
       "clean_backup_sha256": "fe825a7ca13f0364964f7cb1da332c7f393e481049ace83d116271a83a9489d3"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html",
-      "size_bytes": 2227048,
-      "sha256": "d95072ea3d45eea2e7bcbdcffa666275ff6cc06532682b75c7c323d26d2ae9fe",
+      "size_bytes": 2227147,
+      "sha256": "5863f9cdc42a5260e6cfdbdc45d625938f1543ab5fac07acab392dc9a792e60c",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html",
       "clean_backup_size_bytes": 2219184,
       "clean_backup_sha256": "f9192ef4fea928e675e8145129a3f7d886467309c7f7438475bb8de18754d7eb"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html",
-      "size_bytes": 1799109,
-      "sha256": "9970200288d26ebd72e9d0acfafd7fa7f0ce62721a6b981699f6835054b68942",
+      "size_bytes": 1799208,
+      "sha256": "e4040fa8244648555ee4db0d1d5e103ca2ae4d6ad307eb8ae371daf281cf7eab",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html",
       "clean_backup_size_bytes": 1791364,
       "clean_backup_sha256": "b2d252f619da2b58d27e68371c1859d012940aaeb59cae04aaad42eeb9a213b3"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html",
-      "size_bytes": 1710659,
-      "sha256": "e46387b5c4eb46536166727abe7f169010288359ad00e1a3d09f25d6064b0c05",
+      "size_bytes": 1710758,
+      "sha256": "8b7e3154d58a7101a546ee2f919396fdf83795eb5e801fc6f1086b55452433a0",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html",
       "clean_backup_size_bytes": 1702914,
       "clean_backup_sha256": "ede40c1b72f540d6aafa2a15aef67699fde454f570c9b9ce47e3282c50ad6cb6"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/01_Stage_01_Linux_OS/linux_os_course_v17.html",
-      "size_bytes": 2044677,
-      "sha256": "2becbf18a686245c4a069b5e14593ae80829524580f7831916065cf354b6a2be",
+      "size_bytes": 2044776,
+      "sha256": "9585de34b942fbcf3b1d8384b0cc044753545124e0ce321a24e1fc33c34c6183",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/01_Stage_01_Linux_OS/linux_os_course_v17.html",
       "clean_backup_size_bytes": 2036716,
       "clean_backup_sha256": "5cc16a9c31a8a7a3ee8d93da5a889f34bb56c16165087435fb51230dd66b3e2c"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html",
-      "size_bytes": 2258601,
-      "sha256": "6b04150de7fa542cd312a1e69040e36d0849c668e75b5bd39bfa002dbc33331c",
+      "size_bytes": 2258700,
+      "sha256": "5386de41412406d4013e085579d592d0084538636789c5d578f0b25e2cd724d0",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html",
       "clean_backup_size_bytes": 2250856,
       "clean_backup_sha256": "6edf1f9900aa61584a4935eacc4c20936f8da75e91dde300c3662e765c3c1117"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html",
-      "size_bytes": 2214785,
-      "sha256": "c4519cc215e1c1b1aeed777cf0df8029b9a83daa164702f1b0686890666b69ae",
+      "size_bytes": 2214884,
+      "sha256": "809e17c745935e630fed2a0cd6554ff8335bd9bb2ea6546c9549902821780c74",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html",
       "clean_backup_size_bytes": 2206890,
       "clean_backup_sha256": "6de12760172926a037b0e980406753770aa9d488fa5c8ca86014941efe48eafb"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/04_Stage_04_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
-      "size_bytes": 1952212,
-      "sha256": "0c44d595ce5bbde2d3fff4a5492077d11b391461aa0e9e24e5c6bb67683e2ca3",
+      "size_bytes": 1952311,
+      "sha256": "35078cfcc1074f4668db92819f1db8cdda4f80de84a83548110aace82d567713",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/07_LowLevel_ASM_Malware_RE/04_Stage_04_Blue_Team_DFIR/blue_team_dfir_course_v17.html",
       "clean_backup_size_bytes": 1943906,
       "clean_backup_sha256": "d9c36289bed32baf2bb8fd1d5a29ee3ecbe25e8ec9890c4ef67d0b313741a1bb"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
-      "size_bytes": 1764120,
-      "sha256": "76fffc9ea02117e645c72c6eb8d15cc6f16f9dcace8cbb170513272eac2f4100",
+      "size_bytes": 1764219,
+      "sha256": "099567a1eaa5f6085330fffef34025be39e5e79f6ca3b539388d00ed2168221a",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html",
       "clean_backup_size_bytes": 1756216,
       "clean_backup_sha256": "97f5591a22f139bfc5a27bdd61a5a8be90d5f5d7919b53dff131d7c0a357b498"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html",
-      "size_bytes": 3095605,
-      "sha256": "76e9939358258282e457e41e657fc4a10b4679c901dadf3b831845431b5b211f",
+      "size_bytes": 3095704,
+      "sha256": "2deb5da303f9e667251ee8320a6e59d01be1b7b3c61726b4dd578f568e300837",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html",
       "clean_backup_size_bytes": 3087710,
       "clean_backup_sha256": "cad406d6ed2acfd5e4dd529027cd9619d2dba5a0144cd5343c0afd0ca266e0aa"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/03_Stage_03_Observability_SRE/observability_monitoring_sre_course_v17.html",
-      "size_bytes": 3175306,
-      "sha256": "efd2df2cfe32d5ca87f8e8b4ceb6b09dd57223d370a4ee775ec2e6a3fca6eb17",
+      "size_bytes": 3175405,
+      "sha256": "89cdd0dc0cdd38aa91be0b8fae87c1a60be3793ef4ba6425a7da30efaebfabf0",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/03_Stage_03_Observability_SRE/observability_monitoring_sre_course_v17.html",
       "clean_backup_size_bytes": 3167411,
       "clean_backup_sha256": "0c210a161f09ff09c4a68c601e85c1e8126c90047aee7111fcdfcf5fa29e64be"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html",
-      "size_bytes": 2544848,
-      "sha256": "0f0e6167ae43748fba4001fdd719cf5427d3d3185ec83a4d89f625292dcfb592",
+      "size_bytes": 2544947,
+      "sha256": "27bae392ba4b141e4116e8f97e42f62f4175c2f95470229335794c5e87263817",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html",
       "clean_backup_size_bytes": 2536953,
       "clean_backup_sha256": "62f61b0bd2a3701cdd7ce1379fa177cbd0350cee269711cb8103c20dba653e5c"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html",
-      "size_bytes": 1761786,
-      "sha256": "e6a6446ad74aa9e91dfc92a39762f0ed3dbd84568609c2cd3bce5b895f7a301f",
+      "size_bytes": 1761885,
+      "sha256": "31886d81b3566454ebd1131a9613351e87b88b22577be1e7ddab6e5fa37d90a4",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/01_Tracks/08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html",
       "clean_backup_size_bytes": 1754041,
       "clean_backup_sha256": "3a0209bf06029a499848f8cb05d4114e571618935b0fb7def68bd92d9e5acb99"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/ARCHITECTURE_MANIFEST_v17.json",
-      "size_bytes": 25130,
-      "sha256": "0cc10c3f094dd364bdc373917bb3ccdfbbb170660e5fc71061804619f990d20e",
+      "size_bytes": 25701,
+      "sha256": "ef916597c131d206f6a673b428ce4bfbb92ac23fcedaba80fc200697ad1db053",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/ARCHITECTURE_MANIFEST_v17.json",
       "clean_backup_size_bytes": 25130,
       "clean_backup_sha256": "0cc10c3f094dd364bdc373917bb3ccdfbbb170660e5fc71061804619f990d20e"
@@ -588,8 +588,8 @@
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/index.html",
-      "size_bytes": 348,
-      "sha256": "1028a5cc7ff497ccde04dd34be42f720fb95b20dc741392609675c78983cb9de",
+      "size_bytes": 349,
+      "sha256": "846a4381130fadec599398e82ce4864be476283538aeb79a9e0c8fb22a943134",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/index.html",
       "clean_backup_size_bytes": 348,
       "clean_backup_sha256": "1028a5cc7ff497ccde04dd34be42f720fb95b20dc741392609675c78983cb9de"
@@ -612,16 +612,16 @@
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/v17_question_bank.js",
-      "size_bytes": 3625255,
-      "sha256": "8a1855e6957724eebfe7db81398bbcbc4c745a8f5bd2178816f1900f27d54774",
+      "size_bytes": 3625256,
+      "sha256": "86de1a6174e87359980f50ac5a3d1ccfe4ee9f72ceaf8dcd28a5bbb3d0276138",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/v17_question_bank.js",
       "clean_backup_size_bytes": 3625255,
       "clean_backup_sha256": "8a1855e6957724eebfe7db81398bbcbc4c745a8f5bd2178816f1900f27d54774"
     },
     {
       "rel_path": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/v17_search_index.js",
-      "size_bytes": 316928,
-      "sha256": "feb5263c504ac3bfff4a86143b25445842598f6d2a7574169e8f6a262b41e930",
+      "size_bytes": 316929,
+      "sha256": "871e6ce0d1b509f0ddec81d1eceb088b5d0bcd232be3d9088b50263d342d558b",
       "clean_backup_rel_path": "_backups/v17_0_clean/GK_Tracks_Architecture_v17_0_GoldMaster/v17_search_index.js",
       "clean_backup_size_bytes": 316928,
       "clean_backup_sha256": "feb5263c504ac3bfff4a86143b25445842598f6d2a7574169e8f6a262b41e930"
@@ -630,396 +630,396 @@
   "gk_standalone_v16": [
     {
       "rel_path": "02b_GK_Standalone_32_Courses/active_directory_sysadmin_course_v16.html",
-      "size_bytes": 1724977,
-      "sha256": "4afcc68528abee6d9387cc1bbdab3b6506c64dd355aecc08444249d89358bd45",
+      "size_bytes": 1731322,
+      "sha256": "7debe61ddfe485fee1a5d1016a2f8abe9f8fb0f36079e8c449d34ac4c48574c7",
       "drive_id": "1fB-paNpy684EuVkGN8eF3ttRjOnIAeAD"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/apis_integrations_protocols_course_v16.html",
-      "size_bytes": 1830628,
-      "sha256": "62f3a6c203cda8b9c0f2513bcc5d6601e25cc9f59d04fc9e581ad2f016208a12",
+      "size_bytes": 1835949,
+      "sha256": "78789a7a07e3f16a723461cdcc54b728ea5a873e54c583fc137f590d7b9c0408",
       "drive_id": "1ag2NVoyQfvVMSDOvyZT0-m0CJB0xfCVj"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/appsec_burp_owasp_course_v16.html",
-      "size_bytes": 2013486,
-      "sha256": "6a2dbc63eafa04634b3192b9d0a9cb3af95cf737fa2e8b99f90b40ed126c73ec",
+      "size_bytes": 2018906,
+      "sha256": "6fe465794dd91374ffeb6cde545bc619bfebd9bcaf4c504bbc3cedd6649e6276",
       "drive_id": "1qMi0z3w-F7nxGe9_6tS7DmOKz52t2qNR"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/aws_cloud_architecture_course_v16.html",
-      "size_bytes": 2011422,
-      "sha256": "4d2353975e9077bd25d072ae17752c1bba6f28eba1a50080b8695451a86b299e",
+      "size_bytes": 2016910,
+      "sha256": "b916b23668a5f8b5efca1879b1378f025bb6b1b56035216661a1b69d9ec93ed8",
       "drive_id": "16eaGA7hd7ITyTMlGtjZeZjCaj1ZxVtYo"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/blue_team_dfir_course_v16.html",
-      "size_bytes": 1922672,
-      "sha256": "f0dd34ff7403d1cd193a6fb354094bbadbbcd3fb6ffeef5545781262633bd6b8",
+      "size_bytes": 1928471,
+      "sha256": "1d912673184ecbc460a90c48011f43c9851f51cc1aca5b934f5b1b690fcfa7bd",
       "drive_id": "1ZZBH12HAQPW53CFrA4hrlahVn7KJ7NKo"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/cicd_devops_automation_course_v16.html",
-      "size_bytes": 1886402,
-      "sha256": "43917bb730a281c63ddaa179cbeb3e4e5ef4011e1aa6afd6a443ccb9a83d92ce",
+      "size_bytes": 1891723,
+      "sha256": "0900ff470ce706408610d259ff00982f47418954b935aed4277dddecb750cb9e",
       "drive_id": "10LvBaZjp4kPgEJhYaRLtV3VnSYs4i76P"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/cloud_iam_security_course_v16.html",
-      "size_bytes": 1848378,
-      "sha256": "63f79aed3928aa856d24b9db2763c9d5652b246c7617eacd97cea4b954b634a9",
+      "size_bytes": 1853832,
+      "sha256": "863ae3cdbb5ee761df7c15f37fac2b7430108df09fcc716bc629d910ad8c5024",
       "drive_id": "1GIMt6IkeGcABaD-2tRPUkZ2lx6akCUE6"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/computer_arch_asm_x64_course_v16.html",
-      "size_bytes": 2227844,
-      "sha256": "c5fce32df74fd8b1c8d83f87b86a22ff84a635f64532f5ad2a60768bd284b7f8",
+      "size_bytes": 2233082,
+      "sha256": "fa9c6c7e3904e61a6ecbcb8769059b92ef2cf95079627262b864b1959b489d80",
       "drive_id": "1G_uBlWWO9KzzZCkCBdll686DUsYM24-n"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/concurrency_multithreading_eventloop_course_v16.html",
-      "size_bytes": 2191567,
-      "sha256": "eacf840318b222220a79a897c74a113fbfc0633f6b1572fbc9a561a1b43e51ed",
+      "size_bytes": 2196924,
+      "sha256": "b6dbf2f950be7f220366b1dc8bc05157e8122a9762ad7a567f089b89923550e1",
       "drive_id": "10L2lTEudgqHnrSHMh4AgEiD-yHHOEpHF"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/crypto_pki_tls_course_v16.html",
-      "size_bytes": 1877670,
-      "sha256": "755dd7a197024912b3c42a169f155f36b2183eec4530fe584c27eae5c66e02f5",
+      "size_bytes": 1883065,
+      "sha256": "f0288b7454a61666f46f99840d2f02b17b6d69749be48ab188630e41dbbb8664",
       "drive_id": "1D6WGKWiNf0di6vS_hzdPDDusEWMoSYNu"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/cyber_fundamentals_cia_nist_course_v16.html",
-      "size_bytes": 2091315,
-      "sha256": "e0f3265580a9a269f36f4b3b15c2ec80c9d5b5b165117715513d0e2daee4e41e",
+      "size_bytes": 2096955,
+      "sha256": "0c83f7b8d167bcb48fe105b0636ce5c7415450cdbe9056e88c136a8be90212be",
       "drive_id": "1k-65QOoLh-nZqoqrI4JWQx72ALQIsf5P"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/data_analytics_engineering_ai_course_v16.html",
-      "size_bytes": 2512934,
-      "sha256": "b9df34d8d3505150937e02903a52227bae1656638dd51d9c131d0838cf7e4c40",
+      "size_bytes": 2518322,
+      "sha256": "5a1a53e0741fc4847c690d19c412c7dd41f9b772ad5d2a9803b3a47eaad50ca3",
       "drive_id": "1WaX-zNLyLI0FcoioXyJMXwTFzjKv_Mmp"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/database_migrations_ops_course_v16.html",
-      "size_bytes": 2043224,
-      "sha256": "b73b8f07c19b35515269b8077622a02b21d218011d2cdf2e4b4fcfd73b9b0271",
+      "size_bytes": 2048581,
+      "sha256": "90094d6456347359cad21a9769ef847fee6e24095bb61212e3cda6dc9fc17fe6",
       "drive_id": "1wH6l1X4FFyh1y90UlQwKNdMGOA4odL28"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/databases_internals_indexing_course_v16.html",
-      "size_bytes": 2198789,
-      "sha256": "496cbac71116b0f72a3a10a548ed36d9627f80e0948495158c2e317f185821a3",
+      "size_bytes": 2204146,
+      "sha256": "0b02cdea7459189ecfa82697c9c26493a5c00f699c8f921473072b5daf7764d5",
       "drive_id": "1VK6J96X1x2iTpEs-YYCwq38W8URQP8px"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/distributed_systems_architecture_course_v16.html",
-      "size_bytes": 1675214,
-      "sha256": "f0659296935f1c20ad659d4e57c935197734dae43a6de0b7b0b1555b36798e55",
+      "size_bytes": 1680452,
+      "sha256": "225f71755407f4efe8931c000d6e7e9c6e604950966432f50677806ac9034981",
       "drive_id": "10adE5wbg6IUwOAUiUe4HGgXLsy5HNvLT"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/docker_containers_internals_course_v16.html",
-      "size_bytes": 1893253,
-      "sha256": "1ae1ee49d63cd86f03432f020821469c84d42b43e3d0900cfae234e3698d418b",
+      "size_bytes": 1898886,
+      "sha256": "bf939d0ca01586b91c99136f122b3cc4538e2133925783fe4356b4f7dd9ee8a1",
       "drive_id": "1em7mxkNGMfcfi15HaTABrYxbxMjmTz-t"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/git_internals_mastery_course_v16.html",
-      "size_bytes": 1735208,
-      "sha256": "0e26f69dd24f8b81889171192008a76cd1ec489ab06f63c2da0dcf1540e43c7c",
+      "size_bytes": 1740605,
+      "sha256": "4dddf3bbcf86155623b787a5ce25c067536471c545a58055d026796e846cf4ce",
       "drive_id": "1zx5UhBbZWxG0c-Qx200Dsx2425afDlpT"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/grc_risk_compliance_course_v16.html",
-      "size_bytes": 2098439,
-      "sha256": "f98d148577d4ba47dd1bd11df333bd56109957f668fe31572d0a4f6499c3df09",
+      "size_bytes": 2104088,
+      "sha256": "0f62172194326c09dce50c8e2385de7e004d417229478f3f67612120f9a821ee",
       "drive_id": "1rs7PonhXBUSzOG-lPxnM1SvfT1r0JwcE"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/iac_terraform_ansible_course_v16.html",
-      "size_bytes": 1812362,
-      "sha256": "392a0d19e10b0fa16617b9a7b5a8622d0ec80aff95ff63be4100609cba118b98",
+      "size_bytes": 1817683,
+      "sha256": "00925a0e4fa6a28dede191a58dd47ad990c8db50b5ffa09157be0bd59eb3ddaa",
       "drive_id": "1p7vz7iBf-sqYxHcgItS6chIZWEi9ypzh"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/kubernetes_orchestration_course_v16.html",
-      "size_bytes": 1803128,
-      "sha256": "34f517cb658c6d5699b95da83b8ecaabc8bc103309f20b14a09b50c3140dcb78",
+      "size_bytes": 1809002,
+      "sha256": "d69d270d724c852c098cc32eda56854151288faf35a4df9c972cb28dbe421955",
       "drive_id": "1KshYau3bmzSfv5pDQx_bD6irwGDxUwia"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/linux_os_course_v16.html",
-      "size_bytes": 2019322,
-      "sha256": "b1ccfae4dc9dd4b9d1b2e318284fd94a88c0ca84e8e610b7b276fcd7ec486723",
+      "size_bytes": 2024776,
+      "sha256": "8f483b9249df2d6ee3a032cf3ef29adb30b4e1aa01d71bf097a693118daf7ac1",
       "drive_id": "1RK1SMhm-4EUYdOY-Pk30ltouUDWyn6yq"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/networking_osi_tcpip_course_v16.html",
-      "size_bytes": 2086600,
-      "sha256": "d4140ee4b5e9118333281fc0941d0cd4e7dbe7aa2e58bfcdab45f18042cba664",
+      "size_bytes": 2092552,
+      "sha256": "eec7b78d990359df75809713cd685ad49bab8e44047dd6e14fcf5a8d54b22055",
       "drive_id": "18yZkJq1dMx0qOgRjuAL7QwhvGLxc16Xd"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/noc_network_admin_course_v16.html",
-      "size_bytes": 1754934,
-      "sha256": "0beb37c061c67cdf846da9835e77140067501129ae7a90735476c494120eee18",
+      "size_bytes": 1761077,
+      "sha256": "f4571b71bf2db6ba1103726514b7f196d819a7ce16dd4d3769bdae1c2b39a7d9",
       "drive_id": "1HOw-1gypvebuhd8vRTyYK5IGR4LmHyf8"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/observability_monitoring_sre_course_v16.html",
-      "size_bytes": 3146989,
-      "sha256": "62d9007d2cca634ffe71dcd9135b56aec9dc2050b3a5307435f31d5acea1691c",
+      "size_bytes": 3152377,
+      "sha256": "876696d50aa6f44bccbb2e13fe574f44972e2ad7b0c45083f0b41459c3809043",
       "drive_id": "1edUKBph8e8T05ntMURQCzdW4CeOooWXv"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/pentest_red_team_course_v16.html",
-      "size_bytes": 1995156,
-      "sha256": "46d9ecf68d1282c07f921a92d225613e3d89043352038390d06fe832f2c25585",
+      "size_bytes": 2000425,
+      "sha256": "6989b2714bf96f3a767451dbcf85c6a0f9831a75275dcb05f59fb8a972f22844",
       "drive_id": "1y_I7o-HPWihEPefv5VIU3UDaNOCrXRMF"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/reverse_engineering_malware_course_v16.html",
-      "size_bytes": 2183942,
-      "sha256": "c7ba9671675328a85f9d656b5f08c28688e51bf0dbac630fe01bfa91f0f95311",
+      "size_bytes": 2189330,
+      "sha256": "81f55d980c4b1ed97a0bbcb50e7832ff34922b124153524517102a8b4115d59d",
       "drive_id": "1_35R_ylTsIFjau-QHpMrAaV3eoZ10e2Z"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/soc_analyst_siem_course_v16.html",
-      "size_bytes": 2164350,
-      "sha256": "60cedf40e5650f733b4c4a196e825432424a0f48dffcd3b5ba28c741b72de57f",
+      "size_bytes": 2169968,
+      "sha256": "38a1b08e122a266c0afed964e510cd604c66c61cd4dd2622ef0236dcdb162bbe",
       "drive_id": "1UMzSUnFmne7Rh7wSZSHZsdtCor1rS8qZ"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/software_architecture_design_course_v16.html",
-      "size_bytes": 1763261,
-      "sha256": "bee70204c7779d63ff074de4e5b1b94b53e911346cfab6bf670dc66b29eea968",
+      "size_bytes": 1768499,
+      "sha256": "ffc4d1bf64079837b6e8c997b55214ee1ade93bcaf50644c84fc288f7dbbb115",
       "drive_id": "1_nlPuMGtkwh4r2FBPt4qhF6sDB9NrLTm"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/software_testing_qa_automation_course_v16.html",
-      "size_bytes": 3063891,
-      "sha256": "87e83bba431547f2f1771445c59575a6ec934048755a830df0fd0111c29d8080",
+      "size_bytes": 3069279,
+      "sha256": "bc57e836a67f5e9b652080dc006687c23da748d789b49424630ba283d49550bb",
       "drive_id": "1gnBrgoGkAHWj7CvkhS4cD7q2FYGcRI7e"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/tech_cyber_career_interviews_course_v16.html",
-      "size_bytes": 1730124,
-      "sha256": "3cb6ec87386a2cc5cfc1e38c6780f204822db30a5901473afe5a702ce9a13f3c",
+      "size_bytes": 1735362,
+      "sha256": "0969c1ef6fa183cc9fb9d94e2be662a946ad4314874749aae8048b888513dc45",
       "drive_id": "1J-Mj8ifJwv36Z1BPhHec_thnaaZICLR4"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/threat_intel_detection_eng_course_v16.html",
-      "size_bytes": 2089526,
-      "sha256": "e8a0d85c3d61a37b24eef60f39f443bb1f690ac3428081276b2520a935894102",
+      "size_bytes": 2095529,
+      "sha256": "fe585eef06460597dcea123ae0cdf13b9424d9c0e1c653094e471eb06ea2d0af",
       "drive_id": "15oliGq_9PkiApm5jLpV7PZ3dO113-1iB"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/web_engineering_frontend_backend_course_v16.html",
-      "size_bytes": 1485808,
-      "sha256": "b54dbcc9aca91dc3e78068dc0fdb34e82789ebe7e7fc707ede21b37314ddcceb",
+      "size_bytes": 1491046,
+      "sha256": "01be3985577bdb01b7ebec1ae79d912b10b573d1afbf6eacf66794d5c59ce50c",
       "drive_id": "1nvyJunAjrfxM9w0fY0q2ZEjznsiCk6Yr"
     }
   ],
   "gk_standalone_v17": [
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/active_directory_sysadmin_course_v17.html",
-      "size_bytes": 1757423,
-      "sha256": "c91d5a97fb0808210a720d6335a1666a1c3e43f2ccecdf35ddc771e62ae431ee",
+      "size_bytes": 1757522,
+      "sha256": "3ee89d01406a35db2e9da8a1f490d92091a7b83b92b06c518feaf698f3ecbb57",
       "source_track_rel_path": "01_Tracks/01_Infra_Networking_SysAdmin/04_Stage_04_Active_Directory_SysAdmin/active_directory_sysadmin_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/apis_integrations_protocols_course_v17.html",
-      "size_bytes": 1868481,
-      "sha256": "293b2103e366419369387e5b98d4a0c0f01fe99a611e74c17d5fbbbab8783967",
+      "size_bytes": 1868580,
+      "sha256": "e47b6ea2afc1f3b1f5bae8ef8f8be7294a37efc7ff4879a199c53c07082d8431",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/03_Stage_03_APIs_Integrations/apis_integrations_protocols_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/appsec_burp_owasp_course_v17.html",
-      "size_bytes": 2048709,
-      "sha256": "a36159ecfcbd6dddef61d0e9fba96289d82d16d5aad4ef4846f01eb1e8bf2985",
+      "size_bytes": 2048808,
+      "sha256": "9464ae410da7d78602dabf1c156db7c27fd5e0fcf3f42bda318b54e1e9c2852b",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/05_Stage_05_AppSec_Burp_OWASP/appsec_burp_owasp_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/aws_cloud_architecture_course_v17.html",
-      "size_bytes": 2044855,
-      "sha256": "9973f33c42a18fb8177c14bb6eed95b092e6c7d0b91523df7fb188a3edf18a30",
+      "size_bytes": 2044954,
+      "sha256": "7752466a6243ad363a237d4ff37483edefde03240e07551a2930e367a9a2ed88",
       "source_track_rel_path": "01_Tracks/02_Cloud_AWS_Security/03_Stage_03_AWS_Cloud_Architecture/aws_cloud_architecture_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/blue_team_dfir_course_v17.html",
-      "size_bytes": 1953215,
-      "sha256": "6c978396c2acc0650becd2c72f82a909429a8f2ff099e5958be45197b0020824",
+      "size_bytes": 1953314,
+      "sha256": "b7875127636cbf8fcb9cba8864a3ddf9197b78d575bd770c8f7575ba64dcd705",
       "source_track_rel_path": "01_Tracks/07_LowLevel_ASM_Malware_RE/04_Stage_04_Blue_Team_DFIR/blue_team_dfir_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/cicd_devops_automation_course_v17.html",
-      "size_bytes": 1920787,
-      "sha256": "8d3bcaadb2276821f68e3abf5b79acd70a863da8209f8f64da94835d529f58ed",
+      "size_bytes": 1920886,
+      "sha256": "60ecaecf3860537af11f6dee9b29b6edbc4b7412a9911d826a5e08eef16d7f07",
       "source_track_rel_path": "01_Tracks/03_DevOps_Containers_Platform/05_Stage_05_CICD_GitOps/cicd_devops_automation_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/cloud_iam_security_course_v17.html",
-      "size_bytes": 1882058,
-      "sha256": "33de7072a3ebc5c71567b5c0a673d2778327b0d2bc8a5ea406ca67f6ef22c91f",
+      "size_bytes": 1882157,
+      "sha256": "d39652a260c3e9477e15ff8d88867997ad8288af3f76f6fdcfc25c832daff7c1",
       "source_track_rel_path": "01_Tracks/02_Cloud_AWS_Security/04_Stage_04_Cloud_IAM_Security/cloud_iam_security_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/computer_arch_asm_x64_course_v17.html",
-      "size_bytes": 2259647,
-      "sha256": "2202d3f9061b9608f33a6f4aee601434dad38b4da38b327a3f4ee398d47fbb17",
+      "size_bytes": 2259746,
+      "sha256": "ae8ac1160adfc916891ce22d614878fec2153db8d4a19d4c9ffd6ccb02a31fde",
       "source_track_rel_path": "01_Tracks/07_LowLevel_ASM_Malware_RE/02_Stage_02_Computer_Arch_ASM_x64/computer_arch_asm_x64_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/concurrency_multithreading_eventloop_course_v17.html",
-      "size_bytes": 2229104,
-      "sha256": "c0360a49407255b4da7d106a5a84d163e337b17c6d36b8df66b12385eb485b70",
+      "size_bytes": 2229203,
+      "sha256": "48771c39bb2e74474c45f313a3c8511e2f14c792b2eadeee96ea89bb72081a51",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/06_Stage_06_Concurrency_EventLoop/concurrency_multithreading_eventloop_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/crypto_pki_tls_course_v17.html",
-      "size_bytes": 1911479,
-      "sha256": "1ea6e047668df04b2fa2bcecf8dabb3dd93b38bde62a2d828ba2840f622ae6d8",
+      "size_bytes": 1911578,
+      "sha256": "6a53ccbe06ac921921af43540c1a1a0785436db6b638a6246c057835a77e0e9f",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/03_Stage_03_Crypto_PKI_TLS/crypto_pki_tls_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/cyber_fundamentals_cia_nist_course_v17.html",
-      "size_bytes": 2125266,
-      "sha256": "717585f63b22cc1fa2c248aeb1fecf781e83200a6aec3012c3ab07dc446d62e2",
+      "size_bytes": 2125365,
+      "sha256": "141d2ddc67baba3be2dab253a175e840913e73a0df3eafba1d1fe296ed3e8a96",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/02_Stage_02_Cyber_Fundamentals/cyber_fundamentals_cia_nist_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/data_analytics_engineering_ai_course_v17.html",
-      "size_bytes": 2546020,
-      "sha256": "d1ccc8baafed6062443a92489e8acc3a56dfc0c7d883f82ac9987c721b372ad6",
+      "size_bytes": 2546119,
+      "sha256": "9999d5ddda3274a7de8d28633f770fbfee748aa096365791103ffc09b768fff0",
       "source_track_rel_path": "01_Tracks/08_QA_Data_AI_Career/04_Stage_04_Data_Analytics_AI/data_analytics_engineering_ai_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/database_migrations_ops_course_v17.html",
-      "size_bytes": 2080851,
-      "sha256": "965403eb6ce0377732e03f385770bf47b58444deeec664f2cc932cd8a9e60dfb",
+      "size_bytes": 2080950,
+      "sha256": "0331b8f18d656aab8bf4664c9f6693bfe0fe0f1b40a9568a6ce11d23a5841fe1",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/05_Stage_05_Database_Migrations_Ops/database_migrations_ops_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/databases_internals_indexing_course_v17.html",
-      "size_bytes": 2236622,
-      "sha256": "4633b836d1043e43ae8bb1155c6b71d87f6d5a1f773d46485ccaea63da952d2e",
+      "size_bytes": 2236721,
+      "sha256": "1b30e86d0647a6e81d688a060d0a5249904ff64bcf47340d86483026cf453dd0",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/04_Stage_04_Databases_Internals/databases_internals_indexing_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/distributed_systems_architecture_course_v17.html",
-      "size_bytes": 1712515,
-      "sha256": "8c19e3286efeef30962a95ac066d7d28be740a2810366a11481c522ffc12ec57",
+      "size_bytes": 1712614,
+      "sha256": "e278e297421e018c58c35e69a5f43a84330a8a5d6c220a7ca5a9f4099d3c9844",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/08_Stage_08_Distributed_Systems/distributed_systems_architecture_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/docker_containers_internals_course_v17.html",
-      "size_bytes": 1928013,
-      "sha256": "80f8c92663b241dc70a92f312a4676e38294c92c0a4eb066bf4e147265bb1419",
+      "size_bytes": 1928112,
+      "sha256": "02ece03463cc02119ec4698a0934b6a4b21416e432967a274ac52816363e28ce",
       "source_track_rel_path": "01_Tracks/03_DevOps_Containers_Platform/03_Stage_03_Docker_Containers/docker_containers_internals_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/git_internals_mastery_course_v17.html",
-      "size_bytes": 1770132,
-      "sha256": "d5ece2ae11f98bb1854578060f210f15e26a14c8283c13228357e15a7d269d87",
+      "size_bytes": 1770231,
+      "sha256": "aed37195ee8ee687bb5f9324bc69778690060e6f128ea539e43eff9a9c52d182",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/01_Stage_01_Git_Internals/git_internals_mastery_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/grc_risk_compliance_course_v17.html",
-      "size_bytes": 2133584,
-      "sha256": "74062abaadd9870404a1311f99890ebc7cdd052c2d4ed52ae0f829c09d56fef7",
+      "size_bytes": 2133683,
+      "sha256": "1c5c845b249544d2469147669eb4c107395b44e9a416e1edfb11e829ccf25c77",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/07_Stage_07_GRC_Risk_Compliance/grc_risk_compliance_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/iac_terraform_ansible_course_v17.html",
-      "size_bytes": 1844509,
-      "sha256": "055bbadb273a4b235eed586af5d3f9640e6de6d5ac33f7aa726632b262a2f451",
+      "size_bytes": 1844608,
+      "sha256": "c01d92d78b095ea666ac69f8cfc1a47666632dd9c649539bfe80a3c4e02c1cd4",
       "source_track_rel_path": "01_Tracks/02_Cloud_AWS_Security/05_Stage_05_IaC_Terraform_Ansible/iac_terraform_ansible_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/kubernetes_orchestration_course_v17.html",
-      "size_bytes": 1837934,
-      "sha256": "11c3dcdbace9e6f710af7356025030d761350e1f51e14c94b7cd028791a97d29",
+      "size_bytes": 1838033,
+      "sha256": "253b7bfd82e7e179004dc3808e2726ec4c1d9878f1e430869bfbedd8729fc9bc",
       "source_track_rel_path": "01_Tracks/03_DevOps_Containers_Platform/04_Stage_04_Kubernetes_Orchestration/kubernetes_orchestration_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/linux_os_course_v17.html",
-      "size_bytes": 2047145,
-      "sha256": "0bb09b62d6c969984d659960b31693df934b7bb7e1a141e902f3db3e494a385b",
+      "size_bytes": 2047244,
+      "sha256": "0b894d06bead7e0fdef0d77319c4b29b0fd152ee7cc06897d31d071c26adcf61",
       "source_track_rel_path": "01_Tracks/01_Infra_Networking_SysAdmin/01_Stage_01_Linux_OS/linux_os_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/networking_osi_tcpip_course_v17.html",
-      "size_bytes": 2118487,
-      "sha256": "5db371daa9b61d1959913a0c08468115c4637691a6d612b5a7f2f856d7781457",
+      "size_bytes": 2118586,
+      "sha256": "688d807d30f30d04d8d70a2864c32df1a56e851658e60f811c006be6097b856a",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/01_Stage_01_Networking_OSI_TCPIP/networking_osi_tcpip_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/noc_network_admin_course_v17.html",
-      "size_bytes": 1788649,
-      "sha256": "99d92d153c5915b388cee80e32b28a6fee9f8d781e608ff4aab5407a3ef93335",
+      "size_bytes": 1788748,
+      "sha256": "7d02da6e0a626a8527634e9fffd5b604ea5943ac89e606a3f1ac18da1a9c73ff",
       "source_track_rel_path": "01_Tracks/01_Infra_Networking_SysAdmin/03_Stage_03_NOC_Network_Admin/noc_network_admin_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/observability_monitoring_sre_course_v17.html",
-      "size_bytes": 3176646,
-      "sha256": "c346d8d32c50c4ace2803d0fa5f83cf030320bcab9b97333c88222cf0570e10e",
+      "size_bytes": 3176745,
+      "sha256": "4ec3d00b7d4dae75bf394c72da81443d60a4228dea58a7d16bbc863eccee8bf9",
       "source_track_rel_path": "01_Tracks/08_QA_Data_AI_Career/03_Stage_03_Observability_SRE/observability_monitoring_sre_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/pentest_red_team_course_v17.html",
-      "size_bytes": 2030243,
-      "sha256": "77aab6258e8f390fe127a72a1a07bd496c6f0ed830ea48dae09ba9ebe32161d1",
+      "size_bytes": 2030342,
+      "sha256": "93253a28b9a5572f3cd19e0dd4fbbd0f9994f7ddce854cdcdab96ca88a943d49",
       "source_track_rel_path": "01_Tracks/05_Cyber_Offense_AppSec_GRC/06_Stage_06_Pentest_Red_Team/pentest_red_team_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/reverse_engineering_malware_course_v17.html",
-      "size_bytes": 2215831,
-      "sha256": "a064d157f529f9bbbde37c95e41f0433a6b691fea1d52b8e8339acbbdba4367d",
+      "size_bytes": 2215930,
+      "sha256": "f9d7be28c46ab5212f372cab60ef100bbe0324a870e7487288537d0015949bd4",
       "source_track_rel_path": "01_Tracks/07_LowLevel_ASM_Malware_RE/03_Stage_03_Reverse_Engineering_Malware/reverse_engineering_malware_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/soc_analyst_siem_course_v17.html",
-      "size_bytes": 2199997,
-      "sha256": "d70e8e7fc83508c581601cb3a132849cb0df99a523bc40b20d0dc8bc770a0313",
+      "size_bytes": 2200096,
+      "sha256": "5c463e8463ec252a761a6e963bb482b40c75f543ecbe48cdd0ebcd6c180af774",
       "source_track_rel_path": "01_Tracks/04_Cyber_Defense_SOC_DFIR/05_Stage_05_SOC_Analyst_SIEM/soc_analyst_siem_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/software_architecture_design_course_v17.html",
-      "size_bytes": 1801165,
-      "sha256": "930b8c1620e5b233d1d5a284c33f421e7555c6fb42c50063a9f320f86adab0b2",
+      "size_bytes": 1801264,
+      "sha256": "05d1b305a372ef6cdba8f22278e9bd42f10303245e2a4c2212e4475c71d5e3eb",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/07_Stage_07_Software_Architecture/software_architecture_design_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/software_testing_qa_automation_course_v17.html",
-      "size_bytes": 3096777,
-      "sha256": "b75c1c701bf2f021917f8bb0c45513617da06728391e5cab028d52951617cdbc",
+      "size_bytes": 3096876,
+      "sha256": "db1b03ccc14154e7716161238922948e9574a3f5e4875ec0d66e5d139c630ae6",
       "source_track_rel_path": "01_Tracks/08_QA_Data_AI_Career/02_Stage_02_Software_Testing_QA/software_testing_qa_automation_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/tech_cyber_career_interviews_course_v17.html",
-      "size_bytes": 1762865,
-      "sha256": "3eb6fe404e694f1a500c089d800e468cf3f65244a4508c6e2dd2ed2836c2d19a",
+      "size_bytes": 1762964,
+      "sha256": "b54b3a0a741194befbd8ef55b2bc89bfdaa9085efb332b80f44a1620b8254dbb",
       "source_track_rel_path": "01_Tracks/08_QA_Data_AI_Career/05_Stage_05_Tech_Cyber_Career/tech_cyber_career_interviews_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/threat_intel_detection_eng_course_v17.html",
-      "size_bytes": 2125063,
-      "sha256": "834a450191ebbcc66c07b13d679fccb597bf5734560ccebf074f0874d3f26781",
+      "size_bytes": 2125162,
+      "sha256": "e062f0a25d1caa8e89d3ed0102c41496d07928e8e419515cb49d3397a2bc8adf",
       "source_track_rel_path": "01_Tracks/04_Cyber_Defense_SOC_DFIR/07_Stage_07_Threat_Intel_Detection/threat_intel_detection_eng_course_v17.html"
     },
     {
       "rel_path": "02b_GK_Standalone_32_Courses/v17_standalone/web_engineering_frontend_backend_course_v17.html",
-      "size_bytes": 1523570,
-      "sha256": "4f179458efabbf9cfbb22f5e13a77acd361e61c69c3591e8ad666a1ba7d43a81",
+      "size_bytes": 1523669,
+      "sha256": "a61b690015b9fd95806221150ac8bef08ffff7796fef35ec549f8e961a462343",
       "source_track_rel_path": "01_Tracks/06_Backend_Web_Architecture/02_Stage_02_Web_Engineering_FullStack/web_engineering_frontend_backend_course_v17.html"
     }
   ],
   "index_pages": [
     {
       "rel_path": "01_Code_Tracks_v12_10/index_code_tracks.html",
-      "size_bytes": 25598,
-      "sha256": "56be71dd7735253945a30fcae2d138df599fc8fa760ab259f853f3b548a09235"
+      "size_bytes": 26297,
+      "sha256": "3a76b784a8a9d1f3beb0ff9a68021ec0b4b8e7e6e0a8a16dd241062097faea50"
     }
   ]
 }

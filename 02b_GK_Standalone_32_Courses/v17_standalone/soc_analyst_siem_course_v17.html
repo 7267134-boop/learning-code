@@ -2068,6 +2068,7 @@ html[data-v16-theme="dark"] .v162-qa-toggle-bar {
 </style>
 <style id="v17-dark-sb-contrast-patch">html[data-v16-theme="dark"] .sb-track-crumb-links a { background: #1e293b !important; color: #f8fafc !important; border: 1px solid #475569 !important; }html[data-v16-theme="dark"] .sb-track-crumb-links a:hover { background: #334155 !important; color: #ffffff !important; }</style>
 <style>#v16ToolbarDock, #v16AaPopover, #v16CmdOverlay { display: none !important; }</style>
+  <script src="/learning-theme-manager.js"></script>
 </head>
 <body>
 <a class="v16-skip-link" href="#main-scroll">דלג לתוכן הראשי</a>
@@ -4696,7 +4697,7 @@ function renderTrackView() {
     safeSet(STATE_KEY, st);
   }
 
-  function injectCompletionBar() {
+  function injectCompletionBar() { return; /* Replaced by Course Progress Hub */
     const root = document.getElementById("contentRoot");
     if (!root) return;
     const old = document.getElementById("v16CompleteBar");
