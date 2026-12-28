@@ -5041,8 +5041,104 @@ fun main() {
 `;
   }
 
+  // ---- C TYPED DRIVER (GCC via Codapi — $0 FREE) ----
+  function buildCDriver(userCode, fnName, ioMeta, isVoid, cases) {
+    const cleaned = String(userCode || '').replace(/^\s*#include\s+[^\n]+\n?/gm, '');
+    const noCmt = stripCComments(cleaned);
+    // Match C function signature: retType fnName(params) {
+    const sigRe = new RegExp(`([\\w\\s\\*]+?)\\b(${fnName}|[A-Za-z_][A-Za-z0-9_]*)\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+    let match = null, fb = null, m;
+    while ((m = sigRe.exec(noCmt)) !== null) {
+      const name = m[2].trim();
+      if (/^(if|for|while|switch|main|struct|return)$/.test(name)) continue;
+      if (name === fnName) { match = m; break; }
+      if (!fb) fb = m;
+    }
+    match = match || fb;
+    if (!match) return null;
+    const retType = match[1].replace(/\b(static|inline|extern)\b/g, '').trim();
+    const realFn = match[2].trim();
+    const rawParams = match[3].trim();
+    const params = rawParams ? rawParams.split(',').map(x => x.trim()).filter(Boolean) : [];
+    const blocks = [];
+    for (const c of cases) {
+      const decls = [], callArgs = [];
+      let argIdx = 0;
+      let hasRetSize = false;
+      let okCase = true;
+      for (let pi = 0; pi < params.length; pi++) {
+        const pt = params[pi];
+        if (/\breturnSize\b/.test(pt)) {
+          decls.push('int _retSz = 0;');
+          callArgs.push('&_retSz');
+          hasRetSize = true;
+        } else if (/Size\b/i.test(pt) && /\bint\b/.test(pt) && argIdx > 0 && Array.isArray(c.rawArgs[argIdx - 1])) {
+          callArgs.push(String(c.rawArgs[argIdx - 1].length));
+        } else if (argIdx < c.rawArgs.length) {
+          const val = c.rawArgs[argIdx++];
+          if (/\bint\s*\*/.test(pt) && Array.isArray(val)) {
+            const arrVals = val.length ? val.join(',') : '0';
+            decls.push(`int _a${pi}[] = {${arrVals}};`);
+            callArgs.push(`_a${pi}`);
+          } else if (/\bchar\s*\*/.test(pt) && typeof val === 'string') {
+            decls.push(`char _a${pi}[] = "${escapeJavaStr(val)}";`);
+            callArgs.push(`_a${pi}`);
+          } else if (/\bbool\b/.test(pt)) {
+            callArgs.push(val ? 'true' : 'false');
+          } else if (/\b(?:int|long|double|float)\b/.test(pt) && typeof val === 'number') {
+            callArgs.push(String(val));
+          } else {
+            okCase = false; break;
+          }
+        } else {
+          okCase = false; break;
+        }
+      }
+      if (!okCase) return null;
+      let printGot = '';
+      if (/\bint\s*\*/.test(retType) && hasRetSize) {
+        printGot = `int* _r = ${realFn}(${callArgs.join(', ')}); printf("["); for(int _k=0;_k<_retSz;_k++){ if(_k) printf(","); printf("%d", _r[_k]); } printf("]");`;
+      } else if (/\bbool\b/.test(retType)) {
+        printGot = `bool _r = ${realFn}(${callArgs.join(', ')}); printf("%s", _r ? "true" : "false");`;
+      } else if (/\b(?:long long|long)\b/.test(retType)) {
+        printGot = `long long _r = ${realFn}(${callArgs.join(', ')}); printf("%lld", _r);`;
+      } else if (/\b(?:double|float)\b/.test(retType)) {
+        printGot = `double _r = ${realFn}(${callArgs.join(', ')}); printf("%.10g", _r);`;
+      } else if (/\bint\b/.test(retType)) {
+        printGot = `int _r = ${realFn}(${callArgs.join(', ')}); printf("%d", _r);`;
+      } else if (/\bchar\s*\*/.test(retType)) {
+        printGot = `char* _r = ${realFn}(${callArgs.join(', ')}); printf("\\"%s\\"", _r ? _r : "");`;
+      } else {
+        return null;
+      }
+      blocks.push(`{
+        if (${c.idx} > 1) printf(",");
+        ${decls.join('\n        ')}
+        printf("{\\"idx\\":${c.idx},\\"ok_exec\\":true,\\"error\\":\\"\\",\\"actual\\":");
+        ${printGot}
+        printf(",\\"stdout\\":\\"\\",\\"ms\\":1}");
+      }`);
+    }
+    return `#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
+#include <limits.h>
+#include <math.h>
+
+${cleaned}
+
+int main(void) {
+  printf("${MARKER}[");
+  ${blocks.join('\n  ')}
+  printf("]\\n");
+  return 0;
+}
+`;
+  }
+
   async function runCompiledJudge(langId, userCode, fnName, ioMeta, isVoid, cases, onStatus, isEn) {
-    const sandboxMap = { java: 'java', csharp: 'dotnet', cpp: 'cpp', go: 'go', rust: 'rust', kotlin: 'kotlin' };
+    const sandboxMap = { java: 'java', csharp: 'dotnet', cpp: 'cpp', go: 'go', rust: 'rust', kotlin: 'kotlin', c: 'gcc' };
     const sb = sandboxMap[langId];
     if (!sb) return { ok: false, fallbackStatic: true };
 
@@ -5053,6 +5149,7 @@ fun main() {
     else if (langId === 'go') driver = buildGoDriver(userCode, fnName, ioMeta, isVoid, cases);
     else if (langId === 'rust') driver = buildRustDriver(userCode, fnName, ioMeta, isVoid, cases);
     else if (langId === 'kotlin') driver = buildKotlinDriver(userCode, fnName, ioMeta, isVoid, cases);
+    else if (langId === 'c') driver = buildCDriver(userCode, fnName, ioMeta, isVoid, cases);
 
     if (!driver) return { ok: false, fallbackStatic: true };
 
@@ -9406,7 +9503,7 @@ fun main() {
       return { code: s, cmt: cmt };
     }
     if (s.startsWith('//')) return { code: '', cmt: s.replace(/^\/\/+\s*/, '').trim() };
-    if (s.startsWith('/*') || s.startsWith('*')) return { code: '', cmt: s.replace(/^\/?\*+\s*/, '').replace(/\*+\/$/, '').trim() };
+    if (s.startsWith('/*') || /^\*(?:\s|$)/.test(s)) return { code: '', cmt: s.replace(/^\/?\*+\s*/, '').replace(/\*+\/$/, '').trim() };
     var idx = s.indexOf('//');
     if (idx > 0 && s.slice(0, idx).split('"').length % 2 === 1) {
       cmt = s.slice(idx + 2).trim();
@@ -9816,6 +9913,60 @@ fun main() {
         : 'חוזר על צעד העדכון כל עוד מתקיים ' + C(condW) + '.';
     }
 
+    // ==================== MULTI-LANGUAGE DEEP IDIOMS (Java, C++, C#, Go, Rust, C, Kotlin) ====================
+    if ((m = s.match(/^if\s+([A-Za-z_]\w*)\s*,\s*ok\s*:=\s*([A-Za-z_]\w*)\[([^\]]+)\]\s*;\s*ok\s*\{?$/))) {
+      return isEn
+        ? 'Go comma-ok O(1) map lookup: checks if key ' + C(m[3].trim()) + ' exists in ' + C(m[2]) + ' and binds its value to ' + C(m[1]) + '.'
+        : 'חיפוש מפה ב-Go ב-O(1) (דפוס comma-ok): בודק אם המפתח ' + C(m[3].trim()) + ' קיים ב-' + describeSymHe(m[2], syms) + ', ואם כן שולף את הערך שלו למשתנה ' + C(m[1]) + '.';
+    }
+    if ((m = s.match(/^if\s+let\s+Some\(([^)]+)\)\s*=\s*([A-Za-z_]\w*)\.get\(([^)]+)\)\s*\{?$/))) {
+      return isEn
+        ? 'Rust pattern-matched O(1) lookup: extracts ' + C(m[1].trim()) + ' if key ' + C(m[3].trim()) + ' exists in ' + C(m[2]) + '.'
+        : 'חיפוש בטוח ב-Rust ב-O(1) עם ' + C('if let Some') + ': אם המפתח ' + C(m[3].trim()) + ' קיים ב-' + describeSymHe(m[2], syms) + ', שולף את הערך ל-' + C(m[1].trim()) + ' ללא סיכון ל-null.';
+    }
+    if ((m = s.match(/^if\s*\(\s*([A-Za-z_]\w*)\.TryGetValue\(([^,]+),\s*out\s+([^)]+)\)\s*\)/))) {
+      return isEn
+        ? 'C# O(1) safe dictionary lookup: checks if ' + C(m[2].trim()) + ' exists in ' + C(m[1]) + ' and outputs its value into ' + C(m[3].trim()) + ' in a single hash lookup.'
+        : 'חיפוש יעיל במילון ב-C# ב-O(1) (' + C('TryGetValue') + '): בודק במעבר אחד אם ' + C(m[2].trim()) + ' קיים ב-' + describeSymHe(m[1], syms) + ' ומציב את הערך ב-' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/^if\s*\(\s*([A-Za-z_]\w*)\.(?:find\(([^)]+)\)\s*!=\s*\1\.end\(\)|count\(([^)]+)\)(?:\s*>\s*0)?)\s*\)/))) {
+      var cppK = (m[2] || m[3] || '').trim();
+      return isEn
+        ? 'C++ O(1) hash-table lookup: checks whether ' + C(cppK) + ' is already stored in ' + C(m[1]) + '.'
+        : 'חיפוש בטבלת גיבוב ב-C++ ב-O(1): בודק האם ' + C(cppK) + ' כבר שמור בתוך ' + describeSymHe(m[1], syms) + '.';
+    }
+    if ((m = s.match(/([A-Za-z_]\w*)\.getOrDefault\(([^,]+),\s*([^)]+)\)/))) {
+      return isEn
+        ? 'Java safe map read: fetches the current value for ' + C(m[2].trim()) + ' from ' + C(m[1]) + ', or defaults to ' + C(m[3].trim()) + ' if absent.'
+        : 'שליפה בטוחה ממפה ב-Java: מביא את הערך של ' + C(m[2].trim()) + ' מתוך ' + describeSymHe(m[1], syms) + ', ואם המפתח עדיין לא קיים — מחזיר ברירת מחדל ' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/\*returnSize\s*=\s*(.+?);?$/))) {
+      return isEn
+        ? 'C output contract: writes the resulting array length (' + C(m[1].trim()) + ') into the caller\'s ' + C('*returnSize') + ' pointer.'
+        : 'חוזה הפלט בשפת C: מעדכן דרך המצביע ' + C('*returnSize') + ' את אורך מערך התשובה (' + C(m[1].trim()) + ') כדי שהקורא ידע כמה איברים הוחזרו.';
+    }
+    if (/\b(?:malloc|calloc)\s*\(/.test(s)) {
+      return isEn
+        ? 'Allocates dynamic heap memory in C (' + C(s.replace(/;$/, '')) + ') so the returned array/buffer persists after the function returns.'
+        : 'מקצה זיכרון דינמי ב-Heap בשפת C (' + C(s.replace(/;$/, '')) + ') כדי שהמערך/מבנה יישאר תקף גם לאחר סיום הפונקציה.';
+    }
+    if (/\bqsort\s*\(/.test(s)) {
+      return isEn
+        ? 'Sorts the C array in-place in O(n log n) using standard ' + C('qsort') + ' with a custom comparator.'
+        : 'ממיין את המערך בשפת C במקום בזמן O(n log n) בעזרת ' + C('qsort') + ' ופונקציית השוואה מותאמת.';
+    }
+    if ((m = s.match(/([A-Za-z_]\w*)\.entry\(([^)]+)\)\.or_insert(?:_with)?\(([^)]+)\)/))) {
+      return isEn
+        ? 'Rust Entry API: looks up key ' + C(m[2].trim()) + ' in ' + C(m[1]) + ' in one hash pass, inserting default ' + C(m[3].trim()) + ' if missing.'
+        : 'שימוש ב-Entry API של Rust: מחפש את המפתח ' + C(m[2].trim()) + ' ב-' + describeSymHe(m[1], syms) + ' בגישה אחת, ואם חסר — מאתחל אותו ב-' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/^([A-Za-z_]\w*)\s*=\s*\1(?:\.|->)(next|left|right|prev);?$/))) {
+      var dirHe = m[2] === 'next' ? 'לצומת הבא ברשימה' : (m[2] === 'left' ? 'לילד השמאלי בעץ' : (m[2] === 'right' ? 'לילד הימני בעץ' : 'לצומת הקודם'));
+      return isEn
+        ? 'Advances pointer ' + C(m[1]) + ' to its ' + C(m[2]) + ' link.'
+        : 'מקדם את המצביע ' + C(m[1]) + ' צעד אחד קדימה ' + dirHe + ' (' + C(m[2]) + ').';
+    }
+
     // ==================== CONDITIONALS (DEEP SEMANTIC) ====================
     if ((m = s.match(/^(?:}\s*)?(?:else\s+if|elif|if)\s*\(?(.+?)\)?\s*(?::|\{)?\s*$/))) {
       var cond = m[1].replace(/^\(|\)$/g, '').trim();
@@ -10146,6 +10297,120 @@ fun main() {
 
   document.addEventListener('mouseleave', hideBubble);
   window.addEventListener('scroll', hideBubble, { passive: true, capture: true });
+})(window);
+
+</script>
+<script id="v21-lc-enrich-loader-js">
+/* v21-lc-enrich-loader-v1 — Lazy + Background Gzipped Shard Loader for +12,839 Verified Multi-Language & Multi-Tier LeetCode Solutions
+ * - Fetches tiny ~235 KB raw gzip shards from ./lc_enrich/s_{0..9}.gzbin using native DecompressionStream('gzip')
+ * - Merges missing primary languages (C#, Rust, Kotlin, C, TS, JS, Go, C++, Java) + up to 3 distinct alternate-tier approaches into window.V6_SOLUTIONS
+ * - Zero bloat to HTML, 100% free on Cloudflare Workers Static Assets ($0.00), seamless re-render when active problem finishes loading
+ */
+(function initLcEnrichLoader(global) {
+  'use strict';
+  if (global.__V21_LC_ENRICH_LOADER__) return;
+  global.__V21_LC_ENRICH_LOADER__ = true;
+
+  var loadedShards = {};
+  var inflightShards = {};
+
+  async function decompressRawGzip(buf) {
+    var ds = new DecompressionStream('gzip');
+    var stream = new Blob([buf]).stream().pipeThrough(ds);
+    var txt = await new Response(stream).text();
+    return JSON.parse(txt);
+  }
+
+  function mergeShardIntoV6(data) {
+    global.V6_SOLUTIONS = global.V6_SOLUTIONS || {};
+    var keys = Object.keys(data || {});
+    for (var i = 0; i < keys.length; i++) {
+      var pid = keys[i];
+      var delta = data[pid];
+      if (!delta) continue;
+      var cur = global.V6_SOLUTIONS[pid];
+      if (!cur) {
+        cur = { langs: {}, alts: {} };
+        global.V6_SOLUTIONS[pid] = cur;
+      }
+      cur.langs = cur.langs || {};
+      cur.alts = cur.alts || {};
+      if (delta.l) {
+        var lks = Object.keys(delta.l);
+        for (var j = 0; j < lks.length; j++) {
+          var sh = lks[j];
+          if (!cur.langs[sh]) cur.langs[sh] = delta.l[sh];
+        }
+      }
+      if (delta.a) {
+        var aks = Object.keys(delta.a);
+        for (var k = 0; k < aks.length; k++) {
+          var sha = aks[k];
+          var arr = Array.isArray(cur.alts[sha]) ? cur.alts[sha] : [];
+          var add = delta.a[sha] || [];
+          for (var m = 0; m < add.length; m++) {
+            if (arr.length < 3 && arr.indexOf(add[m]) === -1) arr.push(add[m]);
+          }
+          cur.alts[sha] = arr;
+        }
+      }
+    }
+  }
+
+  function loadShard(shardIdx) {
+    var si = ((shardIdx % 10) + 10) % 10;
+    if (loadedShards[si]) return Promise.resolve(true);
+    if (inflightShards[si]) return inflightShards[si];
+    inflightShards[si] = fetch('lc_enrich/s_' + si + '.gzbin')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(decompressRawGzip)
+      .then(function (obj) {
+        mergeShardIntoV6(obj);
+        loadedShards[si] = true;
+        delete inflightShards[si];
+        return true;
+      })
+      .catch(function () {
+        delete inflightShards[si];
+        return false;
+      });
+    return inflightShards[si];
+  }
+
+  global.__LC_LOAD_ENRICH_SHARD__ = loadShard;
+  global.__LC_ENRICH_LOADED__ = function () { return Object.keys(loadedShards).length; };
+
+  // Hook getSolutionMeta so requesting any problem automatically ensures its shard is fetched
+  if (global.SolutionsEngine && typeof global.SolutionsEngine.getSolutionMeta === 'function') {
+    var origGet = global.SolutionsEngine.getSolutionMeta;
+    global.SolutionsEngine.getSolutionMeta = function patchedGetSolutionMeta(p, tier, langId, uiLang) {
+      if (p && p.id && !loadedShards[p.id % 10] && !inflightShards[p.id % 10]) {
+        loadShard(p.id % 10).then(function (ok) {
+          if (!ok) return;
+          // Gently refresh active solutions or practice tab if currently showing a placeholder/stub
+          var activeBtn = document.querySelector('.pv-tab.active, .tab-btn.active');
+          var pvNum = document.querySelector('#pvTitleBar .p-num');
+          if (pvNum && parseInt((pvNum.textContent || '').replace(/[^\d]/g, ''), 10) === p.id) {
+            if (activeBtn && /פתרונות|Solutions/i.test(activeBtn.textContent || '')) {
+              activeBtn.click();
+            }
+          }
+        });
+      }
+      return origGet(p, tier, langId, uiLang);
+    };
+  }
+
+  // Quietly prefetch all 10 shards in background (staggered) so every problem has instant 0ms multi-language & multi-tier access
+  var nextPrefetch = 0;
+  function scheduleNext() {
+    if (nextPrefetch >= 10) return;
+    var idx = nextPrefetch++;
+    loadShard(idx).then(function () {
+      setTimeout(scheduleNext, 180);
+    });
+  }
+  setTimeout(scheduleNext, 900);
 })(window);
 
 </script>

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T09:42:32.731213+00:00",
+  "generated_utc": "2026-12-28T11:58:47.056916+00:00",
   "root_dir": "C:\\Learning_Tracks_Web_2026",
   "gk_v17_content_root": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster",
   "reference_docs": {
@@ -111,8 +111,8 @@
   "interview_studios": [
     {
       "rel_path": "03_Interview_Studios/leetcode_master_studio_v21_gold_hebrew.html",
-      "size_bytes": 7313259,
-      "sha256": "8dce2af8ceed9625f8a138669e9f2181d42593847a0b80a52f76160e9f22bf3a",
+      "size_bytes": 7326868,
+      "sha256": "1c2c02379e684a3534a165b16fb43222572dc1f99a26b03f3a7b31588958617f",
       "drive_id": "1EQzF_e5NUhvWeStGg2ttnwed5EnVo4-R",
       "clean_backup_rel_path": "_backups/interview_studios_clean/leetcode_master_studio_v21_gold_hebrew.html",
       "clean_backup_size_bytes": 7156289,

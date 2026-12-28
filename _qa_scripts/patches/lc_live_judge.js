@@ -1289,8 +1289,104 @@ fun main() {
 `;
   }
 
+  // ---- C TYPED DRIVER (GCC via Codapi — $0 FREE) ----
+  function buildCDriver(userCode, fnName, ioMeta, isVoid, cases) {
+    const cleaned = String(userCode || '').replace(/^\s*#include\s+[^\n]+\n?/gm, '');
+    const noCmt = stripCComments(cleaned);
+    // Match C function signature: retType fnName(params) {
+    const sigRe = new RegExp(`([\\w\\s\\*]+?)\\b(${fnName}|[A-Za-z_][A-Za-z0-9_]*)\\s*\\(([^)]*)\\)\\s*\\{`, 'g');
+    let match = null, fb = null, m;
+    while ((m = sigRe.exec(noCmt)) !== null) {
+      const name = m[2].trim();
+      if (/^(if|for|while|switch|main|struct|return)$/.test(name)) continue;
+      if (name === fnName) { match = m; break; }
+      if (!fb) fb = m;
+    }
+    match = match || fb;
+    if (!match) return null;
+    const retType = match[1].replace(/\b(static|inline|extern)\b/g, '').trim();
+    const realFn = match[2].trim();
+    const rawParams = match[3].trim();
+    const params = rawParams ? rawParams.split(',').map(x => x.trim()).filter(Boolean) : [];
+    const blocks = [];
+    for (const c of cases) {
+      const decls = [], callArgs = [];
+      let argIdx = 0;
+      let hasRetSize = false;
+      let okCase = true;
+      for (let pi = 0; pi < params.length; pi++) {
+        const pt = params[pi];
+        if (/\breturnSize\b/.test(pt)) {
+          decls.push('int _retSz = 0;');
+          callArgs.push('&_retSz');
+          hasRetSize = true;
+        } else if (/Size\b/i.test(pt) && /\bint\b/.test(pt) && argIdx > 0 && Array.isArray(c.rawArgs[argIdx - 1])) {
+          callArgs.push(String(c.rawArgs[argIdx - 1].length));
+        } else if (argIdx < c.rawArgs.length) {
+          const val = c.rawArgs[argIdx++];
+          if (/\bint\s*\*/.test(pt) && Array.isArray(val)) {
+            const arrVals = val.length ? val.join(',') : '0';
+            decls.push(`int _a${pi}[] = {${arrVals}};`);
+            callArgs.push(`_a${pi}`);
+          } else if (/\bchar\s*\*/.test(pt) && typeof val === 'string') {
+            decls.push(`char _a${pi}[] = "${escapeJavaStr(val)}";`);
+            callArgs.push(`_a${pi}`);
+          } else if (/\bbool\b/.test(pt)) {
+            callArgs.push(val ? 'true' : 'false');
+          } else if (/\b(?:int|long|double|float)\b/.test(pt) && typeof val === 'number') {
+            callArgs.push(String(val));
+          } else {
+            okCase = false; break;
+          }
+        } else {
+          okCase = false; break;
+        }
+      }
+      if (!okCase) return null;
+      let printGot = '';
+      if (/\bint\s*\*/.test(retType) && hasRetSize) {
+        printGot = `int* _r = ${realFn}(${callArgs.join(', ')}); printf("["); for(int _k=0;_k<_retSz;_k++){ if(_k) printf(","); printf("%d", _r[_k]); } printf("]");`;
+      } else if (/\bbool\b/.test(retType)) {
+        printGot = `bool _r = ${realFn}(${callArgs.join(', ')}); printf("%s", _r ? "true" : "false");`;
+      } else if (/\b(?:long long|long)\b/.test(retType)) {
+        printGot = `long long _r = ${realFn}(${callArgs.join(', ')}); printf("%lld", _r);`;
+      } else if (/\b(?:double|float)\b/.test(retType)) {
+        printGot = `double _r = ${realFn}(${callArgs.join(', ')}); printf("%.10g", _r);`;
+      } else if (/\bint\b/.test(retType)) {
+        printGot = `int _r = ${realFn}(${callArgs.join(', ')}); printf("%d", _r);`;
+      } else if (/\bchar\s*\*/.test(retType)) {
+        printGot = `char* _r = ${realFn}(${callArgs.join(', ')}); printf("\\"%s\\"", _r ? _r : "");`;
+      } else {
+        return null;
+      }
+      blocks.push(`{
+        if (${c.idx} > 1) printf(",");
+        ${decls.join('\n        ')}
+        printf("{\\"idx\\":${c.idx},\\"ok_exec\\":true,\\"error\\":\\"\\",\\"actual\\":");
+        ${printGot}
+        printf(",\\"stdout\\":\\"\\",\\"ms\\":1}");
+      }`);
+    }
+    return `#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
+#include <limits.h>
+#include <math.h>
+
+${cleaned}
+
+int main(void) {
+  printf("${MARKER}[");
+  ${blocks.join('\n  ')}
+  printf("]\\n");
+  return 0;
+}
+`;
+  }
+
   async function runCompiledJudge(langId, userCode, fnName, ioMeta, isVoid, cases, onStatus, isEn) {
-    const sandboxMap = { java: 'java', csharp: 'dotnet', cpp: 'cpp', go: 'go', rust: 'rust', kotlin: 'kotlin' };
+    const sandboxMap = { java: 'java', csharp: 'dotnet', cpp: 'cpp', go: 'go', rust: 'rust', kotlin: 'kotlin', c: 'gcc' };
     const sb = sandboxMap[langId];
     if (!sb) return { ok: false, fallbackStatic: true };
 
@@ -1301,6 +1397,7 @@ fun main() {
     else if (langId === 'go') driver = buildGoDriver(userCode, fnName, ioMeta, isVoid, cases);
     else if (langId === 'rust') driver = buildRustDriver(userCode, fnName, ioMeta, isVoid, cases);
     else if (langId === 'kotlin') driver = buildKotlinDriver(userCode, fnName, ioMeta, isVoid, cases);
+    else if (langId === 'c') driver = buildCDriver(userCode, fnName, ioMeta, isVoid, cases);
 
     if (!driver) return { ok: false, fallbackStatic: true };
 

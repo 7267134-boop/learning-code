@@ -1289,17 +1289,19 @@ def patch_cp_hover_bubble_universal() -> list[str]:
     lc_h = lc_p.read_text(encoding="utf-8")
     lc_h, d1 = _upsert_tag(lc_h, "v21-cp-hover-bubble-css", "style", lc_css, "</head>")
     lc_h, d2 = _upsert_tag(lc_h, "v21-cp-hover-bubble-js", "script", lc_js, "</body>")
+    enrich_js = (patches_dir / "lc_enrich_loader.js").read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    lc_h, d4 = _upsert_tag(lc_h, "v21-lc-enrich-loader-js", "script", enrich_js, "</body>")
     old_hint = "hover_hint: '💡 רחף על שורה בקוד לצפייה בהסבר צף · לחץ לנעיצה',"
     new_hint = "hover_hint: '✨ העבר עכבר על כל שורה בקוד להסבר מדויק בבועית מתחת לשורה',"
     d3 = False
     if old_hint in lc_h:
         lc_h = lc_h.replace(old_hint, new_hint, 1)
         d3 = True
-    if d1 or d2 or d3:
+    if d1 or d2 or d3 or d4:
         lc_p.write_text(lc_h, encoding="utf-8")
-        changes.append("leetcode_v21: sleek OS/PL #cp-hover-bubble + specific context-aware line explainer (solutions + logic + practice gutter)")
+        changes.append("leetcode_v21: #cp-hover-bubble (10-lang deep explainer) + lazy gzipped enrichment shards (+12,839 solutions)")
     else:
-        changes.append("leetcode_v21: #cp-hover-bubble already up-to-date")
+        changes.append("leetcode_v21: #cp-hover-bubble + enrichment loader already up-to-date")
 
     return changes
 

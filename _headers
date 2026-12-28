@@ -13,6 +13,10 @@
 /*.json
   Cache-Control: public, max-age=3600
 
+/*.gzbin
+  Cache-Control: public, max-age=86400
+  Content-Type: application/octet-stream
+
 /progress-bridge
   ! X-Frame-Options
   Content-Security-Policy: frame-ancestors *

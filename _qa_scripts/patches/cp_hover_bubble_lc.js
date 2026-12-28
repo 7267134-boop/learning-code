@@ -229,7 +229,7 @@
       return { code: s, cmt: cmt };
     }
     if (s.startsWith('//')) return { code: '', cmt: s.replace(/^\/\/+\s*/, '').trim() };
-    if (s.startsWith('/*') || s.startsWith('*')) return { code: '', cmt: s.replace(/^\/?\*+\s*/, '').replace(/\*+\/$/, '').trim() };
+    if (s.startsWith('/*') || /^\*(?:\s|$)/.test(s)) return { code: '', cmt: s.replace(/^\/?\*+\s*/, '').replace(/\*+\/$/, '').trim() };
     var idx = s.indexOf('//');
     if (idx > 0 && s.slice(0, idx).split('"').length % 2 === 1) {
       cmt = s.slice(idx + 2).trim();
@@ -637,6 +637,60 @@
       return isEn
         ? 'Repeats the inner update as long as ' + C(condW) + ' remains true.'
         : 'חוזר על צעד העדכון כל עוד מתקיים ' + C(condW) + '.';
+    }
+
+    // ==================== MULTI-LANGUAGE DEEP IDIOMS (Java, C++, C#, Go, Rust, C, Kotlin) ====================
+    if ((m = s.match(/^if\s+([A-Za-z_]\w*)\s*,\s*ok\s*:=\s*([A-Za-z_]\w*)\[([^\]]+)\]\s*;\s*ok\s*\{?$/))) {
+      return isEn
+        ? 'Go comma-ok O(1) map lookup: checks if key ' + C(m[3].trim()) + ' exists in ' + C(m[2]) + ' and binds its value to ' + C(m[1]) + '.'
+        : 'חיפוש מפה ב-Go ב-O(1) (דפוס comma-ok): בודק אם המפתח ' + C(m[3].trim()) + ' קיים ב-' + describeSymHe(m[2], syms) + ', ואם כן שולף את הערך שלו למשתנה ' + C(m[1]) + '.';
+    }
+    if ((m = s.match(/^if\s+let\s+Some\(([^)]+)\)\s*=\s*([A-Za-z_]\w*)\.get\(([^)]+)\)\s*\{?$/))) {
+      return isEn
+        ? 'Rust pattern-matched O(1) lookup: extracts ' + C(m[1].trim()) + ' if key ' + C(m[3].trim()) + ' exists in ' + C(m[2]) + '.'
+        : 'חיפוש בטוח ב-Rust ב-O(1) עם ' + C('if let Some') + ': אם המפתח ' + C(m[3].trim()) + ' קיים ב-' + describeSymHe(m[2], syms) + ', שולף את הערך ל-' + C(m[1].trim()) + ' ללא סיכון ל-null.';
+    }
+    if ((m = s.match(/^if\s*\(\s*([A-Za-z_]\w*)\.TryGetValue\(([^,]+),\s*out\s+([^)]+)\)\s*\)/))) {
+      return isEn
+        ? 'C# O(1) safe dictionary lookup: checks if ' + C(m[2].trim()) + ' exists in ' + C(m[1]) + ' and outputs its value into ' + C(m[3].trim()) + ' in a single hash lookup.'
+        : 'חיפוש יעיל במילון ב-C# ב-O(1) (' + C('TryGetValue') + '): בודק במעבר אחד אם ' + C(m[2].trim()) + ' קיים ב-' + describeSymHe(m[1], syms) + ' ומציב את הערך ב-' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/^if\s*\(\s*([A-Za-z_]\w*)\.(?:find\(([^)]+)\)\s*!=\s*\1\.end\(\)|count\(([^)]+)\)(?:\s*>\s*0)?)\s*\)/))) {
+      var cppK = (m[2] || m[3] || '').trim();
+      return isEn
+        ? 'C++ O(1) hash-table lookup: checks whether ' + C(cppK) + ' is already stored in ' + C(m[1]) + '.'
+        : 'חיפוש בטבלת גיבוב ב-C++ ב-O(1): בודק האם ' + C(cppK) + ' כבר שמור בתוך ' + describeSymHe(m[1], syms) + '.';
+    }
+    if ((m = s.match(/([A-Za-z_]\w*)\.getOrDefault\(([^,]+),\s*([^)]+)\)/))) {
+      return isEn
+        ? 'Java safe map read: fetches the current value for ' + C(m[2].trim()) + ' from ' + C(m[1]) + ', or defaults to ' + C(m[3].trim()) + ' if absent.'
+        : 'שליפה בטוחה ממפה ב-Java: מביא את הערך של ' + C(m[2].trim()) + ' מתוך ' + describeSymHe(m[1], syms) + ', ואם המפתח עדיין לא קיים — מחזיר ברירת מחדל ' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/\*returnSize\s*=\s*(.+?);?$/))) {
+      return isEn
+        ? 'C output contract: writes the resulting array length (' + C(m[1].trim()) + ') into the caller\'s ' + C('*returnSize') + ' pointer.'
+        : 'חוזה הפלט בשפת C: מעדכן דרך המצביע ' + C('*returnSize') + ' את אורך מערך התשובה (' + C(m[1].trim()) + ') כדי שהקורא ידע כמה איברים הוחזרו.';
+    }
+    if (/\b(?:malloc|calloc)\s*\(/.test(s)) {
+      return isEn
+        ? 'Allocates dynamic heap memory in C (' + C(s.replace(/;$/, '')) + ') so the returned array/buffer persists after the function returns.'
+        : 'מקצה זיכרון דינמי ב-Heap בשפת C (' + C(s.replace(/;$/, '')) + ') כדי שהמערך/מבנה יישאר תקף גם לאחר סיום הפונקציה.';
+    }
+    if (/\bqsort\s*\(/.test(s)) {
+      return isEn
+        ? 'Sorts the C array in-place in O(n log n) using standard ' + C('qsort') + ' with a custom comparator.'
+        : 'ממיין את המערך בשפת C במקום בזמן O(n log n) בעזרת ' + C('qsort') + ' ופונקציית השוואה מותאמת.';
+    }
+    if ((m = s.match(/([A-Za-z_]\w*)\.entry\(([^)]+)\)\.or_insert(?:_with)?\(([^)]+)\)/))) {
+      return isEn
+        ? 'Rust Entry API: looks up key ' + C(m[2].trim()) + ' in ' + C(m[1]) + ' in one hash pass, inserting default ' + C(m[3].trim()) + ' if missing.'
+        : 'שימוש ב-Entry API של Rust: מחפש את המפתח ' + C(m[2].trim()) + ' ב-' + describeSymHe(m[1], syms) + ' בגישה אחת, ואם חסר — מאתחל אותו ב-' + C(m[3].trim()) + '.';
+    }
+    if ((m = s.match(/^([A-Za-z_]\w*)\s*=\s*\1(?:\.|->)(next|left|right|prev);?$/))) {
+      var dirHe = m[2] === 'next' ? 'לצומת הבא ברשימה' : (m[2] === 'left' ? 'לילד השמאלי בעץ' : (m[2] === 'right' ? 'לילד הימני בעץ' : 'לצומת הקודם'));
+      return isEn
+        ? 'Advances pointer ' + C(m[1]) + ' to its ' + C(m[2]) + ' link.'
+        : 'מקדם את המצביע ' + C(m[1]) + ' צעד אחד קדימה ' + dirHe + ' (' + C(m[2]) + ').';
     }
 
     // ==================== CONDITIONALS (DEEP SEMANTIC) ====================
