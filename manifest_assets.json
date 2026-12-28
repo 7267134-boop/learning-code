@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T08:16:31.924983+00:00",
+  "generated_utc": "2026-12-28T09:42:32.731213+00:00",
   "root_dir": "C:\\Learning_Tracks_Web_2026",
   "gk_v17_content_root": "02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster",
   "reference_docs": {
@@ -19,8 +19,8 @@
   "code_tracks_v12_10": [
     {
       "rel_path": "01_Code_Tracks_v12_10/python_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 4874320,
-      "sha256": "a159b58683e5db6e9ef3520cea9cef190c864bc1728b24826989c070c9f25d5d",
+      "size_bytes": 4876047,
+      "sha256": "ad65566e452865c556368271e02c1422c840e53b738513802a80d175b5cdfdb6",
       "drive_id": "1_j3cepzGY41A9AARIkq55kwUASZkWy5r",
       "clean_backup_rel_path": "_backups/v12_10_clean/python_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 4848606,
@@ -28,8 +28,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/javascript_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3191197,
-      "sha256": "d24e0e68fef85a28f41587251f2b6948bde8ddf3004ce8788d81b9d774f79798",
+      "size_bytes": 3192924,
+      "sha256": "a511293d9182d1b5086ec50e9b9d9457932ff4e12faf60368aab3bd7bb33327e",
       "drive_id": "1mLZp5Yv1SqQkMQGH0tjLtnzWlhiuQA-Y",
       "clean_backup_rel_path": "_backups/v12_10_clean/javascript_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3171870,
@@ -37,8 +37,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/typescript_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3590140,
-      "sha256": "0bfb321803890806848f9dd2cb3c4e1fd4f8d73646ae3b03a3023c8dd1373770",
+      "size_bytes": 3591867,
+      "sha256": "4503129c6093c9b03cf33a413cf061455a5dfe72a7f99b746ccedc9ec28c7175",
       "drive_id": "1lJkG-bHYSjoHDwNVBvr9NPeIcYsZcO5_",
       "clean_backup_rel_path": "_backups/v12_10_clean/typescript_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3571003,
@@ -46,8 +46,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/sql_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3376394,
-      "sha256": "fb71f67c29de79ba82844d50bd30a5b9f6f2f63d7f0d40c20c90bc23ca14b930",
+      "size_bytes": 3378121,
+      "sha256": "2c2491e09fe901718a1ca5d84d8ffc78d7c350e9dd02a1b5be3af9c941244da1",
       "drive_id": "1grWO4ZboTOG_L_Y1jpNSBKArwDKB0DZd",
       "clean_backup_rel_path": "_backups/v12_10_clean/sql_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3357349,
@@ -55,8 +55,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/c_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3302188,
-      "sha256": "ab364516d6e46131871b801c8f2758b10467175b51b4304e5b31038b4a294624",
+      "size_bytes": 3303915,
+      "sha256": "e3e91f02212df0605af9a15d2b2cd3f3e0cb90fbd9ae218cfda8c3d2dfcf534f",
       "drive_id": "1PJuvW6U2756HqU0HaVmt3qSeeG6BLkAc",
       "clean_backup_rel_path": "_backups/v12_10_clean/c_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3282801,
@@ -64,8 +64,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/cpp_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3443080,
-      "sha256": "098f7759327c7db0115657ed85c75165ac077482dd0cfb033e1937e767204f5a",
+      "size_bytes": 3444807,
+      "sha256": "001f128f994e01fda5dbe2d4b4c112d5e5e506c4bdb85a427a80e64f417bb183",
       "drive_id": "17Qj9ZRQfjY_wPNNT6opAyEifih4FdJpA",
       "clean_backup_rel_path": "_backups/v12_10_clean/cpp_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3429316,
@@ -73,8 +73,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/java_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3269641,
-      "sha256": "7bf88a61edf898dc103a73f96fd3acc7f6043333bf6292e3593423528c44e680",
+      "size_bytes": 3271368,
+      "sha256": "0346e580a7f426ff26ae7fb2e8ada799ab092d6e58e2202b2aaf7a2fdb1d17f1",
       "drive_id": "1VKdG-F9Yi3L2ungEgWeVQwSpbrBiPEQS",
       "clean_backup_rel_path": "_backups/v12_10_clean/java_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3250169,
@@ -82,8 +82,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/csharp_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3304854,
-      "sha256": "a37613146341d34246795ef3014a255652e9411c8e1462f6b2c096975c801bc1",
+      "size_bytes": 3306581,
+      "sha256": "ac3a8388e7b93a10a91519542211ddc4b3ba22177d015bd346e7f14ecb6d53ae",
       "drive_id": "1ApESWMjP1sfNl1lqiPY5vhQnhGgdDNNh",
       "clean_backup_rel_path": "_backups/v12_10_clean/csharp_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3285330,
@@ -91,8 +91,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/go_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3330380,
-      "sha256": "286ceed5934235d535339b8c7f7d38617dabf2d5608a7a6f7f75585a7883d442",
+      "size_bytes": 3332107,
+      "sha256": "673f2d2edb34939ebcdc226f9f13bcd5abb444a7295c597a9b9f3cc4b21be182",
       "drive_id": "15-CLbrbJKU2tIpOKtAi9ePJsW41H3GAk",
       "clean_backup_rel_path": "_backups/v12_10_clean/go_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3309147,
@@ -100,8 +100,8 @@
     },
     {
       "rel_path": "01_Code_Tracks_v12_10/rust_zero_to_100_mastery_v12_10.html",
-      "size_bytes": 3357637,
-      "sha256": "debcf5892c170350b8eeb70b636f2edb1333fadf26408db4642ca2ba06752ec5",
+      "size_bytes": 3359364,
+      "sha256": "4214e5cc31ac71b213620822d79fff78872198342b7ee84cc7feee5975621f06",
       "drive_id": "1KXp-7GTTDtP8qWTOr3krdC8vRVsYWWDP",
       "clean_backup_rel_path": "_backups/v12_10_clean/rust_zero_to_100_mastery_v12_10.html",
       "clean_backup_size_bytes": 3338320,
@@ -111,8 +111,8 @@
   "interview_studios": [
     {
       "rel_path": "03_Interview_Studios/leetcode_master_studio_v21_gold_hebrew.html",
-      "size_bytes": 7259445,
-      "sha256": "072130cd84a99a4d76ced4185254922c149fd155e62745f4238efe1578c74dfb",
+      "size_bytes": 7313259,
+      "sha256": "8dce2af8ceed9625f8a138669e9f2181d42593847a0b80a52f76160e9f22bf3a",
       "drive_id": "1EQzF_e5NUhvWeStGg2ttnwed5EnVo4-R",
       "clean_backup_rel_path": "_backups/interview_studios_clean/leetcode_master_studio_v21_gold_hebrew.html",
       "clean_backup_size_bytes": 7156289,

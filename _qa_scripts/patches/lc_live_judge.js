@@ -96,14 +96,18 @@ class TreeNode:
         self.left = left
         self.right = right
 
-def _lc_to_list(arr):
+def _lc_to_list(arr, cycle_pos=-1):
     if not isinstance(arr, list) or not arr:
         return None
     dummy = ListNode(0)
     cur = dummy
+    nodes = []
     for v in arr:
         cur.next = ListNode(v)
         cur = cur.next
+        nodes.append(cur)
+    if isinstance(cycle_pos, int) and 0 <= cycle_pos < len(nodes):
+        cur.next = nodes[cycle_pos]
     return dummy.next
 
 def _lc_from_list(head):
@@ -216,7 +220,8 @@ except BaseException:
 
 _out_rows = []
 for _c in _cases:
-    if _compile_err or _target_fn is None:
+    _mode = _c.get("mode") or "fn"
+    if _compile_err or (_mode != "design" and _target_fn is None):
         _out_rows.append({
             "idx": _c["idx"],
             "ok_exec": False,
@@ -229,25 +234,51 @@ for _c in _cases:
     _buf = io.StringIO()
     _t0 = time.perf_counter()
     try:
-        _args = []
-        for _ai, _raw in enumerate(copy.deepcopy(_c["rawArgs"])):
-            _pt = _p_types[_ai] if _ai < len(_p_types) else ""
-            if _pt == "ListNode":
-                _args.append(_lc_to_list(_raw))
-            elif _pt == "TreeNode":
-                _args.append(_lc_to_tree(_raw))
-            else:
-                _args.append(_raw)
-        with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):
-            _got = _target_fn(*_args)
-        if _got is None and _is_void and len(_args) > 0:
-            _got = _args[0]
-        if _r_type == "ListNode":
-            _got = _lc_from_list(_got) if _got is not None else []
-        elif _r_type == "TreeNode":
-            _got = _lc_from_tree(_got) if _got is not None else []
+        if _mode == "design":
+            _ops = _c.get("ops") or []
+            _op_args = copy.deepcopy(_c.get("opArgs") or [])
+            _cls_name = _ops[0] if _ops else _fn_name
+            _cls = _ns.get(_cls_name)
+            if not isinstance(_cls, type):
+                for _k, _v in _ns.items():
+                    if isinstance(_v, type) and _k not in ("ListNode", "TreeNode", "Node", "Solution") and not _k.startswith("_"):
+                        _cls = _v
+                        break
+            if not isinstance(_cls, type):
+                raise NameError(f"Class '{_cls_name}' not found")
+            with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):
+                _obj = _cls(*(_op_args[0] if _op_args else []))
+                _got = [None]
+                for _oi in range(1, len(_ops)):
+                    _mname = _ops[_oi]
+                    _margs = _op_args[_oi] if _oi < len(_op_args) else []
+                    _mfn = getattr(_obj, _mname)
+                    _mres = _mfn(*_margs)
+                    _got.append(_lc_norm(_mres))
         else:
-            _got = _lc_norm(_got)
+            _args = []
+            _cpos = _c.get("cyclePos")
+            for _ai, _raw in enumerate(copy.deepcopy(_c["rawArgs"])):
+                _pt = _p_types[_ai] if _ai < len(_p_types) else ""
+                if _pt == "ListNode":
+                    _args.append(_lc_to_list(_raw, _cpos if (_ai == 0 and _cpos is not None) else -1))
+                elif _pt == "TreeNode":
+                    _args.append(_lc_to_tree(_raw))
+                else:
+                    _args.append(_raw)
+            with contextlib.redirect_stdout(_buf), contextlib.redirect_stderr(_buf):
+                _got = _target_fn(*_args)
+            if _c.get("inPlacePrefix") is not None and len(_args) > 0 and isinstance(_args[0], list) and isinstance(_got, int):
+                _got = {"k": _got, "prefix": _lc_norm(_args[0][:_got])}
+            else:
+                if _got is None and _is_void and len(_args) > 0:
+                    _got = _args[0]
+                if _r_type == "ListNode":
+                    _got = _lc_from_list(_got) if _got is not None else []
+                elif _r_type == "TreeNode":
+                    _got = _lc_from_tree(_got) if _got is not None else []
+                else:
+                    _got = _lc_norm(_got)
         _out_rows.append({
             "idx": _c["idx"],
             "ok_exec": True,
@@ -1296,6 +1327,209 @@ fun main() {
     return { ok: false, fallbackStatic: true, error: execRes.err || 'Offline' };
   }
 
+  // ==================== 2.5 SMART PARSER FOR DESIGN CLASSES & KEY=VAL EXAMPLES ====================
+  function splitBalancedTop(str, sep) {
+    const out = [];
+    let cur = '', depth = 0, inStr = false, q = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (inStr) {
+        cur += ch;
+        if (ch === '\\' && i + 1 < str.length) { cur += str[++i]; }
+        else if (ch === q) inStr = false;
+      } else if (ch === '"' || ch === "'") {
+        inStr = true; q = ch; cur += ch;
+      } else if (ch === '[' || ch === '{' || ch === '(') {
+        depth++; cur += ch;
+      } else if (ch === ']' || ch === '}' || ch === ')') {
+        depth = Math.max(0, depth - 1); cur += ch;
+      } else if (ch === sep && depth === 0) {
+        out.push(cur.trim()); cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function tryParseJsonLoose(s) {
+    const t = String(s || '').trim();
+    if (!t) return { ok: false };
+    try { return { ok: true, val: JSON.parse(t) }; } catch (_) {}
+    // Handle single quotes or Python True/False/None
+    try {
+      const fixed = t.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\bNone\b/g, 'null');
+      return { ok: true, val: JSON.parse(fixed) };
+    } catch (_) {}
+    return { ok: false };
+  }
+
+  function extractExtraRunnableCases(p) {
+    const examples = Array.isArray(p.examples) ? p.examples : [];
+    const out = [];
+    for (let i = 0; i < examples.length; i++) {
+      const ex = examples[i] || {};
+      const inp = String(ex.input || '').trim();
+      const rawOutAll = String(ex.output || '').trim();
+      const firstOutLine = rawOutAll.split(/\r?\n/)[0].trim();
+      if (!inp || !firstOutLine) continue;
+
+      // Case A: Design / Class-Sequence e.g. ["LRUCache","put",...]\n[[2],[1,1],...] OR separated by ", "
+      if (inp.startsWith('["') && firstOutLine.startsWith('[')) {
+        let opsStr = '', argsStr = '';
+        const nlIdx = inp.indexOf('\n');
+        if (nlIdx !== -1) {
+          opsStr = inp.slice(0, nlIdx).trim().replace(/,\s*$/, '');
+          argsStr = inp.slice(nlIdx + 1).trim();
+        } else {
+          const parts = splitBalancedTop(inp, ',');
+          if (parts.length >= 2) { opsStr = parts[0]; argsStr = parts[1]; }
+        }
+        const pOps = tryParseJsonLoose(opsStr);
+        const pArgs = tryParseJsonLoose(argsStr);
+        const pExp = tryParseJsonLoose(firstOutLine);
+        if (pOps.ok && pArgs.ok && pExp.ok && Array.isArray(pOps.val) && Array.isArray(pArgs.val) && Array.isArray(pExp.val)) {
+          out.push({
+            idx: i + 1,
+            mode: 'design',
+            ops: pOps.val,
+            opArgs: pArgs.val,
+            rawArgs: pArgs.val,
+            rawExp: pExp.val,
+            inputDisplay: inp.length > 120 ? inp.slice(0, 120) + '…' : inp,
+            expectedDisplay: safeStr(pExp.val),
+            runnable: true
+          });
+          continue;
+        }
+      }
+
+      // Case B: key = val pairs e.g. "nums = [1,1,2]" or "head = [3,2,0,-4], pos = 1" or "root = [...], low = 7, high = 15"
+      if (/^[a-zA-Z_]\w*\s*=/.test(inp)) {
+        const kvs = splitBalancedTop(inp.replace(/\r?\n/g, ', '), ',');
+        const names = [], vals = [];
+        let okAll = true;
+        for (const kv of kvs) {
+          const m = kv.match(/^([a-zA-Z_]\w*)\s*=\s*([\s\S]+)$/);
+          if (!m) { okAll = false; break; }
+          const pv = tryParseJsonLoose(m[2]);
+          if (!pv.ok) { okAll = false; break; }
+          names.push(m[1]);
+          vals.push(pv.val);
+        }
+        if (!okAll || !vals.length) continue;
+
+        // Special B1: Linked List Cycle ("head = [...], pos = 1")
+        if (names.length === 2 && names[0] === 'head' && names[1] === 'pos' && Array.isArray(vals[0]) && typeof vals[1] === 'number') {
+          const pExp = tryParseJsonLoose(firstOutLine);
+          if (pExp.ok) {
+            out.push({
+              idx: i + 1,
+              mode: 'fn',
+              rawArgs: [vals[0]],
+              cyclePos: vals[1],
+              rawExp: pExp.val,
+              inputDisplay: inp,
+              expectedDisplay: safeStr(pExp.val),
+              runnable: true
+            });
+            continue;
+          }
+        }
+
+        // Special B2: In-place prefix return e.g. "2, nums = [1,2,]" or "5, nums = [1,1,2,2,3,_]"
+        const mInPlace = firstOutLine.match(/^(\d+)\s*,\s*[a-zA-Z_]\w*\s*=\s*(\[[\s\S]*\])$/);
+        if (mInPlace) {
+          const expK = parseInt(mInPlace[1], 10);
+          const cleanedArrStr = mInPlace[2].replace(/,\s*(_\s*,?\s*)*\]$/, ']').replace(/,\s*,+/g, ',').replace(/,\s*\]$/, ']');
+          const pPref = tryParseJsonLoose(cleanedArrStr);
+          if (pPref.ok && Array.isArray(pPref.val)) {
+            const expObj = { k: expK, prefix: pPref.val.slice(0, expK) };
+            out.push({
+              idx: i + 1,
+              mode: 'fn',
+              rawArgs: vals,
+              inPlacePrefix: expK,
+              rawExp: expObj,
+              inputDisplay: inp,
+              expectedDisplay: `${expK}, prefix=${safeStr(expObj.prefix)}`,
+              runnable: true
+            });
+            continue;
+          }
+        }
+
+        // Standard B3: direct JSON output on first line
+        const pExp = tryParseJsonLoose(firstOutLine);
+        if (pExp.ok) {
+          out.push({
+            idx: i + 1,
+            mode: 'fn',
+            rawArgs: vals,
+            rawExp: pExp.val,
+            inputDisplay: vals.map(x => safeStr(x)).join(', '),
+            expectedDisplay: safeStr(pExp.val),
+            runnable: true
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  function runJsDesignCases(userCode, langId, cases, isEn) {
+    const t0 = performance.now();
+    let src = String(userCode || '').split(/\n\s*\/\/\s*another\b[^\n]*\n/i)[0].replace(/^\s*export\s+(?:default\s+)?/gm, '');
+    if (langId === 'typescript' && global.TestEngine10Lang && typeof global.TestEngine10Lang.stripTypeScript === 'function') {
+      src = global.TestEngine10Lang.stripTypeScript(src);
+    }
+    const results = cases.map(c => {
+      const ct0 = performance.now();
+      try {
+        const clsName = c.ops[0];
+        const runner = new Function(`${src}\nconst __C = (typeof ${clsName} !== 'undefined') ? ${clsName} : null;\nreturn __C;`);
+        const Ctor = runner();
+        if (typeof Ctor !== 'function') throw new Error(`Class/Function '${clsName}' not found`);
+        const obj = new Ctor(...JSON.parse(JSON.stringify(c.opArgs[0] || [])));
+        const got = [null];
+        for (let k = 1; k < c.ops.length; k++) {
+          const m = c.ops[k];
+          const a = JSON.parse(JSON.stringify(c.opArgs[k] || []));
+          const v = obj[m](...a);
+          got.push(v === undefined ? null : v);
+        }
+        const ok = compareResult(got, c.rawExp, false);
+        const ms = Math.max(1, Math.round(performance.now() - ct0));
+        return {
+          ...c,
+          status: ok ? 'PASS' : 'FAIL',
+          actualDisplay: safeStr(got),
+          trace: ok
+            ? (isEn ? `Live design-class execution passed (${ms}ms)!` : `הרצת מחלקה חיה עברה במדויק (${ms}ms)!`)
+            : (isEn ? `Expected ${c.expectedDisplay}, got ${safeStr(got)}` : `צפוי ${c.expectedDisplay}, התקבל ${safeStr(got)}`)
+        };
+      } catch (e) {
+        return {
+          ...c,
+          status: 'FAIL',
+          actualDisplay: isEn ? 'Runtime Error' : 'שגיאת ריצה',
+          trace: String(e && e.message ? e.message : e)
+        };
+      }
+    });
+    const passed = results.filter(r => r.status === 'PASS').length;
+    return {
+      results,
+      passed,
+      staticChecked: 0,
+      total: results.length,
+      elapsedMs: Math.max(1, Math.round(performance.now() - t0)),
+      live: true,
+      engine: langId === 'typescript' ? 'TypeScript (דפדפן חי — $0)' : 'JavaScript (דפדפן חי — $0)'
+    };
+  }
+
   // ==================== 3. UNIFIED ASYNC JUDGE ENTRYPOINT ====================
   function attachToTestEngine() {
     const TE = global.TestEngine10Lang;
@@ -1309,23 +1543,32 @@ fun main() {
 
     TE.runTestsAsync = async function runTestsAsync(p, userCode, langId, uiLang, customCase, onStatus) {
       const isEn = uiLang === 'en';
-      // JS / TS: keep ultra-fast 1ms native browser engine!
+      // JS / TS: keep ultra-fast 1ms native browser engine, AND upgrade Design-class problems!
       if (langId === 'javascript' || langId === 'typescript') {
         const res = TE.runTests(p, userCode, langId, uiLang, customCase);
+        if (!res.live) {
+          const extra = extractExtraRunnableCases(p);
+          const designOnly = extra.filter(c => c.mode === 'design');
+          if (designOnly.length) return runJsDesignCases(userCode, langId, designOnly, isEn);
+        }
         res.engine = langId === 'typescript' ? 'TypeScript (דפדפן חי — $0)' : 'JavaScript (דפדפן חי — $0)';
         return res;
       }
 
       const t0 = performance.now();
-      // Reuse synchronous runTests ONLY to extract normalized cases & static fallback if needed
+      // Reuse synchronous runTests to extract normalized cases & static fallback if needed
       const baseRes = TE.runTests(p, userCode, langId, uiLang, customCase);
-      const runnableCases = (baseRes.results || []).filter(c => c.runnable && Array.isArray(c.rawArgs));
+      let runnableCases = (baseRes.results || []).filter(c => c.runnable && Array.isArray(c.rawArgs));
+      if (!runnableCases.length) {
+        runnableCases = extractExtraRunnableCases(p);
+      }
       if (!runnableCases.length) return baseRes;
 
       const ioMeta = p.io || { p: [], r: '' };
       const isVoid = ioMeta.r === 'void' || /do not return anything|modify .* in-place/i.test(p.desc_en || '');
       const allowAnyOrder = /any order|any valid|בכל סדר/i.test(`${p.desc_en || ''} ${p.desc_he || ''}`);
       const fnName = p.fn || 'solve';
+      const hasDesign = runnableCases.some(c => c.mode === 'design');
 
       let judgeOut = null;
       if (langId === 'python') {
@@ -1335,7 +1578,7 @@ fun main() {
           isEn,
           false
         );
-      } else {
+      } else if (!hasDesign) {
         judgeOut = await runCompiledJudge(langId, userCode, fnName, ioMeta, isVoid, runnableCases, onStatus, isEn);
       }
 
@@ -1355,7 +1598,7 @@ fun main() {
             trace: (r && r.error) ? r.error : (isEn ? 'Execution error' : 'שגיאת הרצה'),
           };
         }
-        const gotStr = r.actual === undefined ? 'undefined' : safeStr(r.actual);
+        const gotStr = r.actual === undefined ? 'undefined' : (c.inPlacePrefix !== undefined && r.actual && typeof r.actual === 'object' ? `${r.actual.k}, prefix=${safeStr(r.actual.prefix)}` : safeStr(r.actual));
         const stdoutNote = r.stdout && r.stdout.trim() ? ` | stdout: ${r.stdout.trim().slice(0, 120)}` : '';
         if (c.isCustom && !c.hasExpected) {
           return {
