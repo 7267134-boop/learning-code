@@ -404,6 +404,180 @@ def patch_cpp_and_rust_raw_code_tags() -> list[str]:
     return changes
 
 
+GOOGLE_FONTS_MARKER = 'id="v17-google-fonts-patch"'
+GOOGLE_FONTS_BLOCK = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    f'<link {GOOGLE_FONTS_MARKER} rel="stylesheet" '
+    'href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800'
+    '&family=Atkinson+Hyperlegible:wght@400;700'
+    '&family=Heebo:wght@300;400;500;600;700;800;900'
+    '&family=JetBrains+Mono:wght@400;500;600;700'
+    '&family=Rubik:wght@400;500;600;700;800&display=swap">\n'
+)
+
+TAILWIND_CDN_MARKER = 'id="v17-tailwind-cdn-patch"'
+TAILWIND_CDN_TAG = f'<script {TAILWIND_CDN_MARKER} src="https://cdn.tailwindcss.com"></script>\n'
+
+FA_CDN_MARKER = 'id="v17-fa-cdn-patch"'
+FA_CDN_TAG = (
+    f'<link {FA_CDN_MARKER} rel="stylesheet" '
+    'href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" '
+    'crossorigin="anonymous" referrerpolicy="no-referrer">\n'
+)
+
+INDEX_OFFLINE_FALLBACK_MARKER = 'id="v17-index-icon-fallback-patch-v2"'
+INDEX_OFFLINE_FALLBACK_STYLE = (
+    f'<style {INDEX_OFFLINE_FALLBACK_MARKER}>\n'
+    '/* Offline icon fallbacks ONLY setting content (never font-family, so FontAwesome 6 Brands/Solid wins cleanly online) */\n'
+    '.fa-whatsapp::before { content: "💬"; }\n'
+    '.fa-linkedin-in::before { content: "in"; }\n'
+    '.fa-hand-pointer::before { content: "👆"; }\n'
+    '.fa-square-root-variable::before { content: "√x"; }\n'
+    '.fa-infinity::before { content: "∞"; }\n'
+    '.fa-shapes::before { content: "▲"; }\n'
+    '/* Dark Mode alignment for Tailwind translucent surfaces in index_v7.html */\n'
+    'html[data-v16-theme="dark"] header,\n'
+    'html[data-v16-theme="dark"] .bg-white\\/85,\n'
+    'html[data-v16-theme="dark"] .bg-white\\/80,\n'
+    'html[data-v16-theme="dark"] .bg-white\\/75,\n'
+    'html[data-v16-theme="dark"] .bg-white\\/70,\n'
+    'html[data-v16-theme="dark"] .bg-white\\/60 {\n'
+    '  background-color: rgba(22, 27, 34, 0.94) !important;\n'
+    '  border-color: #30363d !important;\n'
+    '  color: #e6edf3 !important;\n'
+    '}\n'
+    'html[data-v16-theme="dark"] .course-card,\n'
+    'html[data-v16-theme="dark"] .course-card > div {\n'
+    '  background-image: none !important;\n'
+    '  background-color: #161b22 !important;\n'
+    '  border-color: #30363d !important;\n'
+    '  color: #e6edf3 !important;\n'
+    '}\n'
+    'html[data-v16-theme="dark"] .filter-pill:not(.active) {\n'
+    '  background: #161b22 !important;\n'
+    '  color: #e2e8f0 !important;\n'
+    '  border-color: #30363d !important;\n'
+    '}\n'
+    'html[data-v16-theme="dark"] #course-search-input {\n'
+    '  background-color: #0d1117 !important;\n'
+    '  color: #f1f5f9 !important;\n'
+    '  border-color: #30363d !important;\n'
+    '}\n'
+    'html[data-v16-theme="dark"] .side-rail {\n'
+    '  background: #161b22 !important;\n'
+    '  border-color: #30363d !important;\n'
+    '  color: #e2e8f0 !important;\n'
+    '}\n'
+    '</style>\n'
+)
+
+
+def inject_google_fonts(html: str) -> tuple[str, bool]:
+    if GOOGLE_FONTS_MARKER in html:
+        return html, False
+    vp_re = re.compile(r'(<meta\s+name=["\']viewport["\'][^>]*>\s*)', re.I)
+    m = vp_re.search(html)
+    if m:
+        return html[: m.end(1)] + GOOGLE_FONTS_BLOCK + html[m.end(1) :], True
+    if "</head>" not in html:
+        raise RuntimeError("Missing </head> for Google Fonts injection")
+    return html.replace("</head>", GOOGLE_FONTS_BLOCK + "</head>", 1), True
+
+
+def patch_gk_typography_and_index_design() -> list[str]:
+    changes: list[str] = []
+
+    # 1. index_v7.html: Google Fonts + Tailwind CDN + FontAwesome 6 + restore radial-gradient canvas & Heebo priority
+    idx_p = GK_ROOT / "index_v7.html"
+    idx_html = idx_p.read_text(encoding="utf-8")
+    idx_mods: list[str] = []
+
+    idx_html, added_gf = inject_google_fonts(idx_html)
+    if added_gf:
+        idx_mods.append("Google Fonts")
+
+    # Inject Tailwind CDN right before the existing tailwind.config script
+    if TAILWIND_CDN_MARKER not in idx_html:
+        tw_anchor = "<script>\n        if (typeof tailwind !== 'undefined') tailwind.config"
+        if tw_anchor not in idx_html:
+            tw_anchor_crlf = tw_anchor.replace("\n", "\r\n")
+            if tw_anchor_crlf in idx_html:
+                idx_html = idx_html.replace(tw_anchor_crlf, TAILWIND_CDN_TAG + "    " + tw_anchor_crlf, 1)
+                idx_mods.append("Tailwind CDN")
+            else:
+                raise RuntimeError("Could not find tailwind.config anchor in index_v7.html")
+        else:
+            idx_html = idx_html.replace(tw_anchor, TAILWIND_CDN_TAG + "    " + tw_anchor, 1)
+            idx_mods.append("Tailwind CDN")
+
+    # Restore Heebo font priority & dotted sky-gradient body background inside #v162OfflineCss
+    old_html_font = 'html { font-family: system-ui, -apple-system, "Segoe UI", "Heebo", "Assistant", Arial, sans-serif; line-height: 1.5; }'
+    new_html_font = 'html { font-family: "Heebo", "Rubik", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.5; }'
+    if old_html_font in idx_html:
+        idx_html = idx_html.replace(old_html_font, new_html_font, 1)
+        idx_mods.append("Heebo priority")
+
+    old_body_bg = 'body { margin: 0; background: #f8fafc; color: #0f172a; }'
+    new_body_bg = 'body { margin: 0; color: #0f172a; }'
+    if old_body_bg in idx_html:
+        idx_html = idx_html.replace(old_body_bg, new_body_bg, 1)
+        idx_mods.append("gradient canvas restored")
+
+    # Add/upgrade offline icon fallbacks + Dark Mode Tailwind alignment BEFORE FontAwesome 6 CSS
+    old_fb_re = re.compile(r'<style id="v17-index-icon-fallback-patch">.*?</style>\s*', re.S)
+    if old_fb_re.search(idx_html):
+        idx_html = old_fb_re.sub(INDEX_OFFLINE_FALLBACK_STYLE, idx_html, count=1)
+        idx_mods.append("upgraded icon fallback & dark mode alignment v2")
+    elif INDEX_OFFLINE_FALLBACK_MARKER not in idx_html:
+        if FA_CDN_MARKER in idx_html:
+            idx_html = idx_html.replace(FA_CDN_TAG, INDEX_OFFLINE_FALLBACK_STYLE + FA_CDN_TAG, 1)
+        else:
+            idx_html = idx_html.replace("</head>", INDEX_OFFLINE_FALLBACK_STYLE + "</head>", 1)
+        idx_mods.append("offline icon fallbacks & dark mode alignment v2")
+
+    if FA_CDN_MARKER not in idx_html:
+        idx_html = idx_html.replace("</head>", FA_CDN_TAG + "</head>", 1)
+        idx_mods.append("FontAwesome 6 CSS")
+
+    if idx_mods:
+        idx_p.write_text(idx_html, encoding="utf-8")
+        changes.append(f"GK index_v7.html: upgraded ({', '.join(idx_mods)})")
+    else:
+        changes.append("GK index_v7.html: typography, Tailwind & FontAwesome already applied")
+
+    # 2. practice-hub.html & error-ledger.html: Google Fonts + Heebo/Rubik font-family
+    for home_name in ("practice-hub.html", "error-ledger.html"):
+        hp = GK_ROOT / home_name
+        hh = hp.read_text(encoding="utf-8")
+        h_dirty = False
+        hh, added = inject_google_fonts(hh)
+        if added:
+            h_dirty = True
+        old_bf = 'font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;'
+        new_bf = 'font-family: "Heebo", "Rubik", "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;'
+        if old_bf in hh:
+            hh = hh.replace(old_bf, new_bf, 1)
+            h_dirty = True
+        if h_dirty:
+            hp.write_text(hh, encoding="utf-8")
+            changes.append(f"GK {home_name}: Google Fonts + Heebo/Rubik typography applied")
+        else:
+            changes.append(f"GK {home_name}: typography already applied")
+
+    # 3. All 49 GK v17.0 stage files: inject Google Fonts (CSS already targets Heebo, Rubik, Atkinson Hyperlegible, JetBrains Mono)
+    gf_patched = 0
+    for sp in sorted((GK_ROOT / "01_Tracks").rglob("*_course_v17.html")):
+        sh = sp.read_text(encoding="utf-8")
+        sh, added = inject_google_fonts(sh)
+        if added:
+            sp.write_text(sh, encoding="utf-8")
+            gf_patched += 1
+    changes.append(f"GK 49 stages: Google Fonts (Heebo, Rubik, Assistant, Atkinson Hyperlegible, JetBrains Mono) injected (patched={gf_patched})")
+
+    return changes
+
+
 def main() -> int:
     verify_backups()
     all_changes: list[str] = []
@@ -413,6 +587,7 @@ def main() -> int:
     all_changes.extend(patch_ts_ex_11_1())
     all_changes.extend(patch_cpp_and_rust_raw_code_tags())
     all_changes.extend(patch_gk_index_and_testout())
+    all_changes.extend(patch_gk_typography_and_index_design())
 
     print("=== POLISH PATCHES SUMMARY ===")
     for c in all_changes:

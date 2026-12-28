@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מאגר הקורסים הראשי — אוניברסיטה פתוחה, שפות תכנות והכנה לעבודה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="v17-google-fonts-patch" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap">
+<title>מאגר הקורסים הראשי — אוניברסיטה פתוחה, שפות תכנות והכנה לעבודה</title>
     <meta name="description" content="מאגר הקורסים הראשי של יאיר קורצמן: 11 קורסי האוניברסיטה הפתוחה, 15 קורסי שפות תכנות ו-36 קורסי ידע כללי, סייבר, DevOps, ארכיטקטורה והכנה לראיונות עבודה.">
     <meta name="author" content="יאיר קורצמן (Yair Kurtzman)">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://all-the-courses.pages.dev/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'%3E%3Cpath d='M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z'/%3E%3C/svg%3E">
 
+    <script id="v17-tailwind-cdn-patch" src="https://cdn.tailwindcss.com"></script>
     <script>
         if (typeof tailwind !== 'undefined') tailwind.config = {
             theme: {
@@ -1066,8 +1070,8 @@ html[data-v16-dyslexia="1"] body {
 <style id="v162OfflineCss">
 /* ==================== v17.0 OFFLINE SELF-CONTAINED CSS (ZERO CDN DEPENDENCY) ==================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { font-family: system-ui, -apple-system, "Segoe UI", "Heebo", "Assistant", Arial, sans-serif; line-height: 1.5; }
-body { margin: 0; background: #f8fafc; color: #0f172a; }
+html { font-family: "Heebo", "Rubik", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.5; }
+body { margin: 0; color: #0f172a; }
 img, svg { max-width: 100%; height: auto; }
 a { color: #1d4ed8; text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -1311,6 +1315,49 @@ html[data-v16-theme="dark"] .v162-capstone-banner {
 }
 </style>
 <style id="v17-offline-search-width-patch">@media (min-width: 640px) { #course-search-input { min-width: 245px !important; } }</style>
+<style id="v17-index-icon-fallback-patch-v2">
+/* Offline icon fallbacks ONLY setting content (never font-family, so FontAwesome 6 Brands/Solid wins cleanly online) */
+.fa-whatsapp::before { content: "💬"; }
+.fa-linkedin-in::before { content: "in"; }
+.fa-hand-pointer::before { content: "👆"; }
+.fa-square-root-variable::before { content: "√x"; }
+.fa-infinity::before { content: "∞"; }
+.fa-shapes::before { content: "▲"; }
+/* Dark Mode alignment for Tailwind translucent surfaces in index_v7.html */
+html[data-v16-theme="dark"] header,
+html[data-v16-theme="dark"] .bg-white\/85,
+html[data-v16-theme="dark"] .bg-white\/80,
+html[data-v16-theme="dark"] .bg-white\/75,
+html[data-v16-theme="dark"] .bg-white\/70,
+html[data-v16-theme="dark"] .bg-white\/60 {
+  background-color: rgba(22, 27, 34, 0.94) !important;
+  border-color: #30363d !important;
+  color: #e6edf3 !important;
+}
+html[data-v16-theme="dark"] .course-card,
+html[data-v16-theme="dark"] .course-card > div {
+  background-image: none !important;
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+  color: #e6edf3 !important;
+}
+html[data-v16-theme="dark"] .filter-pill:not(.active) {
+  background: #161b22 !important;
+  color: #e2e8f0 !important;
+  border-color: #30363d !important;
+}
+html[data-v16-theme="dark"] #course-search-input {
+  background-color: #0d1117 !important;
+  color: #f1f5f9 !important;
+  border-color: #30363d !important;
+}
+html[data-v16-theme="dark"] .side-rail {
+  background: #161b22 !important;
+  border-color: #30363d !important;
+  color: #e2e8f0 !important;
+}
+</style>
+<link id="v17-fa-cdn-patch" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 
 <body class="min-h-screen text-slate-700 relative flex flex-col font-sans">

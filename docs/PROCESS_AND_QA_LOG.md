@@ -50,3 +50,10 @@
 - בוצעה סריקת סודות (`0` ממצאים) ובדיקת מגבלות גודל (`133` קבצי אתר, `271.00 MB`, קובץ מקסימלי `6.82 MB` < מגבלת `25 MiB` של Cloudflare ומגבלת `100 MB` של GitHub).
 - נוספו `index.html`, `wrangler.jsonc`, `.assetsignore`, `_headers`, `README.md` ותיקיית `docs/` מלאה.
 - עודכן `.gitignore` כך שכל קובצי האתר (ללא `_backups/`, `.venv/`, `*.zip`, `*.part*` ו-PNG screenshots) יישמרו ב-Git ויידחפו ל-`origin/main` מוכנים לחיבור ישיר ל-Cloudflare Workers Static Assets.
+
+## שלב 7 — שדרוג טיפוגרפיה, Tailwind ו-FontAwesome במסלולי GK v17.0
+- לאחר ביקורת ויזואלית נמצא כי בגרסאות ה-Offline של `GK v17.0` הוסרו פונטי Google (`Heebo`, `Rubik`, `Assistant`, `Atkinson Hyperlegible`, `JetBrains Mono`) וכן הוסרו `cdn.tailwindcss.com` ו-FontAwesome מ-`index_v7.html` (ובנוסף `#v162OfflineCss` דרס את הרקע המנוקד והעדפת הפונט `Heebo`).
+- הורחב `_qa_scripts/patches/apply_polish_patches.py` (פונקציה אידמפוטנטית `patch_gk_typography_and_index_design`) שביצעה:
+  1. הזרקת Google Fonts (`Heebo`, `Rubik`, `Assistant`, `Atkinson Hyperlegible`, `JetBrains Mono` עם `preconnect` ו-`display=swap`) לכל **3** מסכי הבית (`index_v7.html`, `practice-hub.html`, `error-ledger.html`), לכל **49** שלבי `GK v17.0`, וסנכרון מלא לכל **32** קובצי `02b_GK_Standalone_32_Courses/v17_standalone/` (עם fallback מקומי אוטומטי ב-Offline).
+  2. שחזור `cdn.tailwindcss.com` (לפני `tailwind.config` הקיים), `FontAwesome 6.5.2 Free CSS` (אחרי `#v162OfflineCss` כך שהאייקונים הווקטוריים גוברים אונליין וה-fallback האופלייני מכסה 100% גם ללא רשת), שחזור רקע הגרדיאנט המנוקד ועדיפות `Heebo`, והתאמת Dark Mode מלאה לכרטיסיות (`#161b22`), ה-Header, שדה החיפוש וגלולות הסינון ב-`index_v7.html`.
+- אומת ב-100% עם `verify_integrity.py` (מלא + `--ci-light`), `run_full_qa_suite.py` (`--suite gk` + `--suite standalone`: `0` שגיאות, `0px` overflow) ובדיקה ויזואלית של צילומי המסך בדסקטופ בהיר, דסקטופ כהה ומובייל.
