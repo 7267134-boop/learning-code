@@ -62,3 +62,13 @@
 - **תיקון הסטת סמן העכבר (`60px` -> `0px`) ב-10/10 השפות:** נמצא ש-`.v12-has-live-gutter` הזיז את `.code-hl-backdrop` ימינה ב-`3.1rem + 1.2rem` בעוד `<textarea class="runner-editor">` נשאר ב-`left: 0; padding-left: 0.55rem` (סטייה של `59.99px` וגלילת שורות ראשונות מחוץ למסך). הוזרק `#v12-editor-caret-alignment-patch-v2` בכל 10 השפות: `left: 3.1rem`, `width: calc(100% - 3.1rem)`, `height: 100%`, `min-height: 280px` אחיד ל-backdrop, נטרול `font-weight: 700` ו-`unicode-bidi: isolate` בתוך backdrop העריכה, ויישור 1:1 של מספרי השורות. בבדיקת Playwright קליק עכבר בעמודה 10 נחת בדיוק ב-`selectionStart=10` (`dx=0, dy=0, wrapScrollTop=0`).
 - **הקשחת מנוע ה-Python (`Pyodide 0.27.5`):** תפיסת `BaseException`/`SystemExit`/`os._exit` + שחזור עצמי אוטומטי של `pyodideInstance` במקרה של `ExitStatus` / `Program terminated with exit(1)` או כשל טעינה; טעינה אוטומטית של `sqlite3`; שכתוב AST ל-`asyncio.run(...)` -> `await` עליון (מתקן את פרק 13, 2 התרגילים ותוכנית #9); וגישור `input()` ל-`window.prompt()`.
 - **שחזור הרצה חיה של קוד ערוך בכל 6 השפות המקומפלות (`C`, `C++`, `Java`, `C#`, `Go`, `Rust`):** החלפת `emkc.org` Piston (`HTTP 401`) ב-`https://api.codapi.org/v1/exec` (`gcc`, `cpp`, `java`, `dotnet` + `using System;` אוטומטי, `go`, `rust`) — **10/10 שפות מריצות קוד ערוך בהצלחה (`0` שגיאות Console/Page)**.
+
+## שלב 9 — מנוע Judge חי ב-\$0 (מסלול ג') ב-LeetCode Master Studio v21 ותדרוך חינמי מלא
+- נבנה מודול `_qa_scripts/patches/lc_live_judge.js` והוטמע אידמפוטנטית ב-`03_Interview_Studios/leetcode_master_studio_v21_gold_hebrew.html` (עם גיבוי בלתי-משתנה ב-`_backups/interview_studios_clean/`).
+- שודרג כפתור `#btnRunTests` מ-JS/TS בלבד ל-`TestEngine10Lang.runTestsAsync(...)` עם הרצה חיה ובדיקת טסטים אמיתית ב-\$0 ל-**9 שפות**:
+  - `JavaScript` / `TypeScript`: דפדפן מקומי.
+  - `Python 3.12`: **Pyodide 0.27.5 WASM** בדפדפן (טעינה עצלנית, `ListNode`/`TreeNode`, `stdout`, `void` in-place, הגנת `SystemExit`/`os._exit`).
+  - `Java` / `C#`: **Universal Reflection Drivers** (ללא תלות חיצונית — עובד על JEP 330 ו-Mono/.NET) דרך **Codapi**.
+  - `C++` / `Go` / `Rust` / `Kotlin`: **Typed Driver Generators** דרך **Codapi**.
+- אומת ב-Playwright: **17/17 PASS** (`TwoSum` ב-9/9 שפות, `ListNode` ב-Python/Java/C#/C++, `TreeNode` ב-Python/Java, תשובה שגויה ו-`sys.exit(1)` בפייתון, `0` שגיאות Console/Page).
+- נכתב תדרוך מלא להרצה חיה ובקרת \$0: `docs/FREE_EXECUTION_GUIDE.md`.

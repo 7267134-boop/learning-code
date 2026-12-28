@@ -25,6 +25,8 @@ CODE_DIR = ROOT / "01_Code_Tracks_v12_10"
 GK_ROOT = ROOT / "02_GK_Tracks_v17_0" / "GK_Tracks_Architecture_v17_0_GoldMaster"
 BACKUP_CODE = ROOT / "_backups" / "v12_10_clean"
 BACKUP_GK = ROOT / "_backups" / "v17_0_clean" / "GK_Tracks_Architecture_v17_0_GoldMaster"
+BACKUP_STUDIOS = ROOT / "_backups" / "interview_studios_clean"
+STUDIOS_DIR = ROOT / "03_Interview_Studios"
 
 APP_DATA_RE = re.compile(r'(<script[^>]*\bid=["\']appDataJson["\'][^>]*>)(.*?)(</script>)', re.S | re.I)
 
@@ -34,6 +36,8 @@ def verify_backups() -> None:
         raise RuntimeError(f"FAIL-CLOSED: Expected 10 clean Code Track backups in {BACKUP_CODE}")
     if len(list((BACKUP_GK / "01_Tracks").rglob("*_course_v17.html"))) != 49:
         raise RuntimeError(f"FAIL-CLOSED: Expected 49 clean GK v17.0 stage backups in {BACKUP_GK}")
+    if not (BACKUP_STUDIOS / "leetcode_master_studio_v21_gold_hebrew.html").is_file():
+        raise RuntimeError(f"FAIL-CLOSED: Missing clean LeetCode backup in {BACKUP_STUDIOS}")
 
 
 def safe_serialize_json(data: dict) -> str:
@@ -981,6 +985,116 @@ def patch_python_pyodide_hardening() -> list[str]:
     return changes
 
 
+def patch_leetcode_live_judge() -> list[str]:
+    changes: list[str] = []
+    lc_path = STUDIOS_DIR / "leetcode_master_studio_v21_gold_hebrew.html"
+    judge_js_path = Path(__file__).parent / "lc_live_judge.js"
+    if not judge_js_path.is_file():
+        raise RuntimeError(f"Missing {judge_js_path}")
+
+    judge_js = judge_js_path.read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    html = lc_path.read_text(encoding="utf-8")
+    dirty = False
+
+    script_tag = f'<script id="v21-lc-live-judge-script">\n{judge_js}\n</script>'
+    existing_re = re.compile(r'<script id="v21-lc-live-judge-script">.*?</script>', re.S)
+    if existing_re.search(html):
+        new_html = existing_re.sub(lambda _m: script_tag, html, count=1)
+        if new_html != html:
+            html = new_html
+            dirty = True
+            changes.append("leetcode_v21: updated v21-lc-live-judge-script from lc_live_judge.js")
+        else:
+            changes.append("leetcode_v21: v21-lc-live-judge-script already up-to-date")
+    else:
+        anchor = "global.TestEngine10Lang = { runTests, stripTypeScript };\n})(window);\n\n</script>"
+        if anchor not in html:
+            anchor_crlf = anchor.replace("\n", "\r\n")
+            if anchor_crlf in html:
+                html = html.replace(anchor_crlf, anchor_crlf + "\r\n" + script_tag, 1)
+                dirty = True
+                changes.append("leetcode_v21: injected v21-lc-live-judge-script (Pyodide + Codapi $0 live judge)")
+            else:
+                raise RuntimeError("Could not find TestEngine10Lang anchor in leetcode_master_studio_v21_gold_hebrew.html")
+        else:
+            html = html.replace(anchor, anchor + "\n" + script_tag, 1)
+            dirty = True
+            changes.append("leetcode_v21: injected v21-lc-live-judge-script (Pyodide + Codapi $0 live judge)")
+
+    # Wire $('btnRunTests') to call async runTestsAsync with loading feedback & engine badge
+    old_handler = (
+        "$('btnRunTests')?.addEventListener('click', () => {\n"
+        "      let customCase = null;\n"
+        "      const cArgsRaw = ($('customTcArgs')?.value || '').trim();\n"
+        "      const cExpRaw = ($('customTcExp')?.value || '').trim();\n"
+        "      if (cArgsRaw) {\n"
+        "        try {\n"
+        "          const parsedArgs = JSON.parse(cArgsRaw);\n"
+        "          if (Array.isArray(parsedArgs)) {\n"
+        "            customCase = { rawArgs: parsedArgs, hasExpected: !!cExpRaw, rawExp: cExpRaw ? JSON.parse(cExpRaw) : undefined };\n"
+        "          }\n"
+        "        } catch (_) {}\n"
+        "      }\n"
+        "      const res = global.TestEngine10Lang.runTests(p, editor.value, STATE.activeLang, STATE.uiLang, customCase);\n"
+        "      const info = global.SolutionsEngine.getLangInfo(STATE.activeLang);\n"
+        "      const isEn = STATE.uiLang === 'en';\n"
+        "      let summaryHtml = '';\n"
+        "      if (res.live) {\n"
+        "        const allOk = res.passed === res.total && res.total > 0;\n"
+        "        summaryHtml = `<div class=\"test-summary ${allOk ? 'ok' : 'fail'}\"><span>${esc(t('tests_summary', res.passed, res.total, info.label, res.elapsedMs))}</span></div>`;"
+    )
+    new_handler = (
+        "$('btnRunTests')?.addEventListener('click', async () => {\n"
+        "      const runBtnEl = $('btnRunTests');\n"
+        "      const resBoxEl = $('practiceTestResults');\n"
+        "      if (runBtnEl) runBtnEl.disabled = true;\n"
+        "      let customCase = null;\n"
+        "      const cArgsRaw = ($('customTcArgs')?.value || '').trim();\n"
+        "      const cExpRaw = ($('customTcExp')?.value || '').trim();\n"
+        "      if (cArgsRaw) {\n"
+        "        try {\n"
+        "          const parsedArgs = JSON.parse(cArgsRaw);\n"
+        "          if (Array.isArray(parsedArgs)) {\n"
+        "            customCase = { rawArgs: parsedArgs, hasExpected: !!cExpRaw, rawExp: cExpRaw ? JSON.parse(cExpRaw) : undefined };\n"
+        "          }\n"
+        "        } catch (_) {}\n"
+        "      }\n"
+        "      const info = global.SolutionsEngine.getLangInfo(STATE.activeLang);\n"
+        "      const isEn = STATE.uiLang === 'en';\n"
+        "      const onStatus = (msg) => { if (resBoxEl) resBoxEl.innerHTML = `<div class=\"test-summary static-info\"><span>${esc(msg)}</span></div>`; };\n"
+        "      let res;\n"
+        "      try {\n"
+        "        res = (typeof global.TestEngine10Lang.runTestsAsync === 'function')\n"
+        "          ? await global.TestEngine10Lang.runTestsAsync(p, editor.value, STATE.activeLang, STATE.uiLang, customCase, onStatus)\n"
+        "          : global.TestEngine10Lang.runTests(p, editor.value, STATE.activeLang, STATE.uiLang, customCase);\n"
+        "      } finally {\n"
+        "        if (runBtnEl) runBtnEl.disabled = false;\n"
+        "      }\n"
+        "      let summaryHtml = '';\n"
+        "      if (res.live) {\n"
+        "        const allOk = res.passed === res.total && res.total > 0;\n"
+        "        const engBadge = res.engine ? ` · ${res.engine}` : '';\n"
+        "        summaryHtml = `<div class=\"test-summary ${allOk ? 'ok' : 'fail'}\"><span>${esc(t('tests_summary', res.passed, res.total, info.label, res.elapsedMs))}${esc(engBadge)}</span></div>`;"
+    )
+    if "global.TestEngine10Lang.runTestsAsync" not in html:
+        if old_handler in html:
+            html = html.replace(old_handler, new_handler, 1)
+            dirty = True
+            changes.append("leetcode_v21: wired #btnRunTests to async multi-language live judge")
+        elif old_handler.replace("\n", "\r\n") in html:
+            html = html.replace(old_handler.replace("\n", "\r\n"), new_handler.replace("\n", "\r\n"), 1)
+            dirty = True
+            changes.append("leetcode_v21: wired #btnRunTests to async multi-language live judge")
+        else:
+            raise RuntimeError("Could not find #btnRunTests handler in leetcode_master_studio_v21_gold_hebrew.html")
+    else:
+        changes.append("leetcode_v21: #btnRunTests already wired to runTestsAsync")
+
+    if dirty:
+        lc_path.write_text(html, encoding="utf-8")
+    return changes
+
+
 def main() -> int:
     verify_backups()
     all_changes: list[str] = []
@@ -993,6 +1107,7 @@ def main() -> int:
     all_changes.extend(patch_gk_typography_and_index_design())
     all_changes.extend(patch_code_editors_caret_and_codapi())
     all_changes.extend(patch_python_pyodide_hardening())
+    all_changes.extend(patch_leetcode_live_judge())
 
     print("=== POLISH PATCHES SUMMARY ===")
     for c in all_changes:
