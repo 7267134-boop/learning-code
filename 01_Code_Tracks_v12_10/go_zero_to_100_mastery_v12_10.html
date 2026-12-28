@@ -205,6 +205,16 @@
     .subch-img-wrap img {
       width: 100%; max-height: 310px; object-fit: contain; border-radius: 0.75rem;
     }
+    .subch-nav-footer {
+      display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;
+      margin-top:1.1rem; padding:0.85rem 1rem; border-radius:0.9rem;
+      background:linear-gradient(90deg, #eff6ff, #f8fafc); border:1.5px solid #bfdbfe;
+    }
+    html.dark .subch-nav-footer { background:linear-gradient(90deg, #172554, #0f172a); border-color:#0891b2; }
+    .subch-next-btn {
+      padding:0.55rem 1.05rem; border-radius:0.72rem; border:none; cursor:pointer;
+      background:linear-gradient(135deg, #0891b2, #0e7490); color:#fff; font-weight:800; font-size:0.84rem;
+    }
     .subch-body { padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.95rem; }
 
     /* ===== ZERO-NESTED-SCROLL Inline Live Python Runners (v4.0!) ===== */
@@ -2914,6 +2924,17 @@ window.safeRichHtml = function(raw) {
                   <div class="subch-sec-title">🏋️ תרגיל מעשי + טסטים מוסברים לתת-פרק ${escHtml(sc.num_badge)}</div>
                   ${scExerciseHtml}
                 </div>
+                ${(() => {
+                  const flat = [];
+                  DATA.chapters.forEach(c => (c.subchapters || []).forEach(s => flat.push({ chId: c.id, scId: s.id, badge: s.num_badge, title: String(s.heading || '').replace(/^\d+\.\d+\s*/, '') })));
+                  const pos = flat.findIndex(x => x.scId === sc.id);
+                  const prevSub = pos > 0 ? flat[pos - 1] : null;
+                  const nextSub = (pos >= 0 && pos < flat.length - 1) ? flat[pos + 1] : null;
+                  return `<div class="subch-nav-footer" data-nav-for="${sc.id}">
+                    <div>${prevSub ? `<button type="button" class="btn-soft go-subch-jump" data-ch="${prevSub.chId}" data-sc="${prevSub.scId}">→ הקודם (${escHtml(prevSub.badge)}): ${escHtml(prevSub.title.slice(0,36))}${prevSub.title.length>36?'…':''}</button>` : ''}</div>
+                    <div>${nextSub ? `<button type="button" class="subch-next-btn go-subch-jump" data-ch="${nextSub.chId}" data-sc="${nextSub.scId}">הבא (${escHtml(nextSub.badge)}): ${escHtml(nextSub.title.slice(0,36))}${nextSub.title.length>36?'…':''} ←</button>` : `<a class="subch-next-btn" href="https://all-the-courses.pages.dev/" style="text-decoration:none;display:inline-block;">🏆 סיימת את קורס Go! חזרה לכל הקורסים ←</a>`}</div>
+                  </div>`;
+                })()}
               </div>
             </article>
           `;
@@ -4618,5 +4639,36 @@ function explainCodeLineSmart(rawLine, lineNum) {
 </script>
 
 <script>document.body.classList.add('tab-has-sidebar'); if (window.innerWidth < 1024) document.body.classList.add('sidebar-collapsed');</script>
+<script>
+document.addEventListener('click', function(ev) {
+  const btn = ev.target.closest('.go-subch-jump');
+  if (!btn) return;
+  const chId = Number(btn.getAttribute('data-ch'));
+  const scId = btn.getAttribute('data-sc');
+  if (typeof renderChapter === 'function') {
+    if (typeof currentChId === 'undefined' || currentChId !== chId) {
+      if (typeof selectChapter === 'function') selectChapter(chId);
+      else renderChapter(chId);
+    }
+  }
+  setTimeout(function() {
+    const el = document.getElementById(scId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+});
+</script>
+<script>
+(function injectAllCoursesBackLink() {
+  if (document.getElementById('allCoursesHomePill')) return;
+  const target = document.querySelector('.sb-header') || document.querySelector('aside header') || document.querySelector('header');
+  if (!target) return;
+  const a = document.createElement('a');
+  a.id = 'allCoursesHomePill';
+  a.href = 'https://all-the-courses.pages.dev/';
+  a.textContent = '🏠 חזרה לכל הקורסים';
+  a.style.cssText = 'display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.5rem;padding:0.38rem 0.78rem;border-radius:999px;background:#0f172a;color:#fff;font-size:0.78rem;font-weight:800;text-decoration:none;';
+  target.appendChild(a);
+})();
+</script>
 </body>
 </html>

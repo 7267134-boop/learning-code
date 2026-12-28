@@ -36,8 +36,8 @@ input[type="text"] { width:100%; padding:0.55rem 0.8rem; border-radius:0.65rem; 
       <div style="font-size:0.85rem;color:var(--mut);">כל טעות מ-32 הקורסים נאספת כאן ונסגרת רק אחרי 2 הצלחות רצופות (2/2)</div>
     </div>
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-      <a class="btn" href="index_v7.html">🏠 חזרה לאינדקס</a>
-      <a class="btn" href="practice-hub.html">⚡ מרכז תרגול FSRS</a>
+      <a class="btn" href="https://all-the-courses.pages.dev/#courses">🏠 חזרה לאינדקס</a>
+      <a class="btn" href="/02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/practice-hub">⚡ מרכז תרגול FSRS</a>
       <button type="button" class="btn" id="exportMdBtn">⬇️ ייצוא Markdown</button>
     </div>
   </div>
@@ -91,7 +91,7 @@ input[type="text"] { width:100%; padding:0.55rem 0.8rem; border-radius:0.65rem; 
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
           <button type="button" class="btn pass-btn">✅ תרגלתי ועניתי נכון (+1 רצף)</button>
-          <button type="button" class="btn fsrs-btn">🔖 שלח לתור FSRS</button>${(e.slug || (e.id && e.id.includes("::"))) ? (() => { const sl = e.slug || e.id.split("::")[0]; const mm = (e.id || "").match(/::s_(\d+)_(\d+)/); const hh = mm ? "#sub=" + mm[1] + "_" + mm[2] : ""; return ` <a class="btn" href="${(V17_SLUG_HREF[sl] || 'index_v7.html')}${hh}" style="text-decoration:none;">📖 פתח את השיעור המלא ←</a>`; })() : ""}
+          <button type="button" class="btn fsrs-btn">🔖 שלח לתור FSRS</button>${(e.slug || (e.id && e.id.includes("::"))) ? (() => { const sl = e.slug || e.id.split("::")[0]; const mm = (e.id || "").match(/::s_(\d+)_(\d+)/); const hh = mm ? "#sub=" + mm[1] + "_" + mm[2] : ""; return ` <a class="btn" href="${(V17_SLUG_HREF[sl] ? ('/02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/' + V17_SLUG_HREF[sl].replace(/\.html$/, '')) : 'https://all-the-courses.pages.dev/#courses')}${hh}" style="text-decoration:none;">📖 פתח את השיעור המלא ←</a>`; })() : ""}
         </div>
       </div>
     `).join("");

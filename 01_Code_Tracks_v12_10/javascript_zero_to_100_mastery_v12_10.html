@@ -5429,5 +5429,18 @@ window.safeRichHtml = function safeRichHtml(str) {
 
     })();
   </script>
-<script id="v12-7-tip-guard">document.addEventListener('click', function(e){ if (e.target.closest('.nav-quiz-pill, .sc-quiz-btn, [data-quiz-sc], .nav-btn, .nav-tab')) { if (window.v12HideCodeTooltip) window.v12HideCodeTooltip(); } }, true);</script></body>
+<script id="v12-7-tip-guard">document.addEventListener('click', function(e){ if (e.target.closest('.nav-quiz-pill, .sc-quiz-btn, [data-quiz-sc], .nav-btn, .nav-tab')) { if (window.v12HideCodeTooltip) window.v12HideCodeTooltip(); } }, true);</script><script>
+(function injectAllCoursesBackLink() {
+  if (document.getElementById('allCoursesHomePill')) return;
+  const target = document.querySelector('.sb-header') || document.querySelector('aside header') || document.querySelector('header');
+  if (!target) return;
+  const a = document.createElement('a');
+  a.id = 'allCoursesHomePill';
+  a.href = 'https://all-the-courses.pages.dev/';
+  a.textContent = '🏠 חזרה לכל הקורסים';
+  a.style.cssText = 'display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.5rem;padding:0.38rem 0.78rem;border-radius:999px;background:#0f172a;color:#fff;font-size:0.78rem;font-weight:800;text-decoration:none;';
+  target.appendChild(a);
+})();
+</script>
+</body>
 </html>

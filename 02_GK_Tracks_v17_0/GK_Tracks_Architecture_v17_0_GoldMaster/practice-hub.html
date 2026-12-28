@@ -45,8 +45,8 @@ select { max-width:100%; width:min(100%, 420px); padding:0.5rem 0.8rem; border-r
       <div style="font-size:0.85rem;color:var(--mut);">חזרה מרווחת FSRS v5 • ספרינטים מעורבים מ-32 קורסים • כיול ביטחון CBM</div>
     </div>
     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-      <a class="nav-btn" href="index_v7.html">🏠 חזרה לאינדקס</a>
-      <a class="nav-btn" href="error-ledger.html">🚨 יומן טעויות</a>
+      <a class="nav-btn" href="https://all-the-courses.pages.dev/#courses">🏠 חזרה לכל הקורסים</a>
+      <a class="nav-btn" href="/02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/error-ledger">🚨 יומן טעויות</a>
     </div>
   </div>
 
@@ -63,7 +63,7 @@ select { max-width:100%; width:min(100%, 420px); padding:0.5rem 0.8rem; border-r
   <div id="tabCbm" style="display:none;"></div>
 </main>
 
-<script src="v17_question_bank.js"></script>
+<script src="/02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/v17_question_bank.js"></script>
 <script>
 (function() {
   "use strict";
@@ -168,7 +168,7 @@ select { max-width:100%; width:min(100%, 420px); padding:0.5rem 0.8rem; border-r
           <button type="button" class="pill ${sCert===2?"active":""}" data-c="2">C=2 די בטוח (+2/-2)</button>
           <button type="button" class="pill ${sCert===3?"active":""}" data-c="3">C=3 בטוח מאוד (+3/-6)</button>
         </div>
-        ${q.lessonHref ? `<div style="margin:0.4rem 0 0.65rem;"><a href="${q.lessonHref}" style="font-size:0.82rem;color:#2563eb;font-weight:700;text-decoration:underline;">📖 פתח את השיעור המלא ←</a></div>` : ""}<div id="spOpts">${q.options.map((o,i)=>`<button type="button" class="opt-btn" data-i="${i}">${String.fromCharCode(1488+i)}. ${esc(o)}</button>`).join("")}</div>
+        ${q.lessonHref ? `<div style="margin:0.4rem 0 0.65rem;"><a href="/02_GK_Tracks_v17_0/GK_Tracks_Architecture_v17_0_GoldMaster/${String(q.lessonHref||'').replace(/\.html(?=#|$)/,'')}" style="font-size:0.82rem;color:#2563eb;font-weight:700;text-decoration:underline;">📖 פתח את השיעור המלא ←</a></div>` : ""}<div id="spOpts">${q.options.map((o,i)=>`<button type="button" class="opt-btn" data-i="${i}">${String.fromCharCode(1488+i)}. ${esc(o)}</button>`).join("")}</div>
         <div id="spFb" style="display:none;margin-top:0.85rem;"></div>
       </div>`;
     mount.querySelectorAll(".pill[data-c]").forEach(p => p.onclick = () => { sCert = Number(p.dataset.c); renderSprintQ(); });
